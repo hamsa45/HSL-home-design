@@ -36,10 +36,12 @@ namespace IndirammaHouse
             {
                 foreach (var g in AssetDatabase.FindAssets("t:Texture", new[] { DIR }).Distinct())
                 {
-                    string p = AssetDatabase.GUIDToAssetPath(g), name = Path.GetFileNameWithoutExtension(p); if (!(AssetImporter.GetAtPath(p) is TextureImporter ti) || ti.textureShape != TextureImporterShape.Texture2D || name.StartsWith("sky")) continue;
-                    bool bumps = ti.textureType == TextureImporterType.NormalMap, dull = name.Contains("rough") || name.Contains("metal");
-                    var (size, format) = p.Contains("/Resources/Telugu/") ? (2048, TextureImporterFormat.ASTC_5x5) : name.StartsWith("Lightmap") ? (2048, TextureImporterFormat.ASTC_4x4)
-                        : (p.Contains("/Models/") ? 512 : 1024, bumps ? TextureImporterFormat.ASTC_5x5 : dull ? TextureImporterFormat.ASTC_8x8 : TextureImporterFormat.ASTC_6x6);
+                    string p = AssetDatabase.GUIDToAssetPath(g), name = Path.GetFileNameWithoutExtension(p); if (!(AssetImporter.GetAtPath(p) is TextureImporter ti)) continue; bool sky = name.StartsWith("sky"), mirror = name.StartsWith("ReflectionProbe"); if (ti.textureShape != TextureImporterShape.Texture2D && !sky && !mirror) continue;
+                    bool bumps = ti.textureType == TextureImporterType.NormalMap, dull = name.Contains("rough") || name.Contains("metal"), polished = name.StartsWith("Marble") || name.StartsWith("Granite") || name.StartsWith("Travertine");
+                    // the eye sees colours sharply, bumps and shine hardly at all, so only the colours stay large
+                    var (size, format) = p.Contains("/Resources/Telugu/") ? (2048, TextureImporterFormat.ASTC_5x5) : name.StartsWith("Lightmap") ? (2048, TextureImporterFormat.ASTC_6x6) : mirror ? (2048, TextureImporterFormat.ASTC_6x6) : sky ? (1024, TextureImporterFormat.Automatic)
+                        : p.Contains("/Models/") ? (bumps || dull ? 256 : 512, bumps ? TextureImporterFormat.ASTC_5x5 : dull ? TextureImporterFormat.ASTC_8x8 : TextureImporterFormat.ASTC_6x6)
+                        : (bumps || dull ? (polished ? 256 : 512) : 1024, bumps ? TextureImporterFormat.ASTC_5x5 : TextureImporterFormat.ASTC_8x8);
                     var s = ti.GetPlatformTextureSettings("WebGL"); if (s.overridden && s.maxTextureSize == size && s.format == format) continue;
                     s.overridden = true; s.maxTextureSize = size; s.format = format; ti.SetPlatformTextureSettings(s); ti.SaveAndReimport(); n++;
                 }
