@@ -1,0 +1,226 @@
+te_00dd4f8362c2a155	ఎలా నడవాలి?
+te_01cb9fa550c422c9	ఇంట్లో నడక
+te_0508dafc5894a6a1	అన్ని తలుపులు తెరిచి ఉన్నాయి
+te_053646ec54e10395	మరో ఇల్లు
+te_0754638d97632e50	అమ్మ గది తలుపు మూయండి
+te_08468afa7cadf7c1	26'9"
+te_09350aaadefdc9c7	దూకు
+te_09693abc784ac68a	అన్ని తలుపులు\nమూయండి
+te_0c347f532e07ac3c	Main door 3'0"
+te_0c8e61d3f2b65f31	ముందు వైపు
+te_0e3e69b7d3a2118d	First house
+te_108fd6a9b1dae1c4	దాచు
+te_10d2fca9b20d75d0	దారి
+te_11363177b5bce3ff	మెనూ
+te_119ce1aea2d1ec94	Walk inside
+te_12878b5122ca71b2	Open main door
+te_12b4bb766acfe9fd	Hold the mouse button\nand move to look around.
+te_131e33e3ccfb7e53	హాలు\n10'5" x 17'5"\n181 చ.అ.
+te_149c3aeba7e0d6ef	Kitchen
+te_14c63f3f70da4e48	కిటికీ 3'11"
+te_14c9a93f70dd383d	కిటికీ 3'10"
+te_15a477e9f9a165ad	Jump
+te_16d7d1afbad7483b	స్నానాల గది\n6'0" x 4'0"\n24 చ.అ.
+te_17d4ae6d5ab313ab	Around the house
+te_19a0488517f8ab93	Fans
+te_1a38094ce501ae47	North ↑
+te_1bac946a0ea75fcf	Open all doors
+te_1eb7b2f952027d03	Bathroom
+te_1f8308df73393027	పెద్ద పడకగది\n10'8" x 9'9"\n104 చ.అ.
+te_2059f81ed21b5840	పైన స్లాబ్ 6'0"
+te_21fa6c05a2ad0c60	Puja corner
+te_2237b416b555de65	Turn fans on
+te_23a39e81a6380cae	హాలు, తలుపు నుండి
+te_243db35f2802e011	అమ్మ గది\n10'8" x 9'3"\n99 చ.అ.
+te_245af952f9381955	నడక
+te_2b79ad83adae6b8f	ముఖద్వారం తెరవండి
+te_2bb128ef7b4bfd19	Other house
+te_2e532e19ed477a56	Path
+te_30271815544ae5c0	వేలుతో జరిపితే ఇల్లు తిరుగుతుంది.\nరెండు వేళ్లతో పెద్దది చేయండి.
+te_305604febc5878f1	See the new house
+te_30acfcc85d01def2	అమ్మ గది తలుపు తెరవండి
+te_30c4a78dbb3cb9d0	అన్ని తలుపులు మూసి ఉన్నాయి
+te_34b26d8a1ceb0443	Window 2'9"
+te_34d1038a1d0500b4	Window 2'2"
+te_34daf58a1d0d3d6f	Window 2'5"
+te_34e2058a1d13774d	Window 2'7"
+te_3598efd954053893	How to move
+te_366a8e817e2afaa7	Hall\n9'9" x 17'5"\n169 sq ft
+te_37e6dae1e7fee30c	Close main door
+te_3adbddab83b9b539	తలుపు, టీవీ
+te_3c6d368d750a88bd	Bathroom\n6'0" x 4'0"\n24 sq ft
+te_3f32e9df2031064e	డాబా పైన
+te_3f490c23cc7bd3b2	మొదటి ఇల్లు
+te_44cc9cd5b19a0049	పెద్ద పడకగది తలుపు మూయండి
+te_4523c1e0289b748e	పై బాణం నొక్కి పట్టుకోండి.\nముందుకు నడుస్తారు.
+te_46ad836c7f9a09d8	Close north door
+te_470eb41c50c5a803	బట్టలు పెట్టే వైపు
+te_472619b62ada64c6	Window 3'10"
+te_47293bb62adcd463	Window 3'11"
+te_475d3d06e3a49497	Hall to the sofa
+te_47753630e0323790	ఉత్తరం ↑
+te_488d0473884ad2cd	తెరపై వేలు పెట్టి పక్కకు జరపండి.\nచుట్టూ చూడవచ్చు.
+te_49edf85a107f65cd	ఇక్కడ వేలు పెట్టి పైకి జరపండి.\nముందుకు నడుస్తారు.
+te_4a933aaead94fcb6	Open a door
+te_4bd2fb67d994813b	Open master bedroom door
+te_4ca03d1e88694fda	తెలుగు
+te_4caed5b7a7e5d89b	English
+te_4dcda2ea43603424	6'0"
+te_4dd4b2ea43666e02	6'6"
+te_4f60e44135e19cfd	New house
+te_4f94722dbec533e9	Front view
+te_5537ccd010e5f6a1	5'6"
+te_554adf0147b72ba4	పూజ గది తలుపు తెరవండి
+te_56417322f6977ba2	వంటగది\n6'6" x 7'6"\n49 చ.అ.
+te_5759b9b55d361f14	Click to look around
+te_5785b021f142abae	స్నానాల గది
+te_5800a560c9e3fb9a	Put your thumb here and push up.\nYou walk forward.
+te_5803bae1bccb1936	7'3"
+te_5814b4e1bcd98237	7'6"
+te_58c1a1d875829ad2	Hall
+te_590a9c1660b23c99	బయటకు రావడానికి మళ్ళీ వెనక్కి నొక్కండి
+te_5b936690456693f2	తలుపు తెరవడానికి
+te_5dead306947a24cd	టీవీ ఆపండి
+te_5e8250fb85d64c23	Close
+te_5f7c4b158e19a23d	అర్థమైంది
+te_6046cde42f90f73a	వంటగది తలుపు తెరవండి
+te_6066958a5ea3aec3	అమ్మ గది
+te_60b128f72ba37ac2	Open north door
+te_629aac86f3bd6940	మెట్లు
+te_632e3504c996b03f	హాలు
+te_635d890731305381	Close master bedroom door
+te_6404eb2121f09220	పెద్ద పడకగది
+te_64fc447adfb5d5df	Open mother's room door
+te_66413c24dcf680e2	Skip
+te_6aaa28419e7de06f	Mother's room
+te_6b8ecf8cba1f0638	Opening the house
+te_6c1247d7aa2aed5f	తలుపు 2'10"
+te_6d62aa0d61e39100	టీవీ పెట్టండి
+te_6d8c02aee480af7a	Menu
+te_6e9ec31ce96b1af7	22'3"
+te_70baa1dde1391923	Master bedroom\n10'8" x 9'9"\n104 sq ft
+te_7165956a734203eb	Put a finger here and slide it sideways.\nYou look around.
+te_72b0ad22ef3195fd	Slab above 6'0"
+te_7351466d3e4e29d2	పూజ గది\n3'6" x 7'6"\n26 చ.అ.
+te_735d5322e7d15e1e	ఇంటి ముందు వైపు
+te_74deafdf477f996e	మెట్లు, ఉత్తరం తలుపు
+te_75b464850cc767c3	Hold the up arrow key.\nYou walk forward.
+te_77812e24c0556bb9	Next view
+te_77ba3fce99e71b4d	Bathroom, shower
+te_77df44e480c0ca7a	కిటికీ 2'9"
+te_77ed1ce480ccc3de	కిటికీ 2'5"
+te_77f3a4e480d216a4	కిటికీ 2'7"
+te_7804a6e480e08d3d	కిటికీ 2'2"
+te_79059db759c00e2b	వంటగది
+te_7aa0359620ff5861	Turn fans off
+te_7aed489ed1fb7b25	Kitchen and puja\n9'9" x 7'6"\n73 sq ft
+te_7dac5af31dd4e799	తరువాతి దృశ్యం
+te_7ef46adb5ef0781b	ఏ గదికైనా నేరుగా వెళ్ళడానికి\nమెనూ నొక్కండి
+te_80594c5cd6635fd8	ఉత్తరం తలుపు మూయండి
+te_82305ad8a98fd101	పూజ గది
+te_841f136dce055bf5	17'5"
+te_84f61077e85e9d4f	మౌస్ పక్కకు జరపండి.\nచుట్టూ చూడవచ్చు.
+te_854c270a8ef592bf	స్నానాల గది తలుపు మూయండి
+te_8904bd022d8e7e10	Walk
+te_89e766d1ba2f49d1	Kitchen\n6'6" x 7'6"\n49 sq ft
+te_8c1448715d669198	స్నానాల గది\n7'3" x 5'6"\n40 చ.అ.
+te_8c4022b173cff165	Close kitchen door
+te_8e7f70b6949e3c7e	ఇంటి చుట్టూ
+te_944cbe7bd7fe12b9	హంస సాంబలక్ష్మి నిలయం
+te_9783eecd1b084aa4	తలుపును తాకితే తెరుచుకుంటుంది
+te_9830311aa46c5026	లోపల నడవండి
+te_98cf280de58738c3	Open bathroom door
+te_993a36c43b8f8146	పూజ గది తలుపు మూయండి
+te_9aa085c6bf55ae84	Puja room\n3'6" x 7'6"\n26 sq ft
+te_9d082b04beefb7ca	Puja room
+te_9dccdc1167045c1f	Hamsa Sambalakshmi Nilayam
+te_9df212d89cab196d	Hide
+te_9ee112ffb5df7e0a	ఉత్తరం తలుపు తెరవండి
+te_9fbbc819fe7e66aa	Run
+te_a0f1f01348e0de78	Switch TV off
+te_a3a6ae114ad37882	మూసివేయి
+te_a4c6aab53e621600	ఫ్యాన్లు ఆపండి
+te_a646aff3baf8ea98	Roof cover
+te_a7c1608d59c47b39	Close all doors
+te_a7cdef9408c240ae	Mother's room\n10'0" x 10'0"\n100 sq ft
+te_a9d4f6253232e1b4	స్లాబ్ 32'9"
+te_aaca3354c334da5d	మొదటి ఇల్లు చూడండి
+te_ab668c4315bd5b6b	Move the mouse.\nYou look around.
+te_ac2ddb86c9a9856e	At the gate
+te_aca43e890425c6e8	వంటగది తలుపు మూయండి
+te_ae56d6e8ea8e3549	హాలు, సోఫా వైపు
+te_b12ebe9697efd529	Close bathroom door
+te_b265421dacaa92bc	ఏ గదికైనా నేరుగా వెళ్ళడానికి
+te_b55ce4e2d13d5427	Open kitchen door
+te_b5877a7e05bbfed2	Gate
+te_b8456b4453c1d4c0	Bathroom\n7'3" x 5'6"\n40 sq ft
+te_b97e678837a0618a	మౌస్ బటన్ నొక్కి జరపండి.\nచుట్టూ చూడవచ్చు.
+te_b9863b352db9e796	9'9"
+te_b9a833352dd6c064	9'3"
+te_b9fbe01f6d38c8e3	Master bedroom\n10'0" x 10'6"\n105 sq ft
+te_bb7d045dc5f5da88	దాటవేయి
+te_bbe0fed3ac9e222a	గేటు దగ్గర
+te_bd20a2111e25f4ea	Got it
+te_bd374b858780ddeb	Slide a finger to turn the house.\nUse two fingers to zoom in.
+te_bfb72d2ffab9fc89	Tap a door to open it
+te_bfc1fb4ea04d1f8b	స్నానాల గది తలుపు తెరవండి
+te_c04303c0d204cc1d	Close mother's room door
+te_c08baf32e60040fb	Open puja door
+te_c1ad22d84a0de6a2	4'0"
+te_c678b781550f8d2f	Stairs
+te_c68739b93ffad647	ఫ్యాన్లు వేయండి
+te_c8580b81e3d9c796	Window 3'1"
+te_c85b6d81e3dca3f3	Window 3'0"
+te_c8701581e3ee6a75	Window 3'6"
+te_ca7d0c2bef51ca6f	Roof
+te_cab41629436e450b	పైకప్పు పెట్టండి
+te_caf748adc8a71111	పూజా స్థలం
+te_cb0aadcd1b8bdd8e	పైకప్పు
+te_cc73646268df7687	Hall\n10'5" x 17'5"\n181 sq ft
+te_cc856c2be2657f04	Window 1'10"
+te_cd23122edce818bb	Master bedroom
+te_ce62e2634769538b	పైకప్పు తీయండి
+te_cf9383fcbc2c08af	వంటగది, పూజ\n9'9" x 7'6"\n73 చ.అ.
+te_d09ff0f9d44ea009	All doors are open
+te_d21cf265282f49b5	Go straight to any room
+te_d3132d6501802043	Put roof back
+te_d33991b0c5a611bd	పెద్ద పడకగది\n10'0" x 10'6"\n105 చ.అ.
+te_d3cabe148a1239ca	పరుగు
+te_d5e7d2ea4c6b3d85	Bathroom, clothes
+te_d642869ab6151c46	ముఖద్వారం 3'0"
+te_d71bddcc8bc1c77b	కిటికీ 1'10"
+te_dae0ecbe0ad6b0e8	Door or TV
+te_daf43b84a37799d2	ఫ్యాన్లు
+te_db4e2f46762c8d55	హాలు\n9'9" x 17'5"\n169 చ.అ.
+te_dc944b89ddd6ddc8	అన్ని తలుపులు\nతెరవండి
+te_dcd3cfda1f13d235	చుట్టూ చూడటానికి క్లిక్ చేయండి
+te_e1db9aef0c1dc93c	Press Menu to go\nstraight to any room
+te_e3f914ecb99b2b1c	కిటికీ 3'6"
+te_e3ffa4ecb9a08b7a	కిటికీ 3'0"
+te_e40306ecb9a367d7	కిటికీ 3'1"
+te_e58e01d08c7f5c29	ఇల్లు తెరుచుకుంటోంది
+te_e6fe3bd7399e7663	ముఖద్వారం మూయండి
+te_e71c9ef4883eca51	కొత్త ఇల్లు చూడండి
+te_e7256e3efa09ad9c	Slab 32'9"
+te_e9a922d682b56820	స్నానం చేసే వైపు
+te_eab4ea270d183125	Close puja door
+te_eb89181f6e1cfe20	Floor plan
+te_eb9ab5ad5ccc86db	అమ్మ గది\n10'0" x 10'0"\n100 చ.అ.
+te_efdb1e292fd0f9a1	పెద్ద పడకగది తలుపు తెరవండి
+te_f045a84ba3cfa50d	Door 2'10"
+te_f0616b760701f5c3	10'8"
+te_f07c5b760718a24b	10'0"
+te_f086d1760721bf52	10'5"
+te_f0910376072a68cd	10'6"
+te_f0ea12674f64b9a8	ఇంటి ప్లాన్
+te_f18b0d0201c4766b	3'6"
+te_f22f273033c9e72f	గేటు
+te_f2f3efab4a839759	See the first house
+te_f33af6f86ffe21a4	Mother's room\n10'8" x 9'3"\n99 sq ft
+te_f363b775506f6ff7	Stairs and north door
+te_f36900b567bf9728	Press back again to close
+te_f4c103bc023edfe5	All doors are closed
+te_f694d343d06ec33f	Hall from the door
+te_fa9465a0b4d6ae36	Switch TV on
+te_faeea23c4e3502f6	కొత్త ఇల్లు
+te_fc97a912cba24dba	Lift roof

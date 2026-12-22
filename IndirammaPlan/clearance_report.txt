@@ -1,0 +1,4 @@
+Clearance report – 2026-12-22 10:27
+RCC slab measured from the model: 600.0 sq ft (limit 600)
+
+OK: nothing inside walls, every door swings free, every doorway has room to walk through.
