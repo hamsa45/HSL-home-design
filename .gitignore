@@ -136,3 +136,22 @@ crashlytics-build.properties
 
 # Auto-generated cache in Assets folder
 /[Aa]ssets/[Ss]ceneDependencyCache*
+
+# ---- this project ----
+# finished builds: phone app, and the web app (Unity menu: Indiramma > Build web app)
+/WebApp/public/
+/WebApp/.firebase/
+
+# private: they show where the house stands
+/IndirammaPlan/satellite.jpg
+/IndirammaPlan/paths.html
+
+# keys and passwords
+*.keystore
+*.jks
+.env*
+
+# this computer only
+.DS_Store
+/.claude/
+/.mcp.json

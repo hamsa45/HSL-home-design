@@ -1,0 +1,120 @@
+// Telugu text. Unity's own on-screen text cannot join Telugu letters correctly (vattulu, gunintalu), so every sentence is a ready-made picture
+// in Assets/House/Resources/Telugu, made on the Mac by Tools/telugu_text.swift. The code asks in English; this list holds the Telugu.
+// English is shown the same way (list "english" below), so both languages have the same look. The choice is kept for the next visit.
+// To change or add a sentence: edit it here, menu Indiramma > Telugu > Write the list of sentences, then run the tool (see its first lines).
+using System.Collections.Generic;
+using UnityEngine;
+
+namespace IndirammaHouse
+{
+    public static class Te
+    {
+        public const int LINE = 116, FONT = 60;      // picture: pixels per text line, letter size inside it
+
+        public static readonly Dictionary<string, string> words = new Dictionary<string, string>
+        {
+            // places
+            { "Gate", "గేటు" }, { "Hall", "హాలు" }, { "Kitchen", "వంటగది" }, { "Puja", "పూజా స్థలం" }, { "Puja room", "పూజ గది" }, { "Mother's room", "అమ్మ గది" },
+            { "Master bedroom", "పెద్ద పడకగది" }, { "Bathroom", "స్నానాల గది" }, { "Toilet", "స్నానాల గది" }, { "Roof", "డాబా పైన" },
+            // menu
+            { "Menu", "మెనూ" }, { "Close", "మూసివేయి" },
+            { "Around the house", "ఇంటి చుట్టూ" }, { "Floor plan", "ఇంటి ప్లాన్" }, { "Front view", "ముందు వైపు" }, { "Walk inside", "లోపల నడవండి" },
+            { "Lift roof", "పైకప్పు తీయండి" }, { "Put roof back", "పైకప్పు పెట్టండి" }, { "Open all doors", "అన్ని తలుపులు\nతెరవండి" }, { "Close all doors", "అన్ని తలుపులు\nమూయండి" },
+            { "Fans on", "ఫ్యాన్లు వేయండి" }, { "Fans off", "ఫ్యాన్లు ఆపండి" }, { "Run", "పరుగు" }, { "Jump", "దూకు" },
+            { "All doors are open", "అన్ని తలుపులు తెరిచి ఉన్నాయి" }, { "All doors are closed", "అన్ని తలుపులు మూసి ఉన్నాయి" }, { "Press back again to close", "బయటకు రావడానికి మళ్ళీ వెనక్కి నొక్కండి" },
+            // doors, TV
+            { "Open main door", "ముఖద్వారం తెరవండి" }, { "Close main door", "ముఖద్వారం మూయండి" }, { "Open north door", "ఉత్తరం తలుపు తెరవండి" }, { "Close north door", "ఉత్తరం తలుపు మూయండి" },
+            { "Open kitchen door", "వంటగది తలుపు తెరవండి" }, { "Close kitchen door", "వంటగది తలుపు మూయండి" }, { "Open puja door", "పూజ గది తలుపు తెరవండి" }, { "Close puja door", "పూజ గది తలుపు మూయండి" },
+            { "Open mother's room door", "అమ్మ గది తలుపు తెరవండి" }, { "Close mother's room door", "అమ్మ గది తలుపు మూయండి" }, { "Open c bedroom door", "అమ్మ గది తలుపు తెరవండి" }, { "Close c bedroom door", "అమ్మ గది తలుపు మూయండి" },
+            { "Open master bedroom door", "పెద్ద పడకగది తలుపు తెరవండి" }, { "Close master bedroom door", "పెద్ద పడకగది తలుపు మూయండి" },
+            { "Open bathroom door", "స్నానాల గది తలుపు తెరవండి" }, { "Close bathroom door", "స్నానాల గది తలుపు మూయండి" }, { "Open toilet door", "స్నానాల గది తలుపు తెరవండి" }, { "Close toilet door", "స్నానాల గది తలుపు మూయండి" },
+            { "Switch TV on", "టీవీ పెట్టండి" }, { "Switch TV off", "టీవీ ఆపండి" },
+            // list of views on a computer
+            { "Title", "హంస సాంబలక్ష్మి నిలయం" }, { "Walk (first person)", "ఇంట్లో నడక" }, { "Orbit (drag / scroll)", "ఇంటి చుట్టూ" }, { "Gate (arriving from path F)", "గేటు దగ్గర" }, { "Plan view (roof off, true top-down)", "ఇంటి ప్లాన్" },
+            { "Hall (from main door)", "హాలు, తలుపు నుండి" }, { "Hall (towards sofa and main door)", "హాలు, సోఫా వైపు" }, { "Bathroom (bathing side)", "స్నానం చేసే వైపు" }, { "Bathroom (clothes side)", "బట్టలు పెట్టే వైపు" },
+            { "Front elevation", "ఇంటి ముందు వైపు" }, { "Stairs and north door", "మెట్లు, ఉత్తరం తలుపు" },
+            // two houses
+            { "House 1", "మొదటి ఇల్లు" }, { "House 2", "కొత్త ఇల్లు" }, { "Go to house 1", "మొదటి ఇల్లు చూడండి" }, { "Go to house 2", "కొత్త ఇల్లు చూడండి" }, { "Opening the house", "ఇల్లు తెరుచుకుంటోంది" },
+            { "Click to look around", "చుట్టూ చూడటానికి క్లిక్ చేయండి" },
+            // short hints
+            { "Walk", "నడక" }, { "Door or TV", "తలుపు, టీవీ" }, { "Fans", "ఫ్యాన్లు" }, { "Roof cover", "పైకప్పు" }, { "Next view", "తరువాతి దృశ్యం" }, { "Hide", "దాచు" }, { "Other house", "మరో ఇల్లు" },
+            { "Other language", "English" },
+            // how to move, for people who never played a game
+            { "How to move", "ఎలా నడవాలి?" }, { "Skip", "దాటవేయి" }, { "Got it", "అర్థమైంది" }, { "Guide walk", "ఇక్కడ వేలు పెట్టి పైకి జరపండి.\nముందుకు నడుస్తారు." }, { "Guide look", "తెరపై వేలు పెట్టి పక్కకు జరపండి.\nచుట్టూ చూడవచ్చు." },
+            { "Guide door", "తలుపును తాకితే తెరుచుకుంటుంది" }, { "Guide menu", "ఏ గదికైనా నేరుగా వెళ్ళడానికి\nమెనూ నొక్కండి" }, { "Guide turn", "వేలుతో జరిపితే ఇల్లు తిరుగుతుంది.\nరెండు వేళ్లతో పెద్దది చేయండి." },
+            { "Guide keys", "పై బాణం నొక్కి పట్టుకోండి.\nముందుకు నడుస్తారు." }, { "Guide mouse", "మౌస్ పక్కకు జరపండి.\nచుట్టూ చూడవచ్చు." }, { "Guide drag", "మౌస్ బటన్ నొక్కి జరపండి.\nచుట్టూ చూడవచ్చు." },
+            { "Guide door key", "తలుపు తెరవడానికి" }, { "Guide menu key", "ఏ గదికైనా నేరుగా వెళ్ళడానికి" },
+        };
+
+        // English where it is not simply the key above
+        static readonly Dictionary<string, string> english = new Dictionary<string, string>
+        {
+            { "Title", "Hamsa Sambalakshmi Nilayam" }, { "Other language", "తెలుగు" }, { "Puja", "Puja corner" }, { "Toilet", "Bathroom" }, { "Open toilet door", "Open bathroom door" }, { "Close toilet door", "Close bathroom door" },
+            { "Open c bedroom door", "Open mother's room door" }, { "Close c bedroom door", "Close mother's room door" }, { "Fans on", "Turn fans on" }, { "Fans off", "Turn fans off" },
+            { "Walk (first person)", "Walk inside" }, { "Orbit (drag / scroll)", "Around the house" }, { "Gate (arriving from path F)", "At the gate" }, { "Plan view (roof off, true top-down)", "Floor plan" },
+            { "Hall (from main door)", "Hall from the door" }, { "Hall (towards sofa and main door)", "Hall to the sofa" }, { "Bathroom (bathing side)", "Bathroom, shower" }, { "Bathroom (clothes side)", "Bathroom, clothes" },
+            { "Front elevation", "Front view" }, { "House 1", "First house" }, { "House 2", "New house" }, { "Go to house 1", "See the first house" }, { "Go to house 2", "See the new house" },
+            { "Guide walk", "Put your thumb here and push up.\nYou walk forward." }, { "Guide look", "Put a finger here and slide it sideways.\nYou look around." }, { "Guide door", "Tap a door to open it" }, { "Guide menu", "Press Menu to go\nstraight to any room" },
+            { "Guide turn", "Slide a finger to turn the house.\nUse two fingers to zoom in." }, { "Guide keys", "Hold the up arrow key.\nYou walk forward." }, { "Guide mouse", "Move the mouse.\nYou look around." },
+            { "Guide drag", "Hold the mouse button\nand move to look around." }, { "Guide door key", "Open a door" }, { "Guide menu key", "Go straight to any room" },
+        };
+
+        public static bool English { get; private set; }
+        public static string Text(string key) => !English ? words[key] : EnglishOf(key);
+        public static string EnglishOf(string key) => english.TryGetValue(key, out var en) ? en : key;
+
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
+        static void Remember() { English = PlayerPrefs.GetInt("English", 0) == 1; }
+
+        public static void SetEnglish(bool on)
+        {
+            if (English == on) return;
+            English = on; PlayerPrefs.SetInt("English", on ? 1 : 0); PlayerPrefs.Save(); HousePage.Tell(on);
+            var d = Object.FindAnyObjectByType<CameraDirector>(); if (d) d.PlanLanguage();
+        }
+
+        // labels on the plan: file name of the Telugu picture -> its English picture (list written together with the sentences)
+        static Dictionary<string, string> plan;
+        public static Texture2D PlanEnglish(string teluguFile)
+        {
+            if (plan == null) { plan = new Dictionary<string, string>(); var list = Resources.Load<TextAsset>("Telugu/plan_english"); if (list) foreach (var l in list.text.Split('\n')) { var c = l.Trim().Split('\t'); if (c.Length == 2) plan[c[0]] = c[1]; } }
+            return plan.TryGetValue(teluguFile, out var en) ? Resources.Load<Texture2D>("Telugu/" + en) : null;
+        }
+
+        static readonly Dictionary<string, Texture2D> cache = new Dictionary<string, Texture2D>();
+
+        // file name of a sentence: the same text always gives the same name
+        public static string Id(string telugu)
+        {
+            ulong h = 14695981039346656037UL; foreach (char c in telugu) { h ^= c; h *= 1099511628211UL; }
+            return "te_" + h.ToString("x16");
+        }
+
+        public static Texture2D Picture(string telugu)
+        {
+            if (cache.TryGetValue(telugu, out var t) && t) return t;
+            t = Resources.Load<Texture2D>("Telugu/" + Id(telugu)); if (t) cache[telugu] = t; return t;
+        }
+
+        static Texture2D Of(string key) => key != null && words.ContainsKey(key) ? Picture(Text(key)) : null;
+
+        // size = letter size in pixels
+        public static float Width(string key, float size)
+        {
+            var t = Of(key); return t ? t.width * size / FONT : GUI.skin.label.CalcSize(new GUIContent(key)).x;
+        }
+
+        // draws the sentence for a key in the chosen language, made smaller only when it would not fit the box
+        public static void Draw(Rect r, string key, float size, Color color, TextAnchor anchor = TextAnchor.MiddleCenter)
+        {
+            var t = Of(key);
+            if (!t)
+            {   // no picture yet: show the English
+                var st = new GUIStyle(GUI.skin.label) { alignment = anchor, fontSize = Mathf.RoundToInt(size), fontStyle = FontStyle.Bold, wordWrap = true }; st.normal.textColor = color; GUI.Label(r, key, st); return;
+            }
+            float k = size / FONT; k = Mathf.Min(k, r.width / t.width, r.height * (t.height > LINE ? 1f : 1.25f) / t.height); float w = t.width * k, h = t.height * k;
+            float x = anchor == TextAnchor.MiddleLeft ? r.x : r.center.x - w / 2;
+            GUI.DrawTexture(new Rect(x, r.center.y - h / 2, w, h), t, ScaleMode.StretchToFill, true, 0, HouseMenu.True(color), 0, 0);
+        }
+    }
+}

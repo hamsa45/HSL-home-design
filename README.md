@@ -1,1 +1,18 @@
 # HSL-home-design
+
+Hamsa Sambalakshmi Nilayam: a two-bedroom house (595 sq ft plinth, 745 sq ft slab) to walk through at real size, in Telugu and English.
+
+Open it in the browser: https://hamsasambalakshmi-house-design.web.app
+
+## Work on it
+
+- Open this folder in Unity 6000.6.5f1 with the Android and Web modules.
+- The new house is `Assets/House/IndirammaHouse_F.unity`, the first one is `Assets/House/IndirammaHouse_E.unity`.
+- Phone app: Unity menu **Indiramma > Build Android app**.
+- Web app: Unity menu **Indiramma > Build web app**, try it with `python3 Tools/web_test.py`, then publish:
+
+```bash
+cd WebApp && firebase deploy --only hosting
+```
+
+Finished builds are not kept in this repository. Furniture, textures and sky are CC0, see `Assets/House/ASSET_CREDITS.md`.

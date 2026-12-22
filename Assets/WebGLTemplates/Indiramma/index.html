@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#CFE0EA">
+<title>{{{ PRODUCT_NAME }}}</title>
+<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<style>
+  /* colours of a village home: blue limewash wall, turmeric doorstep with kumkum dots, granite */
+  :root { --lime: #CFE0EA; --white: #FBFCFB; --granite: #22282D; --turmeric: #F2B21B; --kumkum: #A61F2B; --bare: #E4D9BC; --gap: clamp(8px, 1.1vmin + 2px, 14px); }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: var(--lime); color: var(--granite); overflow: hidden; overscroll-behavior: none; font-family: "Kohinoor Telugu", "Noto Sans Telugu", "Nirmala UI", "Telugu Sangam MN", system-ui, sans-serif; }
+  canvas { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; outline: none; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
+
+  #cover { position: fixed; inset: 0; z-index: 2; overflow: auto; display: grid; place-items: center; background: var(--lime); transition: opacity .35s;
+    padding: max(var(--gap), env(safe-area-inset-top)) max(var(--gap), env(safe-area-inset-right)) max(var(--gap), env(safe-area-inset-bottom)) max(var(--gap), env(safe-area-inset-left)); }
+  #cover.gone { opacity: 0; pointer-events: none; visibility: hidden; transition: opacity .35s, visibility 0s .35s; }
+  #bento { display: grid; gap: var(--gap); width: 100%; height: 100%; max-width: 1760px; max-height: 1000px; grid-template-columns: repeat(6, minmax(0, 1fr)); grid-template-rows: repeat(3, minmax(0, 1fr)) minmax(58px, .5fr);
+    grid-template-areas: "name name gate gate gate plan" "hall kitchen gate gate gate plan" "hall kitchen gate gate gate first" "enter enter enter enter enter lang"; }
+
+  button { font: inherit; color: inherit; border: 0; padding: 0; background: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  button:focus-visible { outline: 4px solid var(--granite); outline-offset: 2px; }
+
+  #name { grid-area: name; display: flex; flex-direction: column; justify-content: center; gap: .1em; padding: 6px clamp(12px, 1.6vw, 26px); border-radius: 20px; background: var(--white); }
+  h1 { margin: 0; font-size: clamp(18px, 2.25vw, 34px); line-height: 1.35; font-weight: 600; text-wrap: balance; }
+  #name p { margin: 0; font-size: clamp(13px, 1.25vw, 18px); line-height: 1.5; }
+
+  .photo { position: relative; overflow: hidden; border-radius: 18px; background: #B7CBD7; }
+  .photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .photo span { position: absolute; left: 8px; bottom: 8px; max-width: calc(100% - 16px); padding: 2px 11px; border-radius: 10px; background: var(--white); font-size: clamp(13px, 1.25vw, 18px); line-height: 1.65; font-weight: 600; }
+  .photo[aria-pressed="true"] { box-shadow: 0 0 0 4px var(--kumkum); }
+  #gate { grid-area: gate; border-radius: 28px; } #hall { grid-area: hall; } #kitchen { grid-area: kitchen; } #plan { grid-area: plan; } #first { grid-area: first; }
+
+  /* the doorstep: turmeric is painted on as the house loads, one kumkum dot for every tenth of it */
+  #start { grid-area: enter; position: relative; overflow: hidden; display: flex; flex-direction: column; justify-content: space-evenly; align-items: stretch; border-radius: 6px; background: var(--bare); text-align: left; }
+  #start:disabled { cursor: progress; }
+  #fill { position: absolute; inset: 0; background: var(--turmeric); transform: scaleX(0); transform-origin: left; transition: transform .25s; }
+  #note { position: relative; padding: 0 clamp(14px, 2vw, 32px); font-size: clamp(15px, 1.5vw, 21px); line-height: 1.35; font-weight: 600; }
+  #start.ready #note { font-size: clamp(20px, 2.1vw, 32px); }
+  #dots { position: relative; display: flex; justify-content: space-around; }
+  #dots i { width: clamp(9px, 1vw, 15px); aspect-ratio: 1; border-radius: 50%; background: var(--kumkum); transform: scale(0); transition: transform .25s; }
+  #dots i.on { transform: scale(1); }
+  #start.fail { cursor: default; background: var(--white); } #start.fail #dots, #start.fail #fill { display: none; }
+
+  #lang { grid-area: lang; display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px; border-radius: 18px; background: var(--white); }
+  #lang button { border-radius: 14px; font-size: clamp(13px, 1.25vw, 18px); font-weight: 600; min-height: 44px; }
+  #lang button[aria-pressed="true"] { background: var(--granite); color: var(--white); }
+
+  #turn { position: fixed; inset: 0; z-index: 3; display: none; flex-direction: column; gap: 44px; align-items: center; justify-content: center; padding: 24px; text-align: center; font-size: 22px; line-height: 1.6; font-weight: 600; background: var(--lime); }
+  #turn i { display: block; width: 92px; height: 168px; border: 7px solid var(--granite); border-radius: 20px; background: linear-gradient(var(--turmeric) 0 0) 50% 94% / 26px 6px no-repeat, var(--white); animation: turn 2.6s ease-in-out infinite; }
+  @keyframes turn { 0%, 20% { transform: rotate(0); } 55%, 85% { transform: rotate(-90deg); } 100% { transform: rotate(0); } }
+  #turn p { margin: 0; }
+  @media (orientation: portrait) and (pointer: coarse) { body.inside #turn { display: flex; } }
+
+  @media (orientation: portrait) {
+    #bento { max-width: 620px; max-height: 1100px; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: auto minmax(0, 1.7fr) minmax(64px, .42fr) minmax(0, 1fr) minmax(0, 1fr) auto; grid-template-areas: "name name" "gate gate" "enter enter" "hall kitchen" "plan first" "lang lang"; }
+    #name { padding: 12px 18px; } h1 { font-size: clamp(21px, 6vw, 34px); } #name p, .photo span, #lang button { font-size: 15px; } #note { font-size: 16px; } #start.ready #note { font-size: 23px; }
+  }
+  @media (orientation: landscape) and (max-width: 760px) { #lang { grid-template-columns: 1fr; } #lang button { min-height: 0; } }
+  @media (prefers-reduced-motion: reduce) { #cover, #cover.gone, #fill, #dots i { transition: none; } #turn i { animation: none; transform: rotate(-90deg); } }
+</style>
+</head>
+<body>
+<canvas id="unity-canvas" tabindex="-1"></canvas>
+<div id="cover">
+  <main id="bento">
+    <header id="name"><h1 data-t="title"></h1><p data-t="about"></p></header>
+    <button class="photo" id="gate" data-place="Gate" type="button"><img src="img/gate.jpg" alt=""><span data-t="gate"></span></button>
+    <button class="photo" id="hall" data-place="Hall" type="button"><img src="img/hall.jpg" alt=""><span data-t="hall"></span></button>
+    <button class="photo" id="kitchen" data-place="Kitchen" type="button"><img src="img/kitchen.jpg" alt=""><span data-t="kitchen"></span></button>
+    <button class="photo" id="plan" data-place="Floor plan" type="button"><img src="img/plan.jpg" alt=""><span data-t="plan"></span></button>
+    <button class="photo" id="first" data-place="Other house" type="button"><img src="img/first.jpg" alt=""><span data-t="first"></span></button>
+    <button id="start" type="button" disabled><span id="fill"></span><span id="note" role="status"></span><span id="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></button>
+    <div id="lang" role="group" aria-label="భాష / Language"><button type="button" lang="te" data-lang="te">తెలుగు</button><button type="button" lang="en" data-lang="en">English</button></div>
+  </main>
+</div>
+<div id="turn"><i></i><p data-t="turn"></p></div>
+<script>
+  const words = {
+    te: { title: {{{ JSON.stringify(PRODUCT_NAME) }}}, about: "రెండు పడకగదుల ఇల్లు, 595 చ.అ.", gate: "గేటు", hall: "హాలు", kitchen: "వంటగది", plan: "ఇంటి ప్లాన్", first: "మొదటి ఇల్లు", loading: "ఇల్లు తెరుచుకుంటోంది…", enter: "లోపలికి రండి", turn: "ఫోన్‌ను అడ్డంగా తిప్పండి",
+      browser: "ఈ బ్రౌజర్‌లో ఇల్లు తెరవడం కుదరలేదు. Chrome లో తెరవండి.", net: "ఇల్లు తెరవడం కుదరలేదు. ఇంటర్నెట్ చూసి, పేజీని మళ్లీ తెరవండి." },
+    en: { title: "Hamsa Sambalakshmi Nilayam", about: "Two-bedroom house, 595 sq ft", gate: "Gate", hall: "Hall", kitchen: "Kitchen", plan: "Floor plan", first: "First house", loading: "Opening the house…", enter: "Come in", turn: "Turn your phone sideways",
+      browser: "The house can't open in this browser. Open this page in Chrome.", net: "The house didn't open. Check your internet and reload the page." }
+  };
+  const $ = id => document.getElementById(id), canvas = $("unity-canvas"), all = q => [...document.querySelectorAll(q)];
+  const touch = matchMedia("(pointer: coarse)").matches || /[?&]touch/.test(location.search);
+  let lang = "te", state = "loading", percent = 0, place = "Gate";
+  try { if (localStorage.getItem("house-language") === "en") lang = "en"; } catch (e) { /* private window: starts in Telugu */ }
+
+  function show() {
+    const w = words[lang]; document.documentElement.lang = lang; document.title = w.title;
+    all("[data-t]").forEach(e => { e.textContent = w[e.dataset.t]; });
+    all("[data-lang]").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === lang));
+    $("note").textContent = state === "loading" ? w.loading + " " + percent + "%" : state === "ready" ? w.enter : w[state];
+  }
+  // from a button here, or from the language tile inside the house
+  window.houseLanguage = (code, fromApp) => {
+    lang = code; try { localStorage.setItem("house-language", code); } catch (e) { /* private window */ }
+    show(); if (window.house && !fromApp) window.house.SendMessage("House page", "Language", code);
+  };
+  all("[data-lang]").forEach(b => { b.onclick = () => window.houseLanguage(b.dataset.lang); });
+
+  const progress = p => { percent = Math.round(p * 100); $("fill").style.transform = `scaleX(${p})`; all("#dots i").forEach((d, i) => d.classList.toggle("on", percent >= (i + 1) * 10)); show(); };
+  const fail = why => { state = why; $("start").disabled = true; $("start").classList.add("fail"); show(); };
+
+  async function enter() {
+    if (state !== "ready") return;
+    window.house.SendMessage("House page", "Language", lang); window.house.SendMessage("House page", "Enter", place);
+    $("cover").classList.add("gone"); document.body.classList.add("inside"); canvas.focus();
+    if (!touch) return;
+    try { await document.documentElement.requestFullscreen({ navigationUI: "hide" }); await screen.orientation.lock("landscape"); } catch (e) { /* iPhones have no full screen for pages: the turn-the-phone note helps there */ }
+  }
+  $("start").onclick = enter;
+  // a photo goes straight to that place; while the house is still loading it is remembered for "Come in"
+  all(".photo").forEach(b => { b.onclick = () => { place = b.dataset.place; if (state === "ready") return enter(); all(".photo").forEach(o => o.setAttribute("aria-pressed", o === b)); }; });
+
+  const config = {
+    arguments: touch ? ["-touch"] : [],
+    dataUrl: "Build/{{{ DATA_FILENAME }}}",
+    frameworkUrl: "Build/{{{ FRAMEWORK_FILENAME }}}",
+    codeUrl: "Build/{{{ CODE_FILENAME }}}",
+    streamingAssetsUrl: "StreamingAssets",
+    companyName: {{{ JSON.stringify(COMPANY_NAME) }}},
+    productName: {{{ JSON.stringify(PRODUCT_NAME) }}},
+    productVersion: {{{ JSON.stringify(PRODUCT_VERSION) }}},
+    errorHandler: message => /pointer ?lock|WrongDocument/i.test(message),      // the browser will not hold the mouse: drag to look instead
+    showBanner: (message, type) => { console[type === "error" ? "error" : "warn"](message); }
+  };
+  // sharp enough, but never more pixels than a phone can draw smoothly
+  config.devicePixelRatio = Math.min(devicePixelRatio || 1, Math.max(1, 1080 / Math.min(screen.width, screen.height)));
+
+  progress(0);
+  if (!document.createElement("canvas").getContext("webgl2")) fail("browser");
+  else {
+    const s = document.createElement("script");
+    s.src = "Build/{{{ LOADER_FILENAME }}}";
+    s.onerror = () => fail("net");
+    s.onload = () => createUnityInstance(canvas, config, progress)
+      .then(unity => { window.house = unity; progress(1); state = "ready"; $("start").disabled = false; $("start").classList.add("ready"); show(); $("start").focus({ preventScroll: true, focusVisible: false }); })
+      .catch(e => { console.error(e); fail("net"); });
+    document.body.appendChild(s);
+  }
+</script>
+</body>
+</html>
