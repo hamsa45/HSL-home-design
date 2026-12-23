@@ -18,9 +18,10 @@ cut("F/06_Kitchen", app + "F_Kitchen", 80, 100, 1400, 700, 512); cut("E/06_Kitch
 cut("F/08_Bathroom", app + "F_Bathroom", 330, 0, 900, 900, 256); cut("E/11_Toilet", app + "E_Bathroom", 300, 0, 900, 900, 256)
 cut("F/11_Master_bedroom", app + "F_Master", 560, 0, 450, 900, 256); cut("E/07_Master_bedroom", app + "E_Master", 760, 0, 450, 900, 256); cut("F/10_Mothers_room", app + "F_Mother", 560, 0, 450, 900, 256); cut("E/08_Mothers_room", app + "E_Mother", 760, 0, 450, 900, 256)
 cut("F/03_Gate", app + "Gate", 560, 0, 900, 900, 256); cut("F/14_Stairs_and_north_door", app + "Roof", 600, 40, 700, 700, 256); cut("F/02_Orbit", app + "Around", 430, 130, 760, 760, 256); cut("F/13_Front_elevation", app + "Front", 760, 30, 780, 780, 256)
-// web start page
-cut("F/03_Gate", web + "gate", 330, 0, 1270, 900, 1100); cut("F/05_Hall", web + "hall", 380, 0, 900, 900, 560); cut("F/06_Kitchen", web + "kitchen", 230, 0, 900, 900, 560)
-cut("F/04_Plan_view", web + "plan", 400, 14, 760, 850, 560); cut("E/05_Hall", web + "first", 200, 0, 1160, 900, 480)
+// web start page: the house from outside, then the rooms of each design
+cut("F/13_Front_elevation", web + "front", 0, 0, 1600, 900, 1400)
+cut("F/05_Hall", web + "hall_F", 280, 0, 1200, 900, 480); cut("F/06_Kitchen", web + "kitchen_F", 130, 0, 1200, 900, 480); cut("F/08_Bathroom", web + "bath_F", 200, 0, 1200, 900, 480); cut("F/07_Puja", web + "puja_F", 540, 60, 800, 800, 320)
+cut("E/05_Hall", web + "hall_E", 280, 0, 1200, 900, 480); cut("E/06_Kitchen", web + "kitchen_E", 130, 0, 1200, 900, 480); cut("E/11_Toilet", web + "bath_E", 200, 0, 1200, 900, 480); cut("E/10_Puja_room", web + "puja_E", 400, 40, 800, 800, 320)
 
 // icons: white on clear, coloured by the app
 func icon(_ name: String, _ draw: () -> Void) {
@@ -43,6 +44,11 @@ icon("up") { line([(18, 34), (48, 64), (78, 34)]) }
 icon("down") { line([(18, 62), (48, 32), (78, 62)]) }
 icon("left") { line([(62, 18), (32, 48), (62, 78)]) }
 icon("right") { line([(34, 18), (64, 48), (34, 78)]) }
+icon("empty") { line([(20, 20), (20, 76), (76, 76), (76, 20)], close: true) }
+icon("plus") { line([(14, 48), (82, 48)]); line([(48, 14), (48, 82)]) }
+icon("minus") { line([(14, 48), (82, 48)]) }
+icon("whole") { for (x, y) in [(1.0, 1.0), (-1.0, 1.0), (1.0, -1.0), (-1.0, -1.0)] { line([(48 + x * 34, 48 + y * 14), (48 + x * 34, 48 + y * 34), (48 + x * 14, 48 + y * 34)]) } }
+icon("home") { line([(10, 48), (48, 84), (86, 48)]); line([(22, 44), (22, 12), (74, 12), (74, 44)]); line([(48, 14), (48, 34)]) }
 icon("tick") { line([(16, 48), (40, 24), (82, 74)]) }
 icon("walk") { dot(52, 82, 10); line([(50, 62), (44, 38)]); line([(44, 38), (60, 26), (64, 8)]); line([(44, 38), (34, 22), (20, 10)]); line([(50, 62), (66, 50), (76, 52)]); line([(50, 62), (32, 56), (26, 42)]) }
 icon("look") { dot(48, 62, 15); line([(26, 14), (28, 26), (40, 34), (56, 34), (68, 26), (70, 14)]); line([(16, 74), (6, 62), (16, 50)]); line([(80, 74), (90, 62), (80, 50)]) }

@@ -1,121 +1,182 @@
 <!DOCTYPE html>
-<html lang="te">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#CFE0EA">
-<title>{{{ PRODUCT_NAME }}}</title>
+<title>Hamsa Sambalakshmi Nilayam</title>
 <link rel="icon" href="icon.png">
 <link rel="apple-touch-icon" href="icon.png">
 <style>
   /* colours of a village home: blue limewash wall, turmeric doorstep with kumkum dots, granite */
-  :root { --lime: #CFE0EA; --white: #FBFCFB; --granite: #22282D; --turmeric: #F2B21B; --kumkum: #A61F2B; --bare: #E4D9BC; --gap: clamp(8px, 1.1vmin + 2px, 14px); }
+  :root { --lime: #CFE0EA; --white: #FBFCFB; --granite: #22282D; --turmeric: #F2B21B; --kumkum: #A61F2B; --bare: #E4D9BC; }
   * { box-sizing: border-box; }
   html, body { margin: 0; height: 100%; background: var(--lime); color: var(--granite); overflow: hidden; overscroll-behavior: none; font-family: "Kohinoor Telugu", "Noto Sans Telugu", "Nirmala UI", "Telugu Sangam MN", system-ui, sans-serif; }
   canvas { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; outline: none; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
-
-  #cover { position: fixed; inset: 0; z-index: 2; overflow: auto; display: grid; place-items: center; background: var(--lime); transition: opacity .35s;
-    padding: max(var(--gap), env(safe-area-inset-top)) max(var(--gap), env(safe-area-inset-right)) max(var(--gap), env(safe-area-inset-bottom)) max(var(--gap), env(safe-area-inset-left)); }
-  #cover.gone { opacity: 0; pointer-events: none; visibility: hidden; transition: opacity .35s, visibility 0s .35s; }
-  #bento { display: grid; gap: var(--gap); width: 100%; height: 100%; max-width: 1760px; max-height: 1000px; grid-template-columns: repeat(6, minmax(0, 1fr)); grid-template-rows: repeat(3, minmax(0, 1fr)) minmax(58px, .5fr);
-    grid-template-areas: "name name gate gate gate plan" "hall kitchen gate gate gate plan" "hall kitchen gate gate gate first" "enter enter enter enter enter lang"; }
-
   button { font: inherit; color: inherit; border: 0; padding: 0; background: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
   button:focus-visible { outline: 4px solid var(--granite); outline-offset: 2px; }
 
-  #name { grid-area: name; display: flex; flex-direction: column; justify-content: center; gap: .1em; padding: 6px clamp(12px, 1.6vw, 26px); border-radius: 20px; background: var(--white); }
-  h1 { margin: 0; font-size: clamp(18px, 2.25vw, 34px); line-height: 1.35; font-weight: 600; text-wrap: balance; }
-  #name p { margin: 0; font-size: clamp(13px, 1.25vw, 18px); line-height: 1.5; }
+  /* the home screen always lies on its side on a phone: held upright, the whole page is turned, so people turn the phone */
+  #cover { position: fixed; inset: 0; z-index: 2; background: var(--lime); container-type: size; transition: opacity .3s; }
+  #cover.gone { opacity: 0; pointer-events: none; visibility: hidden; transition: opacity .3s, visibility 0s .3s; }
+  @media (orientation: portrait) and (pointer: coarse) { #cover { inset: 0 auto auto 0; width: 100vh; width: 100dvh; height: 100vw; height: 100dvw; transform-origin: 0 0; transform: translateX(100vw) rotate(90deg); } }
 
-  .photo { position: relative; overflow: hidden; border-radius: 18px; background: #B7CBD7; }
+  /* u: one text step, from the smaller side of the screen */
+  #home { --u: clamp(12px, 3.6vmin, 20px); --u: clamp(12px, min(3.7cqh, 2cqw), 21px); --gap: calc(var(--u) * .65); height: 100%; max-width: 1800px; margin: auto; display: grid; gap: var(--gap); font-size: var(--u);
+    padding: max(var(--gap), env(safe-area-inset-top)) max(var(--gap), env(safe-area-inset-right)) max(var(--gap), env(safe-area-inset-bottom)) max(var(--gap), env(safe-area-inset-left));
+    grid-template-columns: minmax(0, 1.75fr) minmax(0, .72fr) minmax(0, .72fr); grid-template-rows: calc(var(--u) * 3.1) minmax(0, 1fr) minmax(0, 1fr) calc(var(--u) * 6.9); grid-template-areas: "front lang lang" "front hall kitchen" "front bath plan" "row row row"; }
+
+  .photo { position: relative; overflow: hidden; border-radius: calc(var(--u) * 1.1); background: #B7CBD7; text-align: left; }
   .photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-  .photo span { position: absolute; left: 8px; bottom: 8px; max-width: calc(100% - 16px); padding: 2px 11px; border-radius: 10px; background: var(--white); font-size: clamp(13px, 1.25vw, 18px); line-height: 1.65; font-weight: 600; }
+  .photo span { position: absolute; left: .5em; bottom: .5em; max-width: calc(100% - 1em); padding: .05em .7em; border-radius: .6em; background: var(--white); line-height: 1.6; font-weight: 600; }
   .photo[aria-pressed="true"] { box-shadow: 0 0 0 4px var(--kumkum); }
-  #gate { grid-area: gate; border-radius: 28px; } #hall { grid-area: hall; } #kitchen { grid-area: kitchen; } #plan { grid-area: plan; } #first { grid-area: first; }
+  #hall { grid-area: hall; } #kitchen { grid-area: kitchen; } #bath { grid-area: bath; }
+  #plan { grid-area: plan; background: var(--white); } #plan img { object-fit: contain; object-position: 100% 50%; padding: .35em .7em .35em 45%; } #plan span { padding: 0 0 0 .3em; background: none; }
+  #plan { container-type: size; } @container (max-aspect-ratio: 13/10) { #plan img { object-position: 50% 50%; padding: .4em .4em 2.2em; } }
+
+  /* the chosen house */
+  #front { grid-area: front; position: relative; overflow: hidden; border-radius: calc(var(--u) * 1.7); display: flex; flex-direction: column; align-items: flex-start; gap: .5em; padding: .7em; background: #B9CCD8; }
+  #front > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 70% 30%; }
+  #front > * { position: relative; }
+  h1 { margin: 0 0 auto; padding: .1em .75em; border-radius: .7em; background: var(--white); font-size: 1.12em; line-height: 1.7; font-weight: 600; }
+  #about { padding: .45em .95em .55em; border-radius: 1em; background: var(--white); max-width: 100%; }
+  #about h2 { margin: 0; font-size: 1.5em; line-height: 1.35; font-weight: 700; }
+  #about p { margin: 0; line-height: 1.4; }
 
   /* the doorstep: turmeric is painted on as the house loads, one kumkum dot for every tenth of it */
-  #start { grid-area: enter; position: relative; overflow: hidden; display: flex; flex-direction: column; justify-content: space-evenly; align-items: stretch; border-radius: 6px; background: var(--bare); text-align: left; }
+  #start { position: relative; overflow: hidden; display: flex; flex-direction: column; justify-content: space-evenly; width: min(100%, 24em); height: 3.9em; flex: none; border-radius: .4em; background: var(--bare); text-align: left; }
   #start:disabled { cursor: progress; }
   #fill { position: absolute; inset: 0; background: var(--turmeric); transform: scaleX(0); transform-origin: left; transition: transform .25s; }
-  #note { position: relative; padding: 0 clamp(14px, 2vw, 32px); font-size: clamp(15px, 1.5vw, 21px); line-height: 1.35; font-weight: 600; }
-  #start.ready #note { font-size: clamp(20px, 2.1vw, 32px); }
+  #note { position: relative; padding: 0 1em; line-height: 1.35; font-weight: 600; }
+  #start.ready #note { font-size: 1.4em; padding: 0 .75em; font-weight: 700; }
   #dots { position: relative; display: flex; justify-content: space-around; }
-  #dots i { width: clamp(9px, 1vw, 15px); aspect-ratio: 1; border-radius: 50%; background: var(--kumkum); transform: scale(0); transition: transform .25s; }
+  #dots i { width: .62em; aspect-ratio: 1; border-radius: 50%; background: var(--kumkum); transform: scale(0); transition: transform .25s; }
   #dots i.on { transform: scale(1); }
-  #start.fail { cursor: default; background: var(--white); } #start.fail #dots, #start.fail #fill { display: none; }
+  #start.fail { cursor: default; background: var(--white); height: auto; padding: .6em 0; } #start.fail #dots, #start.fail #fill { display: none; }
 
-  #lang { grid-area: lang; display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px; border-radius: 18px; background: var(--white); }
-  #lang button { border-radius: 14px; font-size: clamp(13px, 1.25vw, 18px); font-weight: 600; min-height: 44px; }
-  #lang button[aria-pressed="true"] { background: var(--granite); color: var(--white); }
+  /* language: the first letter of each alphabet and its name */
+  #lang { grid-area: lang; justify-self: end; display: flex; gap: .2em; padding: .25em; border-radius: 1.1em; background: var(--white); }
+  #lang button { display: flex; align-items: center; gap: .45em; padding: 0 1em 0 .35em; border-radius: .9em; font-weight: 600; min-width: 44px; }
+  #lang b { display: grid; place-items: center; width: 1.65em; height: 1.65em; border-radius: .7em; background: var(--lime); font-size: 1.2em; line-height: 1; }
+  #lang button[aria-pressed="true"] { background: var(--granite); color: var(--white); } #lang button[aria-pressed="true"] b { background: var(--turmeric); color: var(--granite); }
+
+  /* the row of house designs, pushed sideways when there are more than fit */
+  #houses { grid-area: row; display: flex; align-items: stretch; gap: var(--gap); min-width: 0; }
+  #houses > p { margin: 0; flex: none; width: 5.4em; align-self: center; font-size: 1.12em; line-height: 1.35; font-weight: 700; }
+  #strip { flex: 1; min-width: 0; display: flex; gap: var(--gap); margin: -5px; padding: 5px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x proximity; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  #strip::-webkit-scrollbar { display: none; }
+  .house { flex: none; width: 20em; display: flex; align-items: center; gap: .8em; padding: .4em; border-radius: calc(var(--u) * 1.1); background: var(--white); text-align: left; scroll-snap-align: start; }
+  .house img { height: 100%; aspect-ratio: 1; object-fit: cover; border-radius: calc(var(--u) * .75); }
+  .house strong { display: block; font-size: 1.22em; line-height: 1.4; } .house small { display: block; font-size: .95em; line-height: 1.35; }
+  .house[aria-checked="true"] { box-shadow: 0 0 0 4px var(--kumkum); }
+  .more { flex: none; width: 3em; border-radius: calc(var(--u) * 1.1); background: var(--granite); color: var(--white); } .more[hidden] { display: none; } .more svg { width: 1.3em; display: block; margin: auto; }
+
+  /* a tall window on a computer */
+  @container (max-aspect-ratio: 1/1) {
+    #home { --u: clamp(12px, 2.6cqw, 20px); grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: calc(var(--u) * 3.1) minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr) calc(var(--u) * 6.9); grid-template-areas: "lang lang" "front front" "hall kitchen" "bath plan" "row row"; }
+  }
 
   #turn { position: fixed; inset: 0; z-index: 3; display: none; flex-direction: column; gap: 44px; align-items: center; justify-content: center; padding: 24px; text-align: center; font-size: 22px; line-height: 1.6; font-weight: 600; background: var(--lime); }
   #turn i { display: block; width: 92px; height: 168px; border: 7px solid var(--granite); border-radius: 20px; background: linear-gradient(var(--turmeric) 0 0) 50% 94% / 26px 6px no-repeat, var(--white); animation: turn 2.6s ease-in-out infinite; }
   @keyframes turn { 0%, 20% { transform: rotate(0); } 55%, 85% { transform: rotate(-90deg); } 100% { transform: rotate(0); } }
   #turn p { margin: 0; }
   @media (orientation: portrait) and (pointer: coarse) { body.inside #turn { display: flex; } }
-
-  @media (orientation: portrait) {
-    #bento { max-width: 620px; max-height: 1100px; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: auto minmax(0, 1.7fr) minmax(64px, .42fr) minmax(0, 1fr) minmax(0, 1fr) auto; grid-template-areas: "name name" "gate gate" "enter enter" "hall kitchen" "plan first" "lang lang"; }
-    #name { padding: 12px 18px; } h1 { font-size: clamp(21px, 6vw, 34px); } #name p, .photo span, #lang button { font-size: 15px; } #note { font-size: 16px; } #start.ready #note { font-size: 23px; }
-  }
-  @media (orientation: landscape) and (max-width: 760px) { #lang { grid-template-columns: 1fr; } #lang button { min-height: 0; } }
   @media (prefers-reduced-motion: reduce) { #cover, #cover.gone, #fill, #dots i { transition: none; } #turn i { animation: none; transform: rotate(-90deg); } }
 </style>
 </head>
 <body>
 <canvas id="unity-canvas" tabindex="-1"></canvas>
 <div id="cover">
-  <main id="bento">
-    <header id="name"><h1 data-t="title"></h1><p data-t="about"></p></header>
-    <button class="photo" id="gate" data-place="Gate" type="button"><img src="img/gate.jpg" alt=""><span data-t="gate"></span></button>
-    <button class="photo" id="hall" data-place="Hall" type="button"><img src="img/hall.jpg" alt=""><span data-t="hall"></span></button>
-    <button class="photo" id="kitchen" data-place="Kitchen" type="button"><img src="img/kitchen.jpg" alt=""><span data-t="kitchen"></span></button>
-    <button class="photo" id="plan" data-place="Floor plan" type="button"><img src="img/plan.jpg" alt=""><span data-t="plan"></span></button>
-    <button class="photo" id="first" data-place="Other house" type="button"><img src="img/first.jpg" alt=""><span data-t="first"></span></button>
-    <button id="start" type="button" disabled><span id="fill"></span><span id="note" role="status"></span><span id="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></button>
-    <div id="lang" role="group" aria-label="భాష / Language"><button type="button" lang="te" data-lang="te">తెలుగు</button><button type="button" lang="en" data-lang="en">English</button></div>
+  <main id="home">
+    <section id="front" aria-labelledby="name">
+      <img src="img/front.jpg" alt="">
+      <h1 data-t="title"></h1>
+      <div id="about"><h2 id="name"></h2><p id="line"></p><p data-t="size"></p></div>
+      <button id="start" type="button" disabled><span id="fill"></span><span id="note" role="status"></span><span id="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></button>
+    </section>
+    <div id="lang" role="group" aria-label="Language / భాష"><button type="button" lang="en" data-lang="en"><b>A</b>English</button><button type="button" lang="te" data-lang="te"><b>అ</b>తెలుగు</button></div>
+    <button class="photo" id="hall" type="button"><img alt=""><span data-t="hall"></span></button>
+    <button class="photo" id="kitchen" type="button"><img alt=""><span data-t="kitchen"></span></button>
+    <button class="photo" id="bath" type="button"><img alt=""><span data-t="bath"></span></button>
+    <button class="photo" id="plan" type="button"><img alt=""><span data-t="plan"></span></button>
+    <section id="houses"><p id="choose" data-t="choose"></p><div id="strip" role="radiogroup" aria-labelledby="choose"></div><button class="more" id="more" type="button" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4l8 8-8 8"/></svg></button></section>
   </main>
 </div>
 <div id="turn"><i></i><p data-t="turn"></p></div>
 <script>
+  // the house designs, newest first. A new one: add a line here and one in Assets/House/Scripts/HouseHome.cs, and its pictures in img/
+  const houses = [
+    { scene: "IndirammaHouse_F", id: "F", card: "kitchen_F", places: { hall: "Hall", kitchen: "Kitchen", bath: "Bathroom", plan: "Floor plan" },
+      en: { name: "New house", line: "Puja corner in the kitchen, bigger bathroom" }, te: { name: "కొత్త ఇల్లు", line: "వంటగదిలోనే పూజ స్థలం, పెద్ద స్నానాల గది" } },
+    { scene: "IndirammaHouse_E", id: "E", card: "puja_E", places: { hall: "Hall", kitchen: "Kitchen", bath: "Toilet", plan: "Floor plan" },
+      en: { name: "First house", line: "Separate puja room" }, te: { name: "మొదటి ఇల్లు", line: "పూజకు వేరే గది" } }
+  ];
   const words = {
-    te: { title: {{{ JSON.stringify(PRODUCT_NAME) }}}, about: "రెండు పడకగదుల ఇల్లు, 595 చ.అ.", gate: "గేటు", hall: "హాలు", kitchen: "వంటగది", plan: "ఇంటి ప్లాన్", first: "మొదటి ఇల్లు", loading: "ఇల్లు తెరుచుకుంటోంది…", enter: "లోపలికి రండి", turn: "ఫోన్‌ను అడ్డంగా తిప్పండి",
-      browser: "ఈ బ్రౌజర్‌లో ఇల్లు తెరవడం కుదరలేదు. Chrome లో తెరవండి.", net: "ఇల్లు తెరవడం కుదరలేదు. ఇంటర్నెట్ చూసి, పేజీని మళ్లీ తెరవండి." },
-    en: { title: "Hamsa Sambalakshmi Nilayam", about: "Two-bedroom house, 595 sq ft", gate: "Gate", hall: "Hall", kitchen: "Kitchen", plan: "Floor plan", first: "First house", loading: "Opening the house…", enter: "Come in", turn: "Turn your phone sideways",
-      browser: "The house can't open in this browser. Open this page in Chrome.", net: "The house didn't open. Check your internet and reload the page." }
+    en: { title: "Hamsa Sambalakshmi Nilayam", size: "2 bedrooms, 595 sq ft", hall: "Hall", kitchen: "Kitchen", bath: "Bathroom", plan: "Floor plan", choose: "Choose a house", more: "More houses", loading: "Opening the house…", enter: "Come in", turn: "Turn your phone sideways",
+      browser: "The house can't open in this browser. Open this page in Chrome.", net: "The house didn't open. Check your internet and reload the page." },
+    te: { title: "హంస సాంబలక్ష్మి నిలయం", size: "2 పడకగదులు, 595 చ.అ.", hall: "హాలు", kitchen: "వంటగది", bath: "స్నానాల గది", plan: "ఇంటి ప్లాన్", choose: "ఇల్లు ఎంచుకోండి", more: "మరిన్ని ఇళ్లు", loading: "ఇల్లు తెరుచుకుంటోంది…", enter: "లోపలికి రండి", turn: "ఫోన్‌ను అడ్డంగా తిప్పండి",
+      browser: "ఈ బ్రౌజర్‌లో ఇల్లు తెరవడం కుదరలేదు. Chrome లో తెరవండి.", net: "ఇల్లు తెరవడం కుదరలేదు. ఇంటర్నెట్ చూసి, పేజీని మళ్లీ తెరవండి." }
   };
-  const $ = id => document.getElementById(id), canvas = $("unity-canvas"), all = q => [...document.querySelectorAll(q)];
+  const $ = id => document.getElementById(id), canvas = $("unity-canvas"), all = q => [...document.querySelectorAll(q)], strip = $("strip");
   const touch = matchMedia("(pointer: coarse)").matches || /[?&]touch/.test(location.search);
-  let lang = "te", state = "loading", percent = 0, place = "Gate";
-  try { if (localStorage.getItem("house-language") === "en") lang = "en"; } catch (e) { /* private window: starts in Telugu */ }
+  let lang = "en", state = "loading", percent = 0, chosen = houses[0], place = "Gate";
+  try { if (localStorage.getItem("house-language") === "te") lang = "te"; } catch (e) { /* private window: starts in English */ }
+
+  strip.append(...houses.map(h => {
+    const b = document.createElement("button"), i = document.createElement("img"), t = document.createElement("span"); b.className = "house"; b.type = "button"; b.setAttribute("role", "radio");
+    i.src = `img/${h.card}.jpg`; i.alt = ""; t.append(document.createElement("strong"), document.createElement("small")); b.append(i, t); b.onclick = () => { if (chosen === h && state === "ready") enter("Gate"); else choose(h); }; h.button = b; return b;
+  }));
 
   function show() {
     const w = words[lang]; document.documentElement.lang = lang; document.title = w.title;
-    all("[data-t]").forEach(e => { e.textContent = w[e.dataset.t]; });
+    all("[data-t]").forEach(e => { e.textContent = w[e.dataset.t]; }); $("more").setAttribute("aria-label", w.more);
     all("[data-lang]").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === lang));
-    $("note").textContent = state === "loading" ? w.loading + " " + percent + "%" : state === "ready" ? w.enter : w[state];
+    houses.forEach(h => { h.button.querySelector("strong").textContent = h[lang].name; h.button.querySelector("small").textContent = h[lang].line; h.button.setAttribute("aria-checked", h === chosen); });
+    $("name").textContent = chosen[lang].name; $("line").textContent = chosen[lang].line; percentShown();
   }
-  // from a button here, or from the language tile inside the house
+  function percentShown() { const w = words[lang]; $("note").textContent = state === "loading" ? w.loading + " " + percent + "%" : state === "ready" ? w.enter : w[state]; }
+  function mark() { all(".photo").forEach(b => b.setAttribute("aria-pressed", chosen.places[b.id] === place)); }
+  // another design: its rooms and its plan
+  function choose(h) {
+    chosen = h; place = "Gate"; for (const id of ["hall", "kitchen", "bath"]) $(id).firstElementChild.src = `img/${id}_${h.id}.jpg`; $("plan").firstElementChild.src = `img/plan_${h.id}.svg`;
+    show(); mark(); h.button.scrollIntoView({ inline: "nearest", block: "nearest" });
+  }
+  // from a button here, or from the language switch inside the house
   window.houseLanguage = (code, fromApp) => {
     lang = code; try { localStorage.setItem("house-language", code); } catch (e) { /* private window */ }
     show(); if (window.house && !fromApp) window.house.SendMessage("House page", "Language", code);
   };
   all("[data-lang]").forEach(b => { b.onclick = () => window.houseLanguage(b.dataset.lang); });
 
-  const progress = p => { percent = Math.round(p * 100); $("fill").style.transform = `scaleX(${p})`; all("#dots i").forEach((d, i) => d.classList.toggle("on", percent >= (i + 1) * 10)); show(); };
+  // computer: the wheel and the arrow move the row
+  const ends = () => { $("more").hidden = strip.scrollWidth - strip.clientWidth - strip.scrollLeft < 12; }; strip.onscroll = ends; new ResizeObserver(() => requestAnimationFrame(ends)).observe(strip);
+  strip.addEventListener("wheel", e => { if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) strip.scrollLeft += e.deltaY; }, { passive: true });
+  $("more").onclick = () => strip.scrollBy({ left: strip.clientWidth * .7, behavior: "smooth" });
+
+  const progress = p => { percent = Math.round(p * 100); $("fill").style.transform = `scaleX(${p})`; all("#dots i").forEach((d, i) => d.classList.toggle("on", percent >= (i + 1) * 10)); percentShown(); };
   const fail = why => { state = why; $("start").disabled = true; $("start").classList.add("fail"); show(); };
 
-  async function enter() {
-    if (state !== "ready") return;
-    window.house.SendMessage("House page", "Language", lang); window.house.SendMessage("House page", "Enter", place);
-    $("cover").classList.add("gone"); document.body.classList.add("inside"); canvas.focus();
-    if (!touch) return;
-    try { await document.documentElement.requestFullscreen({ navigationUI: "hide" }); await screen.orientation.lock("landscape"); } catch (e) { /* iPhones have no full screen for pages: the turn-the-phone note helps there */ }
+  // phones: the whole screen, lying on its side, from the first touch
+  async function sideways() {
+    if (!touch || document.fullscreenElement) return;
+    try { await document.documentElement.requestFullscreen({ navigationUI: "hide" }); await screen.orientation.lock("landscape"); } catch (e) { /* iPhones have no full screen for pages: there the turned page and the turn-the-phone note help */ }
   }
-  $("start").onclick = enter;
+  $("cover").addEventListener("click", sideways, true);
+
+  function enter(where) {
+    if (state !== "ready") return;
+    window.house.SendMessage("House page", "Language", lang); window.house.SendMessage("House page", "Enter", chosen.scene + "/" + where);
+    $("cover").classList.add("gone"); document.body.classList.add("inside"); canvas.focus(); place = "Gate"; history.pushState({ inside: true }, "");
+  }
+  $("start").onclick = () => enter(place);
   // a photo goes straight to that place; while the house is still loading it is remembered for "Come in"
-  all(".photo").forEach(b => { b.onclick = () => { place = b.dataset.place; if (state === "ready") return enter(); all(".photo").forEach(o => o.setAttribute("aria-pressed", o === b)); }; });
+  all(".photo").forEach(b => { b.onclick = () => { place = chosen.places[b.id]; if (state === "ready") enter(place); else mark(); }; });
+
+  // back to all houses: the button inside the house, or the back button of the browser
+  const outside = () => { document.body.classList.remove("inside"); $("cover").classList.remove("gone"); if (document.pointerLockElement) document.exitPointerLock(); mark(); };
+  window.houseHome = () => { if (!document.body.classList.contains("inside")) return; outside(); if (history.state && history.state.inside) history.back(); };
+  addEventListener("popstate", () => { if (!document.body.classList.contains("inside")) return; outside(); window.house.SendMessage("House page", "Leave"); });
 
   const config = {
     arguments: touch ? ["-touch"] : [],
@@ -126,20 +187,20 @@
     companyName: {{{ JSON.stringify(COMPANY_NAME) }}},
     productName: {{{ JSON.stringify(PRODUCT_NAME) }}},
     productVersion: {{{ JSON.stringify(PRODUCT_VERSION) }}},
-    errorHandler: message => /pointer ?lock|WrongDocument/i.test(message),      // the browser will not hold the mouse: drag to look instead
+    errorHandler: message => /pointer ?lock|WrongDocument|ResizeObserver/i.test(message),      // the browser will not hold the mouse: drag to look instead
     showBanner: (message, type) => { console[type === "error" ? "error" : "warn"](message); }
   };
   // sharp enough, but never more pixels than a phone can draw smoothly
   config.devicePixelRatio = Math.min(devicePixelRatio || 1, Math.max(1, 1080 / Math.min(screen.width, screen.height)));
 
-  progress(0);
+  choose(houses[0]); progress(0);
   if (!document.createElement("canvas").getContext("webgl2")) fail("browser");
   else {
     const s = document.createElement("script");
     s.src = "Build/{{{ LOADER_FILENAME }}}";
     s.onerror = () => fail("net");
     s.onload = () => createUnityInstance(canvas, config, progress)
-      .then(unity => { window.house = unity; progress(1); state = "ready"; $("start").disabled = false; $("start").classList.add("ready"); show(); $("start").focus({ preventScroll: true, focusVisible: false }); })
+      .then(unity => { window.house = unity; progress(1); state = "ready"; $("start").disabled = false; $("start").classList.add("ready"); show(); mark(); $("start").focus({ preventScroll: true, focusVisible: false }); })
       .catch(e => { console.error(e); fail("net"); });
     document.body.appendChild(s);
   }

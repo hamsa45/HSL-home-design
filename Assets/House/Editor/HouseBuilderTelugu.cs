@@ -13,13 +13,6 @@ namespace IndirammaHouse
         const string TE_PICS = DIR + "/Resources/Telugu/", TE_LIST = "IndirammaPlan/telugu_sentences.txt";
         static readonly SortedSet<string> teUsed = new SortedSet<string>(System.StringComparer.Ordinal);
 
-        // longer names first, so "Kitchen, puja" is not taken for "Kitchen"
-        static readonly (string te, string en)[] planWords =
-        {
-            ("వంటగది, పూజ", "Kitchen and puja"), ("పెద్ద పడకగది", "Master bedroom"), ("స్నానాల గది", "Bathroom"), ("పూజ గది", "Puja room"), ("అమ్మ గది", "Mother's room"), ("వంటగది", "Kitchen"), ("హాలు", "Hall"),
-            ("ముఖద్వారం", "Main door"), ("కిటికీ", "Window"), ("తలుపు", "Door"), ("పైన స్లాబ్", "Slab above"), ("స్లాబ్", "Slab"), ("మెట్లు", "Stairs"), ("ఉత్తరం", "North"), ("దారి", "Path"), ("చ.అ.", "sq ft"),
-        };
-
         [MenuItem("Indiramma/Telugu/Write the list of sentences")]
         static void TeluguList()
         {
@@ -27,14 +20,6 @@ namespace IndirammaHouse
             var all = new SortedDictionary<string, string>(System.StringComparer.Ordinal);
             if (File.Exists(TE_LIST)) foreach (var l in File.ReadAllLines(TE_LIST)) { var c = l.Split(new[] { '\t' }, 2); if (c.Length == 2) all[c[0]] = c[1]; }
             foreach (var s in Te.words.Values.Concat(teUsed).Concat(Te.words.Keys.Select(Te.EnglishOf))) all[Te.Id(s)] = s.Replace("\n", "\\n");
-            // plan labels ("హాలు / 10'5" x 17'5" / 181 చ.అ.") get an English picture too; those with numbers only are the same in both
-            var ui = new HashSet<string>(Te.words.Values.Select(Te.Id)); var plan = new List<string>();
-            foreach (var k in all.Where(k => !ui.Contains(k.Key)).ToList())
-            {
-                string en = planWords.Aggregate(k.Value, (s, w) => s.Replace(w.te, w.en)); if (en == k.Value) continue;
-                string id = Te.Id(en.Replace("\\n", "\n")); all[id] = en; plan.Add(k.Key + "\t" + id);
-            }
-            File.WriteAllLines(TE_PICS + "plan_english.txt", plan);
             File.WriteAllLines(TE_LIST, all.Select(k => k.Key + "\t" + k.Value));
             int missing = all.Keys.Count(k => !File.Exists(TE_PICS + k + ".png"));
             Debug.Log($"[Indiramma] {all.Count} Telugu sentences, {missing} pictures missing" + (missing > 0 ? ": run  swift Tools/telugu_text.swift" : ""));

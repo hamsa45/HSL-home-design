@@ -83,7 +83,7 @@ namespace IndirammaHouse
             tv = hit.collider.GetComponent<TvSwitch>(); sign = hit.collider.GetComponentInParent<HouseSign>();
         }
 
-        public void Use() { if (door) door.Toggle(); else if (tv) tv.Toggle(); else if (sign) HouseSwitch.Go(false); }
+        public void Use() { if (door) door.Toggle(); else if (tv) tv.Toggle(); else if (sign) HouseSwitch.Go(HouseSwitch.Other, "Gate"); }
         public void UseAt(Vector2 screenPoint) { Find(eye.ScreenPointToRay(screenPoint), 3.5f); Use(); }
 
         void OnGUI()

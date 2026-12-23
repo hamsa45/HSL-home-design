@@ -1,5 +1,5 @@
 // On-screen controls for phones and tablets. Appears by itself on a phone; on a computer start the app with  -touch  to try it with the mouse.
-// Left thumb: walk · right thumb: look · tap a door or the TV: use it · buttons: Run, Jump, Menu (see HouseMenu)
+// Left thumb: walk · right thumb: look · tap a door or the TV: use it · buttons: All houses, language, Menu, Run, Jump. On the home screen and on the floor plan the fingers go to HouseHome and HousePlan.
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -22,7 +22,7 @@ namespace IndirammaHouse
             if (Active) new GameObject("Touch controls").AddComponent<TouchControls>();
         }
 
-        enum Id { None, Menu, Jump, Run, Use, Walk, Roof }
+        enum Id { None, Menu, Jump, Run, Use, Walk, Roof, Houses, Language }
         struct Button { public Rect r; public string text; public Id id; public bool on; }
         static TouchControls me;
 
@@ -45,17 +45,20 @@ namespace IndirammaHouse
         public static void Say(string s) { if (!me) return; me.toast = s; me.toastTime = Time.time; }
         // what HouseGuide needs to know
         public const float WalkPart = 0.42f;      // this part of the screen, from the left, walks; the rest looks around
-        public static Vector2 Stick => me ? me.stick : Vector2.zero; public static int Fingers => me ? me.fingers.Count : 0; public static Rect Safe => me ? me.safe : new Rect(0, 0, Screen.width, Screen.height);
+        public static Vector2 Stick => me ? me.stick : Vector2.zero; public static int Fingers => me ? me.fingers.Count : 0; public static Rect Safe { get { var sa = Screen.safeArea; return new Rect(sa.x, Screen.height - sa.yMax, sa.width, sa.height); } }
         public static float Turned { get; private set; } public static float Dragged { get; private set; }      // degrees turned by the finger in this frame; how far it dragged the house since the view was opened
-        public static Vector2 StickCentre => me ? me.Centre : Vector2.zero; public static Rect MenuButton => new Rect(Safe.xMax - 100 * Screen.height / 400f, Safe.y + 14 * Screen.height / 400f, 84 * Screen.height / 400f, 42 * Screen.height / 400f);
+        public static Vector2 StickCentre => me ? me.Centre : Vector2.zero; public static Rect MenuButton => HouseMenu.MenuButton(Screen.height / 400f, Safe);
         Vector2 Centre => moveId >= 0 ? moveStart : new Vector2(safe.x + 92 * u, safe.yMax - 92 * u);
 
         // ----------------------------------------------------------------- every frame: layout, fingers, actions
         void Update()
         {
             if (fpc == null || HouseSwitch.Busy) return;
-            u = Screen.height / 400f; var sa = Screen.safeArea; safe = new Rect(sa.x, Screen.height - sa.yMax, sa.width, sa.height);
-            Layout(); ReadFingers();
+            u = Screen.height / 400f; safe = Safe; BackButton(); Layout(); ReadFingers();
+            if (HouseHome.Open || HousePlan.Open)
+            {
+                moveId = lookId = -1; stick = Vector2.zero; pressed = Id.None; if (HouseHome.Open) HouseHome.Touch(fingers); else HousePlan.Touch(fingers); return;
+            }
             Turned = 0; fpc.touchMove = fpc.touchLook = Vector2.zero; fpc.touchRun = run; float spread = -1; Vector2 orbitDrag = Vector2.zero;
             var orbit = Walking ? null : director.views[director.Current].go.GetComponent<OrbitCamera>();
 
@@ -97,12 +100,12 @@ namespace IndirammaHouse
             }
             pinch = spread; if (Walking) fpc.touchLook.x += HouseGuide.DemoTurn;
             float m = stick.magnitude; if (m > 0.12f) fpc.touchMove = new Vector2(stick.x, -stick.y) * ((m - 0.12f) / 0.88f / m);
+        }
 
-            if (Application.isMobilePlatform && Input.GetKeyDown(KeyCode.Escape))      // Android back button
-            {
-                if (HouseMenu.Open) HouseMenu.Close(); else if (!Walking) director.Select(walkView);
-                else if (Time.time - backTime < 2.5f) Application.Quit(); else { backTime = Time.time; Say("Press back again to close"); }
-            }
+        void BackButton()      // of an Android phone: menu, view, house, home screen, out
+        {
+            if (!Application.isMobilePlatform || !Input.GetKeyDown(KeyCode.Escape)) return;
+            if (HouseMenu.Open) HouseMenu.Close(); else if (HouseHome.Open) { if (Time.time - backTime < 2.5f) Application.Quit(); else { backTime = Time.time; Say("Press back again to close"); } } else if (!Walking) director.Select(walkView); else HouseHome.Show();
         }
 
         void ReadFingers()
@@ -110,7 +113,11 @@ namespace IndirammaHouse
             fingers.Clear();
             if (fakeFingers != null) { fakeFingers(fingers); return; }
             for (int i = 0; i < Input.touchCount; i++) { var t = Input.GetTouch(i); fingers.Add(new Finger { id = t.fingerId, pos = new Vector2(t.position.x, Screen.height - t.position.y), phase = t.phase }); }
-            if (fingers.Count == 0 && !Application.isMobilePlatform && (Input.GetMouseButton(0) || Input.GetMouseButtonUp(0)))
+            if (fingers.Count == 0 && !Application.isMobilePlatform) AddMouse(fingers);
+        }
+        internal static void AddMouse(List<Finger> fingers)
+        {
+            if (Input.GetMouseButton(0) || Input.GetMouseButtonUp(0))
                 fingers.Add(new Finger { id = 99, pos = new Vector2(Input.mousePosition.x, Screen.height - Input.mousePosition.y), phase = Input.GetMouseButtonDown(0) ? TouchPhase.Began : Input.GetMouseButtonUp(0) ? TouchPhase.Ended : TouchPhase.Moved });
         }
 
@@ -126,6 +133,8 @@ namespace IndirammaHouse
                 case Id.Use: fpc.Use(); break;
                 case Id.Walk: director.Select(walkView); break;
                 case Id.Roof: director.ToggleRoof(); break;
+                case Id.Houses: HouseHome.Show(); break;
+                case Id.Language: Te.SetEnglish(!Te.English); break;
             }
         }
 
@@ -134,10 +143,11 @@ namespace IndirammaHouse
 
         void Layout()
         {
-            buttons.Clear(); if (HouseMenu.Open) return;
-            float R = safe.xMax - 16 * u, B = safe.yMax - 16 * u, T = safe.y + 14 * u;
+            buttons.Clear(); if (HouseMenu.Open || HouseHome.Open || HousePlan.Open) return;
+            float R = safe.xMax - 16 * u, B = safe.yMax - 16 * u;
             bool guide = HouseGuide.Showing; if (guide && HouseGuide.Step < 2) return;       // one thing at a time
-            Add(R - 84 * u, T, 84 * u, 42 * u, "Menu", Id.Menu); if (guide) return;
+            void Put(Rect r, string text, Id id) => Add(r.x, r.y, r.width, r.height, text, id);
+            Put(MenuButton, "Menu", Id.Menu); if (guide) return; Put(HouseMenu.LanguageButton(u, safe), "Other language", Id.Language); Put(HouseMenu.HousesButton(u, safe), "All houses", Id.Houses);
             if (!Walking)
             {
                 Add(safe.center.x - 85 * u, B - 50 * u, 170 * u, 50 * u, "Walk inside", Id.Walk);
@@ -154,8 +164,8 @@ namespace IndirammaHouse
 
         void OnGUI()
         {
-            if (Event.current.type != EventType.Repaint || fpc == null || u <= 0 || HouseMenu.Open) return;
-            if (Walking && !(HouseGuide.Showing && HouseGuide.Step > 0))
+            if (Event.current.type != EventType.Repaint || fpc == null || u <= 0 || HouseMenu.Open) return; bool own = HouseHome.Open || HousePlan.Open; if (HouseHome.Open) GUI.depth = -13;
+            if (Walking && !own && !(HouseGuide.Showing && HouseGuide.Step > 0))
             {
                 var c = Centre; float R = 60 * u, k = 26 * u; var p = c + (moveId >= 0 ? stick : HouseGuide.DemoStick) * 52 * u; var ring = new Rect(c.x - R, c.y - R, 2 * R, 2 * R);
                 HouseMenu.Box(ring, new Color(0.08f, 0.09f, 0.11f, 0.45f), R); HouseMenu.Ring(ring, line, 1.4f * u, R); for (int i = 0; i < 4; i++) { var a = c + new Vector2(i == 1 ? 1 : i == 3 ? -1 : 0, i == 2 ? 1 : i == 0 ? -1 : 0) * 44 * u; HouseMenu.Icon(new Rect(a.x - 9 * u, a.y - 9 * u, 18 * u, 18 * u), sides[i], HouseMenu.White); } HouseMenu.Box(new Rect(p.x - k, p.y - k, 2 * k, 2 * k), new Color(1, 1, 1, 0.75f), k);
@@ -163,11 +173,13 @@ namespace IndirammaHouse
             }
             foreach (var b in buttons)
             {
+                if (b.id == Id.Language) { HouseMenu.Letters(b.r, u); continue; }
                 bool strong = b.on || b.id == Id.Use || b.id == Id.Walk; bool down = pressed == b.id;
                 HouseMenu.Box(b.r, down ? HouseMenu.White : strong ? HouseMenu.Turmeric : HouseMenu.Glass, 14 * u);
-                Te.Draw(new Rect(b.r.x + 8 * u, b.r.y, b.r.width - 16 * u, b.r.height), b.text, 16 * u, down || strong ? HouseMenu.Granite : HouseMenu.White);
+                Color ink = down || strong ? HouseMenu.Granite : HouseMenu.White; float at = 8 * u; if (b.id == Id.Houses) { HouseMenu.Icon(new Rect(b.r.x + 9 * u, b.r.center.y - 11 * u, 22 * u, 22 * u), "home", ink); at = 32 * u; }
+                Te.Draw(new Rect(b.r.x + at, b.r.y, b.r.width - at - 8 * u, b.r.height), b.text, 16 * u, ink);
             }
-            float left = safe.x + 16 * u, top = safe.y + 14 * u, room = safe.xMax - 116 * u - left;
+            float left = own ? safe.x + 16 * u : HouseMenu.HousesButton(u, safe).xMax + 8 * u, top = safe.y + (own ? 70 : 14) * u, room = HouseMenu.LanguageButton(u, safe).x - 8 * u - left;
             if (Time.time - toastTime < 2.2f && !HouseGuide.Showing) { float w = Mathf.Min(Te.Width(toast, 16 * u) + 28 * u, room); Hint(new Rect(left, top, w, 42 * u), toast); }
         }
         void Hint(Rect r, string text) { HouseMenu.Box(r, HouseMenu.Glass, 14 * u); Te.Draw(new Rect(r.x + 10 * u, r.y, r.width - 20 * u, r.height), text, 16 * u, HouseMenu.White); }

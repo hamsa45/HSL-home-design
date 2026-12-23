@@ -1,6 +1,6 @@
 // Telugu text. Unity's own on-screen text cannot join Telugu letters correctly (vattulu, gunintalu), so every sentence is a ready-made picture
 // in Assets/House/Resources/Telugu, made on the Mac by Tools/telugu_text.swift. The code asks in English; this list holds the Telugu.
-// English is shown the same way (list "english" below), so both languages have the same look. The choice is kept for the next visit.
+// English is shown the same way (list "english" below), so both languages have the same look. The app starts in English; the choice is kept for the next visit.
 // To change or add a sentence: edit it here, menu Indiramma > Telugu > Write the list of sentences, then run the tool (see its first lines).
 using System.Collections.Generic;
 using UnityEngine;
@@ -34,11 +34,15 @@ namespace IndirammaHouse
             { "Hall (from main door)", "హాలు, తలుపు నుండి" }, { "Hall (towards sofa and main door)", "హాలు, సోఫా వైపు" }, { "Bathroom (bathing side)", "స్నానం చేసే వైపు" }, { "Bathroom (clothes side)", "బట్టలు పెట్టే వైపు" },
             { "Front elevation", "ఇంటి ముందు వైపు" }, { "Stairs and north door", "మెట్లు, ఉత్తరం తలుపు" },
             // two houses
-            { "House 1", "మొదటి ఇల్లు" }, { "House 2", "కొత్త ఇల్లు" }, { "Go to house 1", "మొదటి ఇల్లు చూడండి" }, { "Go to house 2", "కొత్త ఇల్లు చూడండి" }, { "Opening the house", "ఇల్లు తెరుచుకుంటోంది" },
+            { "House 1", "మొదటి ఇల్లు" }, { "House 2", "కొత్త ఇల్లు" }, { "All houses", "అన్ని ఇళ్లు" }, { "Choose", "ఇల్లు" }, { "a house", "ఎంచుకోండి" }, { "Come in", "లోపలికి రండి" }, { "Two bedrooms", "2 పడకగదులు, 595 చ.అ." }, { "House 1 line", "పూజకు వేరే గది" }, { "House 2 line", "వంటగదిలోనే పూజ స్థలం, పెద్ద స్నానాల గది" }, { "House 2 a", "వంటగదిలోనే పూజ స్థలం," }, { "House 2 b", "పెద్ద స్నానాల గది" },
+            { "Go to house 1", "మొదటి ఇల్లు చూడండి" }, { "Go to house 2", "కొత్త ఇల్లు చూడండి" }, { "Opening the house", "ఇల్లు తెరుచుకుంటోంది" },
             { "Click to look around", "చుట్టూ చూడటానికి క్లిక్ చేయండి" },
             // short hints
-            { "Walk", "నడక" }, { "Door or TV", "తలుపు, టీవీ" }, { "Fans", "ఫ్యాన్లు" }, { "Roof cover", "పైకప్పు" }, { "Next view", "తరువాతి దృశ్యం" }, { "Hide", "దాచు" }, { "Other house", "మరో ఇల్లు" },
-            { "Other language", "English" },
+            { "Walk", "నడక" }, { "Door or TV", "తలుపు, టీవీ" }, { "Fans", "ఫ్యాన్లు" }, { "Roof cover", "పైకప్పు" }, { "Next view", "తరువాతి దృశ్యం" }, { "Hide", "దాచు" }, { "Other language", "English" }, { "A letter", "A" }, { "Te letter", "అ" },
+            // the floor plan
+            { "2D plan", "2D ప్లాన్" }, { "Top view", "పై నుండి" }, { "3D view", "3D లో" }, { "Sizes", "కొలతలు" }, { "Furniture", "సామాన్లు" }, { "Walk in here", "ఇక్కడికి వెళ్ళండి" }, { "Kitchen and puja", "వంటగది, పూజ" }, { "Passage", "నడవా" }, { "Stairs", "మెట్లు" }, { "North", "ఉత్తరం" }, { "Main door", "ముఖద్వారం" }, { "sq ft", "చ.అ." },
+            { "Bed", "మంచం" }, { "Cupboard", "బీరువా" }, { "Mirror", "అద్దం" }, { "Window seat", "కూర్చునే చోటు" }, { "Sofa", "సోఫా" }, { "Table", "టేబుల్" }, { "TV", "టీవీ" }, { "Hand wash", "వాష్ బేసిన్" }, { "Stove", "పొయ్యి" }, { "Sink", "సింక్" }, { "Fridge", "ఫ్రిజ్" }, { "WC", "టాయిలెట్" }, { "Shower", "స్నానం" }, { "Clothes", "బట్టలు" },
+            { "Plan hint", "రెండు వేళ్లతో పెద్దది చేయండి.\nగదిని తాకితే కొలతలు కనిపిస్తాయి." }, { "Plan hint mouse", "మౌస్ చక్రంతో పెద్దది చేయండి.\nగదిపై క్లిక్ చేస్తే కొలతలు కనిపిస్తాయి." },
             // how to move, for people who never played a game
             { "How to move", "ఎలా నడవాలి?" }, { "Skip", "దాటవేయి" }, { "Got it", "అర్థమైంది" }, { "Guide walk", "ఇక్కడ వేలు పెట్టి పైకి జరపండి.\nముందుకు నడుస్తారు." }, { "Guide look", "తెరపై వేలు పెట్టి పక్కకు జరపండి.\nచుట్టూ చూడవచ్చు." },
             { "Guide door", "తలుపును తాకితే తెరుచుకుంటుంది" }, { "Guide menu", "ఏ గదికైనా నేరుగా వెళ్ళడానికి\nమెనూ నొక్కండి" }, { "Guide turn", "వేలుతో జరిపితే ఇల్లు తిరుగుతుంది.\nరెండు వేళ్లతో పెద్దది చేయండి." },
@@ -49,7 +53,8 @@ namespace IndirammaHouse
         // English where it is not simply the key above
         static readonly Dictionary<string, string> english = new Dictionary<string, string>
         {
-            { "Title", "Hamsa Sambalakshmi Nilayam" }, { "Other language", "తెలుగు" }, { "Puja", "Puja corner" }, { "Toilet", "Bathroom" }, { "Open toilet door", "Open bathroom door" }, { "Close toilet door", "Close bathroom door" },
+            { "Title", "Hamsa Sambalakshmi Nilayam" }, { "Other language", "తెలుగు" }, { "A letter", "A" }, { "Te letter", "అ" }, { "Two bedrooms", "2 bedrooms, 595 sq ft" }, { "House 1 line", "Separate puja room" }, { "House 2 line", "Puja corner in the kitchen, bigger bathroom" }, { "House 2 a", "Puja corner in the kitchen," }, { "House 2 b", "bigger bathroom" },
+            { "Hand wash", "Wash basin" }, { "WC", "Toilet" }, { "Plan hint", "Spread two fingers to zoom in.\nTap a room to see its size." }, { "Plan hint mouse", "Turn the mouse wheel to zoom in.\nClick a room to see its size." }, { "Puja", "Puja corner" }, { "Toilet", "Bathroom" }, { "Open toilet door", "Open bathroom door" }, { "Close toilet door", "Close bathroom door" },
             { "Open c bedroom door", "Open mother's room door" }, { "Close c bedroom door", "Close mother's room door" }, { "Fans on", "Turn fans on" }, { "Fans off", "Turn fans off" },
             { "Walk (first person)", "Walk inside" }, { "Orbit (drag / scroll)", "Around the house" }, { "Gate (arriving from path F)", "At the gate" }, { "Plan view (roof off, true top-down)", "Floor plan" },
             { "Hall (from main door)", "Hall from the door" }, { "Hall (towards sofa and main door)", "Hall to the sofa" }, { "Bathroom (bathing side)", "Bathroom, shower" }, { "Bathroom (clothes side)", "Bathroom, clothes" },
@@ -59,26 +64,17 @@ namespace IndirammaHouse
             { "Guide drag", "Hold the mouse button\nand move to look around." }, { "Guide door key", "Open a door" }, { "Guide menu key", "Go straight to any room" },
         };
 
-        public static bool English { get; private set; }
+        public static bool English { get; private set; } = true;
         public static string Text(string key) => !English ? words[key] : EnglishOf(key);
         public static string EnglishOf(string key) => english.TryGetValue(key, out var en) ? en : key;
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
-        static void Remember() { English = PlayerPrefs.GetInt("English", 0) == 1; }
+        static void Remember() { English = PlayerPrefs.GetInt("English", 1) == 1; }
 
         public static void SetEnglish(bool on)
         {
             if (English == on) return;
             English = on; PlayerPrefs.SetInt("English", on ? 1 : 0); PlayerPrefs.Save(); HousePage.Tell(on);
-            var d = Object.FindAnyObjectByType<CameraDirector>(); if (d) d.PlanLanguage();
-        }
-
-        // labels on the plan: file name of the Telugu picture -> its English picture (list written together with the sentences)
-        static Dictionary<string, string> plan;
-        public static Texture2D PlanEnglish(string teluguFile)
-        {
-            if (plan == null) { plan = new Dictionary<string, string>(); var list = Resources.Load<TextAsset>("Telugu/plan_english"); if (list) foreach (var l in list.text.Split('\n')) { var c = l.Trim().Split('\t'); if (c.Length == 2) plan[c[0]] = c[1]; } }
-            return plan.TryGetValue(teluguFile, out var en) ? Resources.Load<Texture2D>("Telugu/" + en) : null;
         }
 
         static readonly Dictionary<string, Texture2D> cache = new Dictionary<string, Texture2D>();

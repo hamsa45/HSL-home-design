@@ -1,4 +1,4 @@
-// M menu · L language · N other house · switch views: 1-9 pick a view · Tab next · Shift+Tab previous · R roof on/off · G fans on/off · H hide help
+// M menu · L language · B all houses · switch views: 1-9 pick a view · Tab next · Shift+Tab previous · R roof on/off · G fans on/off · H hide help
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -25,22 +25,8 @@ namespace IndirammaHouse
         public void Add(string name, GameObject go, bool hideRoof, bool showLabels)
             => views.Add(new View { name = name, go = go, hideRoof = hideRoof, showLabels = showLabels });
 
-        void Start() { Select(startIndex); PlanLanguage(); }
-
-        // the labels on the plan are Telugu pictures; in English the same labels show the English picture, at the same letter size
-        readonly Dictionary<Renderer, Vector3> labelSize = new Dictionary<Renderer, Vector3>();
-        public void PlanLanguage()
-        {
-            if (!labels) return;
-            foreach (var r in labels.GetComponentsInChildren<MeshRenderer>(true))
-            {
-                var te = r.sharedMaterial ? r.sharedMaterial.mainTexture as Texture2D : null; if (!te) continue;
-                if (!labelSize.TryGetValue(r, out var size)) labelSize[r] = size = r.transform.localScale;
-                var en = Te.English ? Te.PlanEnglish(te.name) : null; MaterialPropertyBlock b = null;
-                if (en) { b = new MaterialPropertyBlock(); b.SetTexture("_MainTex", en); }
-                r.SetPropertyBlock(b); r.transform.localScale = en ? new Vector3(size.x * en.width / te.width, size.y * en.height / te.height, size.z) : size;
-            }
-        }
+        void Start() { Select(HouseHome.Open ? Find("Front") : HouseSwitch.ToPlan ? Find("Plan") : startIndex); }
+        public int Find(string start) { for (int i = 0; i < views.Count; i++) if (views[i].name.StartsWith(start)) return i; return 0; }
 
         public void Select(int i)
         {
@@ -48,7 +34,7 @@ namespace IndirammaHouse
             for (int k = 0; k < views.Count; k++) views[k].go.SetActive(k == current);
             roofOverride = false;
             ApplyRoof();
-            if (labels) labels.SetActive(views[current].showLabels);
+            if (labels) labels.SetActive(false);      // only for the pictures made in the editor; the app writes names and sizes itself (HousePlan)
         }
 
         void ApplyRoof()
@@ -58,10 +44,11 @@ namespace IndirammaHouse
 
         void Update()
         {
+            if (HouseHome.Open || HouseSwitch.Busy) return;
             for (int i = 0; i < Mathf.Min(9, views.Count); i++)
                 if (Input.GetKeyDown((KeyCode)((int)KeyCode.Alpha1 + i)) || Input.GetKeyDown((KeyCode)((int)KeyCode.Keypad1 + i))) { Select(i); HouseMenu.Close(); }
             if (Input.GetKeyDown(KeyCode.Tab) && !HouseMenu.Open) Select(current + (Input.GetKey(KeyCode.LeftShift) ? -1 : 1));
-            if (Input.GetKeyDown(KeyCode.N)) HouseSwitch.Go(true);
+            if (Input.GetKeyDown(KeyCode.B)) { HouseHome.Show(); return; }
             if (Input.GetKeyDown(KeyCode.R)) ToggleRoof();
             if (Input.GetKeyDown(KeyCode.G)) foreach (var s in FindObjectsByType<Spin>(FindObjectsSortMode.None)) s.on = !s.on;
             if (Input.GetKeyDown(KeyCode.H)) help = !help;
@@ -70,14 +57,14 @@ namespace IndirammaHouse
         // computer: small tiles with the keys, top left; H hides them
         void OnGUI()
         {
-            if (TouchControls.Active || HouseMenu.Open || current < 0) return;      // the phone has its own buttons
+            if (TouchControls.Active || HouseMenu.Open || HouseHome.Open || HousePlan.Open || current < 0) return;      // the phone has its own buttons
             var fpc = views[current].go.GetComponent<FirstPersonController>(); Color dark = HouseMenu.Glass, ink = HouseMenu.White, gold = HouseMenu.Turmeric, granite = HouseMenu.Granite;
             if (big == null) big = new GUIStyle(GUI.skin.label) { fontSize = 22, alignment = TextAnchor.MiddleCenter };
             if (key == null) key = new GUIStyle(GUI.skin.label) { fontSize = 14, alignment = TextAnchor.MiddleCenter, fontStyle = FontStyle.Bold };
 
             if (help && !HouseGuide.Showing && Event.current.type == EventType.Repaint)
             {
-                const float x = 14, w = 500, h = 38, g = 7; float y = 14; bool other = HouseSwitch.Other != null;
+                const float x = 14, w = 500, h = 38, g = 7; float y = 14;
                 HouseMenu.Box(new Rect(x, y, w, 58), dark, 14); Te.Draw(new Rect(x + 12, y, 330, 58), "Title", 21, gold, TextAnchor.MiddleLeft); Te.Draw(new Rect(x + 350, y, w - 362, 58), HouseSwitch.Here, 16, ink); y += 58 + g;
                 void Row(params (string key, string text)[] row)
                 {
@@ -89,7 +76,7 @@ namespace IndirammaHouse
                     }
                     y += h + g;
                 }
-                Row(("M", "Menu"), ("L", "Other language"), other ? ("N", "Other house") : ("Tab", "Next view"), ("H", "Hide"));
+                Row(("M", "Menu"), ("L", "Other language"), ("B", "All houses"), ("H", "Hide"));
                 if (fpc) Row(("WASD", "Walk"), ("Shift", "Run"), ("Space", "Jump"), ("E", "Door or TV")); else Row(("1", "Walk inside"), ("R", "Roof cover"), ("G", "Fans"), ("Tab", "Next view"));
             }
 

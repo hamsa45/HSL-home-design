@@ -55,7 +55,7 @@ namespace IndirammaHouse
             else hand = 1;
         }
         static float Swipe(float t) => 70 * Mathf.Sin(t * 2 * Mathf.PI / 3.4f);      // how far the hand is to the right, in 1/400 of the screen height
-        bool Orbiting => !HouseMenu.Open && !HouseSwitch.Busy && director && director.views[director.Current].go.GetComponent<OrbitCamera>();
+        bool Orbiting => !HouseMenu.Open && !HouseSwitch.Busy && director && !HouseHome.Open && director.views[director.Current].go.GetComponent<OrbitCamera>();
 
         // a finger went down; true = the guide used it
         public static bool Tap(Vector2 p)
@@ -125,7 +125,7 @@ namespace IndirammaHouse
         // the house seen from outside: one finger turns it, two make it bigger
         void Orbit()
         {
-            float u = Screen.height / 400f; var safe = TouchControls.Safe; Card(new Rect(safe.x + 16 * u, safe.y + 14 * u, 330 * u, 78 * u), u, "Guide turn", "look", 0);
+            float u = Screen.height / 400f; var safe = TouchControls.Safe; Card(new Rect(safe.x + 16 * u, safe.y + 64 * u, 330 * u, 78 * u), u, "Guide turn", "look", 0);
             if (TouchControls.Fingers == 0) { var c = new Vector2(safe.center.x, Screen.height * 0.6f); Track(c, u, "left", "right"); Hand(c + new Vector2(Swipe(orbitTime) * u, 0), 112 * u, 1); }
         }
 
