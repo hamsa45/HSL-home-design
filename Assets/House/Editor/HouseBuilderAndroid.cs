@@ -1,4 +1,4 @@
-// Android app with both houses, Scene F and Scene E. Two ways to build:
+// Android app with both designs. Two ways to build:
 //   File > Build Profiles > Android > Build And Run      (everything needed is added to the scene during the build)
 //   menu Indiramma > Build Android app                   (writes Builds/IndirammaHouse.apk)
 using System.IO;
@@ -36,7 +36,7 @@ namespace IndirammaHouse
             EditorApplication.delayCall += () =>
             {
                 if (EditorApplication.isPlayingOrWillChangePlaymode) return;
-                if (File.Exists(SCENE_F) && !EditorBuildSettings.scenes.Any(s => s.path == SCENE_F)) { UseBothScenes(); Debug.Log("[Indiramma] build list: Scene F and Scene E"); }
+                if (File.Exists(SCENE_F) && !EditorBuildSettings.scenes.Any(s => s.path == SCENE_F)) { UseBothScenes(); Debug.Log("[Indiramma] build list: both designs"); }
                 if (PlayerSettings.GetApplicationIdentifier(NamedBuildTarget.Android) != APP_ID) { PhoneSettings(); AssetDatabase.SaveAssets(); Debug.Log("[Indiramma] Android settings are ready: File > Build Profiles > Android"); }
                 NameSetup();
             };
@@ -101,8 +101,8 @@ namespace IndirammaHouse
         {
             var g = Group("Places");
             void Place(string name, float x, float y, float h, float yaw) { var p = new GameObject(name).transform; p.SetParent(g, false); p.SetPositionAndRotation(P(x, y, h), Quaternion.Euler(0, yaw, 0)); }
-            Place("Gate", 34.5f, 3.5f, 0.1f, -125); Place("Hall", 16.3f, 12.5f, PLINTH + 0.1f, 140); Place("Kitchen", 19.6f, 28.8f, PLINTH + 0.1f, 162); Place("Mother's room", 11.2f, 11.3f, PLINTH + 0.1f, 230);
-            Place("Master bedroom", 11.2f, 26, PLINTH + 0.1f, 218); Place("Puja room", 14.86f, 28.8f, PLINTH + 0.1f, 180); Place("Toilet", 7.6f, 21.7f, PLINTH + 0.1f, 250); Place("Roof", 18, 12, TOP + SLAB + 0.1f, 150);
+            Place("Gate", 34.5f, 3.5f, 0.1f, -125); Place("Hall", 16.6f, 12.5f, PLINTH + 0.1f, 140); Place("Kitchen", 19.8f, 28.8f, PLINTH + 0.1f, 162); Place("Mother's room", 12.1f, 11.3f, PLINTH + 0.1f, 235);
+            Place("Master bedroom", 12.1f, 26.4f, PLINTH + 0.1f, 218); Place("Puja room", 15.54f, 28.8f, PLINTH + 0.1f, 180); Place("Bathroom", 9.2f, 21.5f, PLINTH + 0.1f, 250); Place("Roof", 18, 12, TOP + SLAB + 0.1f, 150);
         }
 
         static void PhoneParts()

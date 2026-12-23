@@ -4,6 +4,7 @@
 using System.Collections.Generic;
 using System.IO;
 using UnityEditor;
+using UnityEditor.SceneManagement;
 using UnityEngine;
 using UnityEngine.Rendering;
 using UnityEngine.Rendering.PostProcessing;
@@ -112,6 +113,44 @@ namespace IndirammaHouse
             }
             var m = new Mesh(); m.SetVertices(v); m.SetNormals(n); m.SetUVs(0, uv); m.SetTriangles(tri, 0); m.RecalculateTangents(); m.RecalculateBounds();
             return SaveMesh(key, m);
+        }
+
+        // rounded shape built from rings, one above the other: h = height, w = half width, back / front = distance from the wall, rb / rf = corner radius (all in feet).
+        // The rings may go up outside, over a rim and down again inside: that is how a basin gets its bowl.
+        struct Ring { public float h, w, back, front, rb, rf; public Ring(float h, float w, float back, float front, float rb, float rf) { this.h = h; this.w = w; this.back = back; this.front = front; this.rb = rb; this.rf = rf; } }
+        static GameObject Loft(Transform p, string name, Vector3 at, float yaw, string mat, bool collider, params Ring[] rings)
+        {
+            string key = "loft"; foreach (var r in rings) key += $" {r.h:0.00} {r.w:0.00} {r.back:0.00} {r.front:0.00} {r.rb:0.00} {r.rf:0.00}";
+            if (!meshes.TryGetValue(key, out var m))
+            {
+                const int K = 7; int n = 4 * (K + 1); var v = new List<Vector3>(); var uv = new List<Vector2>(); var t = new List<int>();
+                Vector3[] Outline(Ring r)      // counter-clockwise seen from above, starting at the front right corner
+                {
+                    var o = new Vector3[n]; int k = 0;
+                    foreach (var (sx, sz, from) in new[] { (1f, 1f, 0f), (-1f, 1f, 90f), (-1f, -1f, 180f), (1f, -1f, 270f) })
+                    {
+                        float q = Mathf.Min(sz > 0 ? r.rf : r.rb, Mathf.Min(r.w, (r.front - r.back) / 2)); var c = new Vector2(sx * (r.w - q), sz > 0 ? r.front - q : r.back + q);
+                        for (int i = 0; i <= K; i++) { float a = (from + 90f * i / K) * Mathf.Deg2Rad; o[k++] = new Vector3(c.x + q * Mathf.Cos(a), r.h, c.y + q * Mathf.Sin(a)) * FT; }
+                    }
+                    return o;
+                }
+                void Add(Vector3 q) { v.Add(q); uv.Add(new Vector2(q.x + q.y, q.z + q.y)); }
+                for (int i = 0; i + 1 < rings.Length; i++)
+                {
+                    int b = v.Count; foreach (var q in Outline(rings[i])) Add(q); foreach (var q in Outline(rings[i + 1])) Add(q);
+                    for (int j = 0; j < n; j++) { int j2 = (j + 1) % n; t.AddRange(new[] { b + j, b + n + j, b + j2, b + n + j, b + n + j2, b + j2 }); }
+                }
+                void Cap(Ring r, bool up) { int b = v.Count; var o = Outline(r); var c = Vector3.zero; foreach (var q in o) c += q / n; Add(c); foreach (var q in o) Add(q); for (int j = 0; j < n; j++) { int x = b + 1 + j, y = b + 1 + (j + 1) % n; t.AddRange(up ? new[] { b, y, x } : new[] { b, x, y }); } }
+                Cap(rings[0], false); Cap(rings[rings.Length - 1], true);
+                m = new Mesh(); m.SetVertices(v); m.SetUVs(0, uv); m.SetTriangles(t, 0); m.RecalculateNormals(); m.RecalculateTangents(); m.RecalculateBounds(); SaveMesh(key, m);
+            }
+            var go = MeshObj(p, name, m, at, mat); go.transform.rotation = Quaternion.Euler(0, yaw, 0); if (collider) go.AddComponent<BoxCollider>(); return go;
+        }
+
+        // flat rounded plate on a wall that faces north (yaw 0) or another side; at = middle of its top edge
+        static GameObject Plate(Transform p, string name, Vector3 at, float yaw, float w, float high, float thick, float r, string mat)
+        {
+            var go = Loft(p, name, at, 0, mat, false, new Ring(0, w / 2, 0, high, r, r), new Ring(thick, w / 2, 0, high, r, r)); go.transform.rotation = Quaternion.Euler(0, yaw, 0) * Quaternion.Euler(90, 0, 0); return go;
         }
 
         static GameObject MeshObj(Transform p, string name, Mesh m, Vector3 pos, string mat)
@@ -430,6 +469,9 @@ namespace IndirammaHouse
                 r.lightProbeUsage = LightProbeUsage.BlendProbes; r.reflectionProbeUsage = ReflectionProbeUsage.Simple;
             }
         }
+
+        // light bake in its own run of Unity. The memory peak comes at the end (reflection pictures, writing the files); if a run is stopped there on a small Mac, run it again: finished parts come from Unity's cache
+        static void BakeScene(string path, float texelsPerMetre, int samples) { var s = EditorSceneManager.OpenScene(path); BakeLight(texelsPerMetre, samples); EditorSceneManager.SaveScene(s); }
 
         // needs nothing but the open scene, so it can run in a fresh Unity: baking after building in one go can fill the memory of an 8 GB Mac
         static void BakeLight(float texelsPerMetre, int samples)

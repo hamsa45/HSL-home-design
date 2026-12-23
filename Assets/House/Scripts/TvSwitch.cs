@@ -1,4 +1,4 @@
-// The hall TV can be switched on and off (E on a computer, tap or button on a phone). Added by itself to the object called TV (50").
+// The hall TV can be switched on and off (E on a computer, tap or button on a phone). Added by itself to the object called TV (55").
 using UnityEngine;
 
 namespace IndirammaHouse
@@ -11,7 +11,7 @@ namespace IndirammaHouse
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
         internal static void Attach()
         {
-            var tv = GameObject.Find("TV (50\")"); if (tv == null || tv.GetComponent<TvSwitch>()) return;
+            var tv = GameObject.Find("TV (55\")"); if (tv == null || tv.GetComponent<TvSwitch>()) return;
             var box = tv.GetComponent<BoxCollider>(); if (!box) box = tv.AddComponent<BoxCollider>();
             box.center = Vector3.zero; box.size = new Vector3(1, 1.7f, 1.1f);   // a little larger than the screen, so aiming is easy (set by hand: a batched mesh reports the bounds of the whole house)
             tv.AddComponent<TvSwitch>();

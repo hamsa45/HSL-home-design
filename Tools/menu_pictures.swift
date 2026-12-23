@@ -14,14 +14,14 @@ func cut(_ from: String, _ to: String, _ x: Int, _ y: Int, _ w: Int, _ h: Int, _
 // app: rooms of each house, then the outside pictures both share. Sides are 256 or 512, only such pictures can be made small for the web
 func both(_ x: Int, _ y: Int, _ w: Int, _ h: Int, _ f: String, _ e: String, _ to: String, _ width: Int) { cut("F/" + f, app + "F_" + to, x, y, w, h, width); cut("E/" + e, app + "E_" + to, x, y, w, h, width) }
 both(260, 0, 900, 900, "05_Hall", "05_Hall", "Hall", 512); both(330, 40, 820, 820, "04_Plan_view", "04_Plan_view", "Plan", 512)
-cut("F/06_Kitchen", app + "F_Kitchen", 80, 100, 1400, 700, 512); cut("E/06_Kitchen", app + "E_Kitchen", 0, 90, 1400, 700, 512); cut("F/07_Puja", app + "F_Puja", 540, 60, 800, 800, 256); cut("E/10_Puja_room", app + "E_Puja", 400, 40, 800, 800, 256)
-cut("F/08_Bathroom", app + "F_Bathroom", 330, 0, 900, 900, 256); cut("E/11_Toilet", app + "E_Bathroom", 300, 0, 900, 900, 256)
-cut("F/11_Master_bedroom", app + "F_Master", 560, 0, 450, 900, 256); cut("E/07_Master_bedroom", app + "E_Master", 760, 0, 450, 900, 256); cut("F/10_Mothers_room", app + "F_Mother", 560, 0, 450, 900, 256); cut("E/08_Mothers_room", app + "E_Mother", 760, 0, 450, 900, 256)
+cut("F/06_Kitchen", app + "F_Kitchen", 80, 100, 1400, 700, 512); cut("E/06_Kitchen", app + "E_Kitchen", 0, 90, 1400, 700, 512); cut("F/07_Puja_room", app + "F_Puja", 500, 0, 700, 700, 256); cut("E/10_Puja_room", app + "E_Puja", 400, 40, 800, 800, 256)
+cut("F/08_Bathroom", app + "F_Bathroom", 330, 0, 900, 900, 256); cut("E/11_Bathroom", app + "E_Bathroom", 300, 0, 900, 900, 256)
+cut("F/11_Master_bedroom", app + "F_Master", 760, 0, 450, 900, 256); cut("E/07_Master_bedroom", app + "E_Master", 800, 0, 450, 900, 256); cut("F/10_Mothers_room", app + "F_Mother", 620, 0, 450, 900, 256); cut("E/08_Mothers_room", app + "E_Mother", 800, 0, 450, 900, 256)
 cut("F/03_Gate", app + "Gate", 560, 0, 900, 900, 256); cut("F/14_Stairs_and_north_door", app + "Roof", 600, 40, 700, 700, 256); cut("F/02_Orbit", app + "Around", 430, 130, 760, 760, 256); cut("F/13_Front_elevation", app + "Front", 760, 30, 780, 780, 256)
 // web start page: the house from outside, then the rooms of each design
 cut("F/13_Front_elevation", web + "front", 0, 0, 1600, 900, 1400)
-cut("F/05_Hall", web + "hall_F", 280, 0, 1200, 900, 480); cut("F/06_Kitchen", web + "kitchen_F", 130, 0, 1200, 900, 480); cut("F/08_Bathroom", web + "bath_F", 200, 0, 1200, 900, 480); cut("F/07_Puja", web + "puja_F", 540, 60, 800, 800, 320)
-cut("E/05_Hall", web + "hall_E", 280, 0, 1200, 900, 480); cut("E/06_Kitchen", web + "kitchen_E", 130, 0, 1200, 900, 480); cut("E/11_Toilet", web + "bath_E", 200, 0, 1200, 900, 480); cut("E/10_Puja_room", web + "puja_E", 400, 40, 800, 800, 320)
+cut("F/05_Hall", web + "hall_F", 280, 0, 1200, 900, 480); cut("F/06_Kitchen", web + "kitchen_F", 130, 0, 1200, 900, 480); cut("F/08_Bathroom", web + "bath_F", 200, 0, 1200, 900, 480); cut("F/07_Puja_room", web + "puja_F", 500, 0, 700, 700, 320)
+cut("E/05_Hall", web + "hall_E", 280, 0, 1200, 900, 480); cut("E/06_Kitchen", web + "kitchen_E", 130, 0, 1200, 900, 480); cut("E/11_Bathroom", web + "bath_E", 200, 0, 1200, 900, 480); cut("E/10_Puja_room", web + "puja_E", 400, 40, 800, 800, 320)
 
 // icons: white on clear, coloured by the app
 func icon(_ name: String, _ draw: () -> Void) {

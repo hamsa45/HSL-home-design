@@ -13,8 +13,8 @@ namespace IndirammaHouse
         public struct House { public string scene, letter, name, line, a, b, photo; }      // letter: which photos and which 2D plan
         public static readonly House[] houses =
         {
-            new House { scene = "IndirammaHouse_F", letter = "F", name = "House 2", line = "House 2 line", a = "House 2 a", b = "House 2 b", photo = "F_Kitchen" },
-            new House { scene = "IndirammaHouse_E", letter = "E", name = "House 1", line = "House 1 line", a = "House 1 line", photo = "E_Puja" },
+            new House { scene = "IndirammaHouse_E", letter = "E", name = "House 1", line = "House 1 line", a = "House 1 a", b = "House 1 b", photo = "E_Bathroom" },      // Design-1
+            new House { scene = "IndirammaHouse_F", letter = "F", name = "House 2", line = "House 2 line", a = "House 2 a", b = "House 2 b", photo = "F_Puja" },          // Design-2
         };
         public static House Here { get { string s = SceneManager.GetActiveScene().name; foreach (var h in houses) if (h.scene == s) return h; return houses[0]; } }
 

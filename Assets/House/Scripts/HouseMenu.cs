@@ -88,11 +88,11 @@ namespace IndirammaHouse
             float cw = (area.width - 6 * g) / 7, low = 38 * s, ch = (area.height - 3 * g - extra * (low + g)) / 4;
             string house = HouseHome.Here.letter + "_";
             void Photo(int c, int r, int w, int h, string text, string file, System.Action act) => tiles.Add(new Tile { r = Cell(c, r, w, h, cw, ch), text = text, photo = Picture(house + file) ?? Picture(file), fill = White, ink = Granite, act = act });
-            void Room(int c, int r, int w, int h, string file, params string[] names) { foreach (var n in names) if (places && places.Find(n)) { Photo(c, r, w, h, n, file, () => GoTo(n)); return; } }
+            void Room(int c, int r, int w, int h, string file, string name) { if (places && places.Find(name)) Photo(c, r, w, h, name, file, () => GoTo(name)); }
             void Outside(int c, int r, int w, int h, string file, string text, string view) => Photo(c, r, w, h, text, file, () => { director.Select(View(view)); Shut(); });
             void Plain(int c, int r, int w, string text, string icon, Color fill, Color ink, System.Action act, bool dots = false) => tiles.Add(new Tile { r = Cell(c, r, w, 1, cw, ch), text = text, icon = icon, fill = fill, ink = ink, act = act, dots = dots });
 
-            Room(0, 0, 2, 2, "Hall", "Hall"); Room(2, 0, 2, 1, "Kitchen", "Kitchen"); Room(2, 1, 1, 1, "Puja", "Puja", "Puja room"); Room(3, 1, 1, 1, "Bathroom", "Bathroom", "Toilet");
+            Room(0, 0, 2, 2, "Hall", "Hall"); Room(2, 0, 2, 1, "Kitchen", "Kitchen"); Room(2, 1, 1, 1, "Puja", "Puja room"); Room(3, 1, 1, 1, "Bathroom", "Bathroom");
             Room(4, 0, 1, 2, "Master", "Master bedroom"); Room(4, 2, 1, 2, "Mother", "Mother's room"); Room(0, 2, 1, 1, "Gate", "Gate"); Room(0, 3, 1, 1, "Roof", "Roof");
             tiles.Add(new Tile { r = Cell(1, 2, 1, 2, cw, ch), text = "2D plan", plan = true, ink = Granite, act = () => { HousePlan.Show(HousePlan.Drawing); Shut(); } }); Photo(2, 2, 1, 2, "Top view", "Plan", () => { HousePlan.Show(HousePlan.Top); Shut(); }); Outside(3, 2, 1, 1, "Around", "Around the house", "Orbit"); Outside(3, 3, 1, 1, "Front", "Front view", "Front");
 

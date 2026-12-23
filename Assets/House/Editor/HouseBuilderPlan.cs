@@ -21,13 +21,13 @@ namespace IndirammaHouse
             ("flat", "", "Rug"), ("flat", "", "Prayer mat"),
             ("box", "Bed", "Mother bed +"), ("box", "Bed", "Master bed +"), ("soft", "", "Mother bed throw"), ("soft", "", "Master bed throw"), ("pale", "", "Mother bed pillow"), ("pale", "", "Master bed pillow"),
             ("box", "", "Bedside table"), ("round", "", "Lamp shade"),
-            ("box", "Cupboard", "Mother wardrobe"), ("box", "Cupboard", "Master wardrobe N"), ("box", "Cupboard", "Master wardrobe S"), ("box", "Cupboard", "Master wardrobe L"), ("box", "Cupboard", "Master wardrobe R"), ("box", "Cupboard", "Store cupboard"), ("box", "Cupboard", "Pantry"),
+            ("box", "Cupboard", "Mother wardrobe"), ("box", "Cupboard", "Master wardrobe N"), ("box", "Cupboard", "Master wardrobe S"), ("box", "Cupboard", "Master wardrobe L"), ("box", "Cupboard", "Master wardrobe R"), ("box", "Cupboard", "Pantry"),
             ("box", "Mirror", "Dresser drawers"), ("box", "Mirror", "Master dresser"), ("box", "Window seat", "Window seat drawers"),
             ("box", "Sofa", "Sofa +"), ("pale", "", "Sofa seat cushion"), ("box", "Table", "modern_coffee_table_01"), ("box", "TV", "TV unit top"),
-            ("box", "Hand wash", "Hand wash top"), ("pale", "", "Hand wash bowl"), ("box", "Hand wash", "Vanity top"), ("pale", "", "Basin bowl"),
+            ("box", "Hand wash", "Hand wash top"), ("pale", "", "Hand wash bowl"), ("box", "Hand wash", "Basin"),
             ("box", "", "Kitchen granite top"), ("dark", "Stove", "Gas hob (cook faces east)"), ("ring", "", "Burner"), ("pale", "Sink", "Sink"), ("box", "Fridge", "Fridge"),
-            ("gold", "", "Puja marble top"), ("dark", "", "Puja screen"),
-            ("dark", "", "Glass channel"), ("box", "", "WC cistern"), ("round", "WC", "WC seat"), ("box", "", "Bath seat"), ("round", "", "Bucket"), ("box", "Clothes", "Laundry basket"), ("box", "", "Mirror shelf"),
+            ("gold", "", "Puja marble top"),
+            ("dark", "", "Glass channel"), ("box", "", "WC cistern"), ("box", "", "WC ledge top"), ("round", "WC", "WC seat"), ("box", "", "Bath seat"), ("round", "", "Bucket"), ("box", "Clothes", "Laundry basket"), ("box", "", "Mirror shelf"),
         };
 
         [MenuItem("Indiramma/Write the 2D plans")]
@@ -37,7 +37,7 @@ namespace IndirammaHouse
             foreach (var path in AppScenes())
             {
                 var open = UnityEngine.SceneManagement.SceneManager.GetSceneByPath(path); bool mine = !open.isLoaded; if (mine) open = EditorSceneManager.OpenScene(path, OpenSceneMode.Additive);
-                var house = open.GetRootGameObjects().First(o => o.name == "IndirammaHouse").transform; string name = path == SCENE_E ? "plan_E" : "plan_F"; var plan = ReadPlan(house, path == SCENE_E);
+                var house = open.GetRootGameObjects().First(o => o.name == "IndirammaHouse").transform; string name = path == SCENE_E ? "plan_E" : "plan_F"; var plan = ReadPlan(house);
                 File.WriteAllLines($"{PLAN_DIR}/{name}.txt", plan.Select(l => string.Join("\t", l.kind, l.a, l.b, N(l.r.x), N(l.r.y), N(l.r.z), N(l.r.w)))); File.WriteAllText($"{WEB_IMG}/{name}.svg", PlanSvg(plan));
                 foreach (var l in plan.Where(l => l.kind == "room")) Debug.Log($"[Indiramma] {name} {l.a}: {FtIn(l.r.z - l.r.x)} x {FtIn(l.r.w - l.r.y)}, {Mathf.RoundToInt((l.r.z - l.r.x) * (l.r.w - l.r.y))} sq ft");
                 if (mine) EditorSceneManager.CloseScene(open, true);
@@ -49,7 +49,7 @@ namespace IndirammaHouse
 
         struct PlanLine { public string kind, a, b; public Vector4 r; }      // r = x1, y1, x2, y2 in plan feet; for a door: hinge and tip of the closed leaf
 
-        static List<PlanLine> ReadPlan(Transform house, bool first)
+        static List<PlanLine> ReadPlan(Transform house)
         {
             var lines = new List<PlanLine>(); void Add(string kind, string a, string b, Vector4 r) => lines.Add(new PlanLine { kind = kind, a = a, b = b, r = r });
             (Vector4 r, float low, float high) Size(IEnumerable<Renderer> rs) { var b = rs.First().bounds; foreach (var r in rs) b.Encapsulate(r.bounds); return (new Vector4(b.min.x, -b.max.z, b.max.x, -b.min.z) / FT, b.min.y / FT, b.max.y / FT); }
@@ -61,7 +61,7 @@ namespace IndirammaHouse
             // ---------------- outside, floors ----------------
             foreach (var t in In("Floors").Where(t => t.name.Contains("platform") || t.name.Contains("step")).Concat(In("Staircase").Where(t => !t.name.Contains("support")))) Add("out", "", "", Size(t.GetComponentsInChildren<Renderer>()).r);
             Add("house", "", "", plinth);
-            foreach (var t in In("Floors")) { var r = Size(t.GetComponentsInChildren<Renderer>()).r; if (t.name.Contains("Toilet") || t.name.Contains("Bath")) Add("wet", t.name.Contains("wet") ? "Shower" : "", "", r); else if (t.name.Contains("Puja")) Add("puja", first ? "" : "Puja", "", r); }
+            foreach (var t in In("Floors")) { var r = Size(t.GetComponentsInChildren<Renderer>()).r; if (t.name.Contains("Bath")) Add("wet", t.name.Contains("wet") ? "Shower" : "", "", r); else if (t.name.Contains("Puja")) Add("puja", "", "", r); }
 
             // ---------------- furniture ----------------
             foreach (var (shape, label, objects) in planItems)
@@ -102,7 +102,7 @@ namespace IndirammaHouse
                 Add("room", name, place, r);
             }
             Room("Hall", "Hall", 18, 15); Room("Mother's room", "Mother's room", 8, 13); Room("Master bedroom", "Master bedroom", 8, 30); Room("Passage", "", 11.7f, 22.3f);
-            if (first) { Room("Kitchen", "Kitchen", 20, 31); Room("Puja room", "Puja room", 14.9f, 31); Room("Bathroom", "Toilet", 6, 22.3f); } else { Room("Kitchen and puja", "Kitchen", 18, 31); Room("Bathroom", "Bathroom", 5, 21); }
+            Room("Kitchen", "Kitchen", 20, 29); Room("Puja room", "Puja room", 15.5f, 31); Room("Bathroom", "Bathroom", 7, 22.2f);
             return lines;
         }
 

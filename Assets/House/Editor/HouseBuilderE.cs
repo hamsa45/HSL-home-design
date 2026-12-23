@@ -1,5 +1,7 @@
-// SCENE E – "Indiramma House Plan Model 19", built as drawn: plinth 26'9" x 22'3" (~595 sq ft), slab 32'9" x 22'9" (~745 sq ft).
-// Menu: Indiramma > Scene E (model 19) > Build, Save and Render All Views  -> Assets/House/IndirammaHouse_E.unity
+// DESIGN-1 (scene E) – "Indiramma House Plan Model 19": plinth 26'9" x 22'3" (~595 sq ft), slab 32'9" x 22'9" (~745 sq ft).
+// Menu: Indiramma > Design-1 > Build, Save and Render All Views  -> Assets/House/IndirammaHouse_E.unity
+// Changed from the drawing on request: bathroom 7'6" x 4'6" (was 6'0" x 4'0"), so the wall between bedrooms and hall stands 8" further east;
+// no window above a bed (mother's window is beside her bed); no window opposite the TV (the hall has a north window instead).
 // The drawing has EAST at the top and NORTH on the left; it already matches the plot, so nothing is turned or mirrored.
 // Plan feet, x = east, y = south. Outer wall faces x 2..24.25, y 9.25..36.
 // Openings and furniture were scaled off the drawing. Not in the drawing, added because the floor is 2 ft above ground:
@@ -15,7 +17,7 @@ namespace IndirammaHouse
     {
         internal const string SCENE_E = DIR + "/IndirammaHouse_E.unity";
 
-        [MenuItem("Indiramma/Scene E (model 19)/Build, Save and Render All Views")]
+        [MenuItem("Indiramma/Design-1/Build, Save and Render All Views")]
         public static void BuildAndSaveE()
         {
             BuildSceneE(30, 256);
@@ -23,7 +25,7 @@ namespace IndirammaHouse
 
         // the same in two separate runs of Unity (batch mode on a Mac with little memory): build, then light
         public static void BuildE1() => BuildSceneE(0, 0);
-        public static void BuildE2() { var s = EditorSceneManager.OpenScene(SCENE_E); BakeLight(30, 256); EditorSceneManager.SaveScene(s); }
+        public static void BuildE2() => BakeScene(SCENE_E, 30, 256);
 
         // quick look while designing: coarse light bake
         public static void DraftE() => BuildSceneE(14, 96);
@@ -36,7 +38,7 @@ namespace IndirammaHouse
                 PlayerSettings.colorSpace = ColorSpace.Linear;
                 var scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
                 BuildE();
-                CheckClearances("IndirammaPlan/clearance_report_E.txt");
+                CheckClearances("IndirammaPlan/clearance_report_E.txt"); CheckReach(reachBoth, reachE); CheckTv();
                 EditorSceneManager.SaveScene(scene, SCENE_E);           // the light bake needs a saved scene
                 BakePrepare(); NameBoards(true); NoFlicker();           // after the preparing: letters are not baked, they take their light from the probes
                 EditorSceneManager.SaveScene(scene, SCENE_E); UseBothScenes(); TeluguList(); AssetDatabase.SaveAssets();
@@ -49,18 +51,20 @@ namespace IndirammaHouse
             finally { finish = false; }
         }
 
-        // room names and sizes in Telugu, from the inner wall faces (edges and centre lines as in BuildE)
-        static void LabelsE(Transform lab)
+        // places that must be reachable on foot (CheckReach)
+        static readonly (string, float, float)[] reachBoth = { ("hall", 16.5f, 12.5f), ("sofa", 20.0f, 21.6f), ("fridge", 20.5f, 26.2f), ("TV", 16.0f, 16.5f), ("kitchen", 20.0f, 31.2f), ("sink", 20.2f, 29.2f), ("stove", 20.2f, 33.6f), ("back door", 20.0f, 34.6f), ("puja room", 15.5f, 30.2f) };
+        static readonly (string, float, float)[] reachE = { ("puja altar", 15.5f, 32.8f), ("passage", 12.0f, 22.6f), ("mother door", 12.0f, 18.4f), ("mother wardrobe", 6.4f, 17.0f), ("mother window side", 5.4f, 17.0f), ("master door", 12.0f, 26.8f), ("master wardrobe", 11.5f, 32.2f), ("master window seat", 8.4f, 32.4f),
+            ("bath door", 9.3f, 21.8f), ("basin", 9.2f, 22.5f), ("WC front", 7.2f, 21.7f), ("shower", 4.3f, 22.4f) };
+
+        // sizes outside and every opening, in Telugu, the same way for both designs
+        static void LabelsOutside(Transform lab, Opening[] n, Opening[] s, Opening[] w, Opening[] e)
         {
-            const float X1 = 2, X2 = 24.25f, Y1 = 9.25f, Y2 = 36, x1 = 2.75f, x2 = 23.5f, y1 = 10, y2 = 35.25f, bed = 12.725f, hall = 13.1f, kit = 27.775f; const string w = "#FFFFFF";
-            TeRoom(lab, "హాలు", hall, y1, x2, 27.4f, 1.6f); TeRoom(lab, "వంటగది", 17, kit, x2, y2, 1.1f); TeRoom(lab, "పూజ గది", hall, kit, 16.625f, y2, 0.9f);
-            TeRoom(lab, "అమ్మ గది", x1, y1, bed, 20, 1.5f); TeRoom(lab, "పెద్ద పడకగది", x1, 24.75f, bed, y2, 1.5f); TeRoom(lab, "స్నానాల గది", x1, 20.375f, 8.75f, 24.375f, 1.1f, w, w);
-            TeDimH(lab, X1, X2, 1.5f, 1.7f, w); TeDimV(lab, 0.75f, Y1, Y2, 1.7f, "", w); TeDimV(lab, 30.2f, Y1 - 6, Y2, 1.7f, "స్లాబ్ ", w);
-            void O(string what, float a, float b, float x, float y, float yaw) => TeLabel(lab, what + " " + FtIn(b - a), x, y, 1.3f, WALL_H + 0.2f, yaw, w);
-            O("తలుపు", 18.15f, 21, 19.6f, Y1 - 0.6f, 0); O("కిటికీ", 6.2f, 9.3f, 7.75f, Y2 + 0.6f, 0); O("కిటికీ", 13.4f, 16, 14.7f, Y2 + 0.6f, 0); O("తలుపు", 18.4f, 21.25f, 19.8f, Y2 + 0.6f, 0);
-            O("కిటికీ", 11.05f, 13.8f, X1 - 0.4f, 12.4f, -90); O("కిటికీ", 21.1f, 23.55f, X1 - 0.4f, 20.6f, -90); O("కిటికీ", 25.95f, 29.45f, X1 - 0.4f, 27.7f, -90);
-            O("ముఖద్వారం", 11.2f, 14.2f, X2 + 0.75f, 12.7f, -90); O("కిటికీ", 16.25f, 20.1f, X2 + 0.75f, 18.2f, -90); O("కిటికీ", 28.4f, 32.35f, X2 + 0.75f, 30.4f, -90);
-            TeLabel(lab, "మెట్లు", 9.7f, 4.8f, 1.6f, WALL_H, 0, w); TeLabel(lab, "పైన స్లాబ్ 6'0\"", 16.2f, 4.2f, 1.1f, WALL_H, 0, w); TeLabel(lab, "ఉత్తరం ↑", 27, 1.2f, 1.7f, 0.6f, 0, w); TeLabel(lab, "దారి", 38, 3.5f, 1.6f, 0.1f);
+            const float X1 = 2, X2 = 24.25f, Y1 = 9.25f, Y2 = 36, h = WALL_H + 0.2f; const string white = "#FFFFFF";
+            TeDimH(lab, X1, X2, 1.5f, 1.7f, white); TeDimV(lab, 0.75f, Y1, Y2, 1.7f, "", white); TeDimV(lab, 30.2f, Y1 - 6, Y2, 1.7f, "స్లాబ్ ", white);
+            string Size(Opening o, string door = "తలుపు ") => (o.glass ? "కిటికీ " : door) + FtIn(o.b - o.a);
+            foreach (var o in n) TeLabel(lab, Size(o), (o.a + o.b) / 2, Y1 - 0.6f, 1.3f, h, 0, white); foreach (var o in s) TeLabel(lab, Size(o), (o.a + o.b) / 2, Y2 + 0.6f, 1.3f, h, 0, white);
+            foreach (var o in w) TeLabel(lab, Size(o), X1 - 0.4f, (o.a + o.b) / 2, 1.2f, h, -90, white); foreach (var o in e) TeLabel(lab, Size(o, "ముఖద్వారం "), X2 + 0.75f, (o.a + o.b) / 2, 1.4f, h, -90, white);
+            TeLabel(lab, "మెట్లు", 9.7f, 4.8f, 1.6f, WALL_H, 0, white); TeLabel(lab, "పైన స్లాబ్ 6'0\"", 16.2f, 4.2f, 1.1f, WALL_H, 0, white); TeLabel(lab, "ఉత్తరం ↑", 27, 1.2f, 1.7f, 0.6f, 0, white); TeLabel(lab, "దారి", 38, 3.5f, 1.6f, 0.1f);
         }
 
         public static void BuildE()
@@ -86,12 +90,13 @@ namespace IndirammaHouse
             const float W = X1 + 0.375f, E = X2 - 0.375f, N = Y1 + 0.375f, S = Y2 - 0.375f;
             const float xi1 = X1 + 0.75f, xi2 = X2 - 0.75f, yi1 = Y1 + 0.75f, yi2 = Y2 - 0.75f; // inner faces
             const float t = 0.1875f;
-            const float xM = 12.9125f;   // bedrooms | hall & puja
-            const float yC = 20.1875f;   // C bedroom | toilet & passage
-            const float yM = 24.5625f;   // toilet & passage | master
-            const float xT = 8.9375f;    // toilet | passage
+            const float xM = 13.6f;      // bedrooms | hall & puja
+            const float yC = 20.1875f;   // mother's room | bathroom & passage
+            const float yM = 25.0625f;   // bathroom & passage | master
+            const float xT = 10.4375f;   // bathroom | passage
+            const float xG = 5.82f;      // glass between shower and dry side: shower 3'0" x 4'6"
             const float yK = 27.5875f;   // hall | kitchen & puja
-            const float xK = 16.8125f;   // kitchen | puja
+            const float xK = 17.475f;    // kitchen | puja
             const float SX = 14.45f;     // stair starts / slab strip ends here
             float F0 = PLINTH;
 
@@ -109,17 +114,17 @@ namespace IndirammaHouse
             Box(fl, "E Hall floor", xM, N, E, yK, BASE, PLINTH, "fl_hall");
             Box(fl, "E Kitchen floor", xK, yK, E, S, BASE, PLINTH, "fl_kitchen");
             Box(fl, "E Puja floor", xM, yK, xK, S, BASE, PLINTH, "fl_hall");
-            Box(fl, "E C bedroom floor", W, N, xM, yC, BASE, PLINTH, "fl_bed");
-            Box(fl, "E Toilet floor", W, yC, xT, yM, BASE, PLINTH - 0.08f, "fl_toilet");
+            Box(fl, "E Mother floor", W, N, xM, yC, BASE, PLINTH, "fl_bed");
+            Box(fl, "E Bath dry floor", xG, yC, xT, yM, BASE, PLINTH - 0.06f, "fl_toilet"); Box(fl, "E Bath wet floor", W, yC, xG, yM, BASE, PLINTH - 0.12f, "fl_toilet");   // the shower lies 3/4" lower
             Box(fl, "E Passage floor", xT, yC, xM, yM, BASE, PLINTH, "fl_hall");
             Box(fl, "E Master bedroom floor", W, yM, xM, S, BASE, PLINTH, "fl_bed");
 
             // ---------------- walls ----------------
             var w = Group("Walls");
-            Opening[] nOps = { Door(18.15f, 21) };                                                         // hall north door
-            Opening[] sOps = { Win(6.2f, 9.3f, 2.4f, DOOR_H), Win(13.4f, 16f, 5f, DOOR_H), Door(18.4f, 21.25f) };   // master window seat (moved 3 ft west), puja (high, above the mandir), kitchen door
-            Opening[] wOps = { Win(11.05f, 13.8f), Win(21.1f, 23.55f, 5.5f, DOOR_H), Win(25.95f, 29.45f) }; // C bedroom, toilet, master
-            Opening[] eOps = { Door(11.2f, 14.2f), Win(16.25f, 20.1f), Win(28.4f, 32.35f, 3.5f, DOOR_H) };  // main door, hall, kitchen
+            Opening[] nOps = { Win(14.4f, 17.4f), Door(18.15f, 21) };                                      // hall: window (light from the side, never opposite the TV) and north door
+            Opening[] sOps = { Win(6.2f, 9.3f, 2.4f, DOOR_H), Win(14.24f, 16.84f, 5f, DOOR_H), Door(18.66f, 21.25f) };   // master window seat, puja (high, above the mandir), kitchen door
+            Opening[] wOps = { Win(15.35f, 18.02f), Win(21.4f, 23.85f, 5.5f, DOOR_H) };                      // mother (beside the bed, not above it), bathroom
+            Opening[] eOps = { Door(11.2f, 14.2f), Win(28.4f, 32.35f, 3.5f, DOOR_H) };                     // main door, kitchen
             BandH(w, "N skin", Y1, Y1 + 0.15f, X1, X2, "ext_paint", false, nOps);
             BandH(w, "S skin", Y2 - 0.15f, Y2, X1, X2, "ext_paint", false, sOps);
             BandV(w, "W skin", X1, X1 + 0.15f, Y1 + 0.15f, Y2 - 0.15f, "ext_paint", false, wOps);
@@ -130,21 +135,21 @@ namespace IndirammaHouse
             BandV(w, "E wall", xi2, X2 - 0.15f, yi1, yi2, "int_paint", true, eOps);
 
             BandV(w, "Bedrooms | Hall & Puja", xM - t, xM + t, yi1, yi2, "int_paint", false, new Opening(yC + t, yM - t, 0, 8.8f, false)); // hall -> passage
-            BandH(w, "C bedroom | Toilet & Passage", yC - t, yC + t, xi1, xM - t, "int_paint", false, Door(9.75f, 12.25f));
-            BandH(w, "Toilet & Passage | Master", yM - t, yM + t, xi1, xM - t, "int_paint", false, Door(9.75f, 12.25f));
-            BandV(w, "Toilet | Passage", xT - t, xT + t, yC + t, yM - t, "int_paint", false, Door(21.05f, 23.3f));
-            BandH(w, "Hall | Kitchen & Puja", yK - t, yK + t, xM + t, xi2, "int_paint", false, Door(13.45f, 15.95f), Door(18.35f, 21.25f)); // puja door, open kitchen entry
+            BandH(w, "Mother | Bath & Passage", yC - t, yC + t, xi1, xM - t, "int_paint", false, Door(10.77f, 13.27f));
+            BandH(w, "Bath & Passage | Master", yM - t, yM + t, xi1, xM - t, "int_paint", false, Door(10.77f, 13.27f));
+            BandV(w, "Bath | Passage", xT - t, xT + t, yC + t, yM - t, "int_paint", false, Door(20.55f, 22.9f));
+            BandH(w, "Hall | Kitchen & Puja", yK - t, yK + t, xM + t, xi2, "int_paint", false, Door(14.29f, 16.79f), Door(18.66f, 21.25f)); // puja door, open kitchen entry
             BandV(w, "Kitchen | Puja", xK - t, xK + t, yK + t, yi2, "int_paint", false);
 
             // ---------------- doors (press E) ----------------
             var d = Group("Doors");
             LeafV(d, "Main door (left)", E, 11.2f, 12.7f, 90, "teak"); LeafV(d, "Main door (right)", E, 14.2f, 12.7f, -90, "teak");
             LeafH(d, "North door (left)", N, 18.15f, 19.575f, 90, "teak"); LeafH(d, "North door (right)", N, 21, 19.575f, -90, "teak");
-            LeafH(d, "Kitchen door (left)", S, 18.4f, 19.825f, -90, "teak"); LeafH(d, "Kitchen door (right)", S, 21.25f, 19.825f, 90, "teak");
-            LeafH(d, "Puja door (left)", yK, 13.45f, 14.7f, 90, "teak"); LeafH(d, "Puja door (right)", yK, 15.95f, 14.7f, -90, "teak");
-            LeafH(d, "C bedroom door", yC, 12.25f, 9.75f, 90, "laminate");
-            LeafH(d, "Master bedroom door", yM, 12.25f, 9.75f, -90, "laminate");
-            LeafV(d, "Toilet door", xT, 21.05f, 23.3f, 90, "pvc");
+            LeafH(d, "Kitchen door (left)", S, 18.66f, 19.95f, -90, "teak"); LeafH(d, "Kitchen door (right)", S, 21.25f, 19.95f, 90, "teak");
+            LeafH(d, "Puja door (left)", yK, 14.29f, 15.54f, 90, "teak"); LeafH(d, "Puja door (right)", yK, 16.79f, 15.54f, -90, "teak");
+            LeafH(d, "Mother's room door", yC, 13.27f, 10.77f, 90, "laminate");
+            LeafH(d, "Master bedroom door", yM, 13.27f, 10.77f, -90, "laminate");
+            LeafV(d, "Bathroom door", xT, 20.55f, 22.9f, 90, "pvc");            // opens inwards and lies flat on the north wall, so the small passage stays free
 
             // ---------------- cupboards, furniture, finishes ----------------
             var f = Group("Furniture");
@@ -176,7 +181,9 @@ namespace IndirammaHouse
 
             // ---------------- room names + dimensions (computed from the wall positions) ----------------
             var lab = Group("Labels");
-            LabelsE(lab); PlacesE();
+            TeRoom(lab, "హాలు", xM + t, yi1, xi2, yK - t, 1.6f); TeRoom(lab, "వంటగది", xK + t, yK + t, xi2, yi2, 1.1f); TeRoom(lab, "పూజ గది", xM + t, yK + t, xK - t, yi2, 0.9f);
+            TeRoom(lab, "అమ్మ గది", xi1, yi1, xM - t, yC - t, 1.5f); TeRoom(lab, "పెద్ద పడకగది", xi1, yM + t, xM - t, yi2, 1.5f); TeRoom(lab, "స్నానాల గది", xi1, yC + t, xT - t, yM - t, 1.1f, "#FFFFFF", "#FFFFFF");
+            LabelsOutside(lab, nOps, sOps, wOps, eOps); PlacesE();
             lab.gameObject.SetActive(false);
 
             SunAndSky();
@@ -187,24 +194,16 @@ namespace IndirammaHouse
             var director = MakeGame(roof, lab, P(14, 20, 5));
             var game = director.gameObject;
             director.Add("Hall (from main door)", Fixed(game, "Hall cam", 21.6f, 10.4f, EYE + 0.2f, 16, 24, 5.6f, 68).gameObject, false, false);
-            director.Add("Kitchen", Fixed(game, "Kitchen cam", 19.2f, 28.1f, EYE + 0.2f, 22, 34.5f, 5.3f, 72).gameObject, false, false);
-            director.Add("Master bedroom", Fixed(game, "Master cam", 12.4f, 25.1f, EYE + 0.2f, 5, 32.5f, 5, 72).gameObject, false, false);
-            director.Add("Mother's room", Fixed(game, "Mother cam", 12.4f, 10.4f, EYE + 0.2f, 5, 17.5f, 5, 72).gameObject, false, false);
-            director.Add("Hall (towards sofa and main door)", Fixed(game, "Hall cam 2", 13.7f, 26.6f, EYE + 0.2f, 21.5f, 13, 5.6f, 68).gameObject, false, false);
-            director.Add("Puja room", Fixed(game, "Puja cam", 14.86f, 27.9f, EYE, 14.86f, 35, 5.6f, 62).gameObject, false, false);
-            director.Add("Toilet", Fixed(game, "Toilet cam", 8.5f, 20.7f, EYE + 0.2f, 4.2f, 23.6f, 4.9f, 74).gameObject, false, false);
+            director.Add("Kitchen", Fixed(game, "Kitchen cam", 19.4f, 28.1f, EYE + 0.2f, 22, 34.5f, 5.3f, 72).gameObject, false, false);
+            director.Add("Master bedroom", Fixed(game, "Master cam", 13.0f, 25.6f, EYE + 0.2f, 5, 32.7f, 5, 72).gameObject, false, false);
+            director.Add("Mother's room", Fixed(game, "Mother cam", 13.0f, 10.4f, EYE + 0.2f, 5, 16.6f, 5, 72).gameObject, false, false);
+            director.Add("Hall (towards sofa and main door)", Fixed(game, "Hall cam 2", 14.4f, 26.6f, EYE + 0.2f, 20.6f, 13, 5.6f, 68).gameObject, false, false);
+            director.Add("Puja room", Fixed(game, "Puja cam", 15.54f, 27.9f, EYE, 15.54f, 35, 5.6f, 62).gameObject, false, false);
+            director.Add("Bathroom", Fixed(game, "Bath cam 1", 9.9f, 20.75f, EYE + 0.35f, 5.4f, 23.7f, 4.5f, 78).gameObject, false, false);
+            director.Add("Bathroom (bathing side)", Fixed(game, "Bath cam 2", 8.7f, 21.9f, EYE + 0.2f, 3.0f, 22.75f, 5.2f, 76).gameObject, false, false);
             director.Add("Front elevation", Fixed(game, "Elevation cam", 52, 17.5f, 6.5f, 24, 19.5f, 7.8f, 42).gameObject, false, false);
             director.Add("Stairs and north door", Fixed(game, "Stair cam", 29, -5, 9, 11, 8, 5.5f, 55).gameObject, false, false);
             director.startIndex = 0;
-        }
-
-        static void BedWest(Transform f, string name, float y, string sheet)
-        {
-            float F0 = PLINTH;
-            Box(f, name + " frame", 2.8f, y, 9.3f, y + 5, F0, F0 + 1.2f, "teak");
-            Box(f, name + " mattress", 3.05f, y + 0.1f, 9.2f, y + 4.9f, F0 + 1.2f, F0 + 1.75f, sheet);
-            Box(f, name + " headboard", 2.8f, y, 3.05f, y + 5, F0, F0 + 2.95f, "teak");
-            Box(f, name + " pillows", 3.15f, y + 0.4f, 4.1f, y + 4.6f, F0 + 1.75f, F0 + 2.05f, "pillow");
         }
 
         // one door leaf in a N-S wall, hinged at y = hinge and reaching to y = tip. Hinge on the north: +90 swings west. Hinge on the south: -90 swings west.

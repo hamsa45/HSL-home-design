@@ -1,5 +1,5 @@
 // Shared building blocks for the Indiramma Illu 2 BHK: site, walls, doors, furniture, player, cameras, materials, checks and pictures.
-// The house itself is in HouseBuilderE.cs (menu Indiramma > Scene E), its finishes in HouseBuilderFinishE.cs.
+// The house itself is in HouseBuilderE.cs (menu Indiramma > Design-1) and HouseBuilderF.cs (Design-2), the finishes in HouseBuilderFinishE.cs and HouseBuilderFinishF.cs.
 //
 // SCALE: 1 Unity unit = 1 metre. Every plan number below is in FEET and converted with FT = 0.3048,
 // so a door 7 ft high is 2.13 m and the player (1.75 m tall, eyes at 1.6 m) sees it exactly as a person would.
@@ -487,7 +487,8 @@ namespace IndirammaHouse
                 foreach (var side in new[] { 1f, -1f })
                 {
                     var probe = c0 + n * side * 0.45f;
-                    var half = alongX ? new Vector3(0.25f, 0.85f, 0.25f) : new Vector3(0.25f, 0.85f, 0.25f);
+                    float wide = Mathf.Min(0.25f, Mathf.Max(lb.extents.x, lb.extents.z) - 0.01f);      // half of a double door is narrower than a person: CheckReach walks through the whole opening
+                    var half = alongX ? new Vector3(wide, 0.85f, 0.25f) : new Vector3(0.25f, 0.85f, wide);
                     foreach (var f in Physics.OverlapBox(probe, half))
                         if (System.Array.IndexOf(furniture, f) >= 0)
                             problems.Add($"BLOCKED DOORWAY: '{f.name}' stands in front of '{door.label}'");

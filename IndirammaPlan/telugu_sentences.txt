@@ -1,4 +1,5 @@
 te_00dd4f8362c2a155	ఎలా నడవాలి?
+te_010206f13cda3903	Bigger bathroom,
 te_01cb9fa550c422c9	ఇంట్లో నడక
 te_023cdd0ea8ca6c11	వంటగది, పూజ
 te_04047828ff15aba3	ఇక్కడికి వెళ్ళండి
@@ -11,7 +12,10 @@ te_08468afa7cadf7c1	26'9"
 te_09350aaadefdc9c7	దూకు
 te_09352207b5c76b6f	TV
 te_09693abc784ac68a	అన్ని తలుపులు\nమూయండి
+te_0b3ec2934654c9ba	హాలులో వాష్ బేసిన్
+te_0bfdcacef69b9b78	పెద్ద స్నానాల గది, హాలులో వాష్ బేసిన్
 te_0c8e61d3f2b65f31	ముందు వైపు
+te_0d570251cbe68ecc	Bigger bathroom, wash basin in the hall
 te_0e3e69b7d3a2118d	First house
 te_0ea9890b63bed119	సోఫా
 te_108fd6a9b1dae1c4	దాచు
@@ -20,6 +24,8 @@ te_11363177b5bce3ff	మెనూ
 te_119ce1aea2d1ec94	Walk inside
 te_12878b5122ca71b2	Open main door
 te_12b4bb766acfe9fd	Hold the mouse button\nand move to look around.
+te_12f1adeefaebf6f8	డిజైన్-1
+te_12f1b0eefaebfc11	డిజైన్-2
 te_131e33e3ccfb7e53	హాలు\n10'5" x 17'5"\n181 చ.అ.
 te_149c3aeba7e0d6ef	Kitchen
 te_14c63f3f70da4e48	కిటికీ 3'11"
@@ -38,14 +44,17 @@ te_1e5ff0f50c741122	Mirror
 te_1eb7b2f952027d03	Bathroom
 te_1f8308df73393027	పెద్ద పడకగది\n10'8" x 9'9"\n104 చ.అ.
 te_2059f81ed21b5840	పైన స్లాబ్ 6'0"
+te_2120f3152b12df03	All designs
 te_21fa6c05a2ad0c60	Puja corner
 te_2237b416b555de65	Turn fans on
+te_22dc607e5ab28fbf	డిజైన్-1 చూడండి
 te_23a39e81a6380cae	హాలు, తలుపు నుండి
 te_243db35f2802e011	అమ్మ గది\n10'8" x 9'3"\n99 చ.అ.
 te_245af952f9381955	నడక
 te_26dba7c24c3bbc2d	Cupboard
 te_2b79ad83adae6b8f	ముఖద్వారం తెరవండి
 te_2bb128ef7b4bfd19	Other house
+te_2cc3a929ef842f94	అన్ని డిజైన్లు
 te_30271815544ae5c0	వేలుతో జరిపితే ఇల్లు తిరుగుతుంది.\nరెండు వేళ్లతో పెద్దది చేయండి.
 te_305604febc5878f1	See the new house
 te_30acfcc85d01def2	అమ్మ గది తలుపు తెరవండి
@@ -64,8 +73,11 @@ te_3f490c23cc7bd3b2	మొదటి ఇల్లు
 te_3fc987c641dca480	Come in
 te_42f25052c244a4d5	టేబుల్
 te_43e6b4730c86b0c5	వంటగదిలోనే పూజ స్థలం, పెద్ద స్నానాల గది
+te_440fbd621bb71b28	Basin in the bathroom,
 te_44cc9cd5b19a0049	పెద్ద పడకగది తలుపు మూయండి
 te_4523c1e0289b748e	పై బాణం నొక్కి పట్టుకోండి.\nముందుకు నడుస్తారు.
+te_460369e83964451c	Design-2
+te_46036ce839644a35	Design-1
 te_46ad836c7f9a09d8	Close north door
 te_470eb41c50c5a803	బట్టలు పెట్టే వైపు
 te_475d3d06e3a49497	Hall to the sofa
@@ -78,9 +90,13 @@ te_4ca03d1e88694fda	తెలుగు
 te_4caed5b7a7e5d89b	English
 te_4dcda2ea43603424	6'0"
 te_4dd4b2ea43666e02	6'6"
+te_4f0e1e26ddad9166	స్నానాల గదిలోనే వాష్ బేసిన్,
+te_4f281620da38a7a5	పెద్ద పడకగది\n10'8" x 10'0"\n107 చ.అ.
 te_4f60e44135e19cfd	New house
 te_4f94722dbec533e9	Front view
+te_4fc70a10016d1d73	వంటగది\n5'10" x 7'6"\n44 చ.అ.
 te_4fd42190001de8c7	పెద్ద స్నానాల గది
+te_5106f29b9dc4e9ab	స్నానాల గది\n7'6" x 4'6"\n34 చ.అ.
 te_5537ccd010e5f6a1	5'6"
 te_554adf0147b72ba4	పూజ గది తలుపు తెరవండి
 te_56417322f6977ba2	వంటగది\n6'6" x 7'6"\n49 చ.అ.
@@ -93,6 +109,7 @@ te_58c1a1d875829ad2	Hall
 te_590a9c1660b23c99	బయటకు రావడానికి మళ్ళీ వెనక్కి నొక్కండి
 te_59fa576d7b935c8a	ముఖద్వారం
 te_5b936690456693f2	తలుపు తెరవడానికి
+te_5ba827f620d3e9a2	bigger bedrooms
 te_5dead306947a24cd	టీవీ ఆపండి
 te_5e6321f24006da68	Toilet
 te_5e8250fb85d64c23	Close
@@ -100,6 +117,7 @@ te_5f7c4b158e19a23d	అర్థమైంది
 te_6046cde42f90f73a	వంటగది తలుపు తెరవండి
 te_6066958a5ea3aec3	అమ్మ గది
 te_60b128f72ba37ac2	Open north door
+te_611145ffd37b3800	డిజైన్-2 చూడండి
 te_6150c13ca63ca6ce	Puja corner in the kitchen, bigger bathroom
 te_6236e535ebfde34d	వాష్ బేసిన్
 te_629aac86f3bd6940	మెట్లు
@@ -122,15 +140,19 @@ te_735d5322e7d15e1e	ఇంటి ముందు వైపు
 te_73a114ff9b2eb2d7	టీవీ
 te_74deafdf477f996e	మెట్లు, ఉత్తరం తలుపు
 te_75b464850cc767c3	Hold the up arrow key.\nYou walk forward.
+te_76aceeb0bb3b7134	అమ్మ గది\n10'8" x 10'0"\n107 చ.అ.
 te_77812e24c0556bb9	Next view
 te_77ba3fce99e71b4d	Bathroom, shower
 te_77df44e480c0ca7a	కిటికీ 2'9"
+te_77e2a6e480c3a6d7	కిటికీ 2'8"
 te_77ed1ce480ccc3de	కిటికీ 2'5"
 te_77f3a4e480d216a4	కిటికీ 2'7"
 te_7804a6e480e08d3d	కిటికీ 2'2"
 te_78bc8524e7c2d052	Sink
 te_79059db759c00e2b	వంటగది
 te_790f28096e087365	Furniture
+te_7a0b63ddbd1e8f70	See Design-1
+te_7a0b66ddbd1e9489	See Design-2
 te_7a2efa900b0f393a	టాయిలెట్
 te_7aa0359620ff5861	Turn fans off
 te_7cd868107a40f86b	Shower
@@ -147,6 +169,7 @@ te_854c270a8ef592bf	స్నానాల గది తలుపు మూయం
 te_885bcf966dccbaa4	కూర్చునే చోటు
 te_8904bd022d8e7e10	Walk
 te_8aa4c924f2117626	Sofa
+te_8bcd671ecae51ee0	wash basin in the hall
 te_8c1448715d669198	స్నానాల గది\n7'3" x 5'6"\n40 చ.అ.
 te_8c4022b173cff165	Close kitchen door
 te_8e7f70b6949e3c7e	ఇంటి చుట్టూ
@@ -160,6 +183,7 @@ te_98cf280de58738c3	Open bathroom door
 te_990ed28415b6d427	3D view
 te_993a36c43b8f8146	పూజ గది తలుపు మూయండి
 te_998f7de092d6bd08	రెండు వేళ్లతో పెద్దది చేయండి.\nగదిని తాకితే కొలతలు కనిపిస్తాయి.
+te_9a94369c1a97cbc2	Wash basin in the bathroom, bigger bedrooms
 te_9a9b6ee88bd70613	Walk in here
 te_9c1f001fdc2f60b9	All houses
 te_9ce9b8d80156e246	ఇల్లు
@@ -189,6 +213,7 @@ te_afe5390efb305b0b	ఫ్రిజ్
 te_b127467caad0898d	Top view
 te_b12ebe9697efd529	Close bathroom door
 te_b265421dacaa92bc	ఏ గదికైనా నేరుగా వెళ్ళడానికి
+te_b48b2c46c39875fb	పెద్ద పడకగదులు
 te_b55ce4e2d13d5427	Open kitchen door
 te_b5877a7e05bbfed2	Gate
 te_b76d6140e65a67fc	A letter
@@ -201,15 +226,19 @@ te_bae804b93202ad0f	లోపలికి రండి
 te_bb7d045dc5f5da88	దాటవేయి
 te_bbe0fed3ac9e222a	గేటు దగ్గర
 te_bc22dfcb67f13d41	Spread two fingers to zoom in.\nTap a room to see its size.
+te_bca0d78cbbd2b842	5'10"
 te_bd20a2111e25f4ea	Got it
 te_bd374b858780ddeb	Slide a finger to turn the house.\nUse two fingers to zoom in.
+te_be1efb905059775a	a design
 te_bf4808a055e7aa00	Choose
 te_bfb72d2ffab9fc89	Tap a door to open it
 te_bfc1fb4ea04d1f8b	స్నానాల గది తలుపు తెరవండి
 te_c04303c0d204cc1d	Close mother's room door
 te_c08baf32e60040fb	Open puja door
 te_c0cae9b550d0ed15	వంటగదిలోనే పూజ స్థలం,
+te_c1a692d84a088644	4'6"
 te_c1ad22d84a0de6a2	4'0"
+te_c35df2b032d2c751	పెద్ద స్నానాల గది,
 te_c4f5c59f782781c5	బీరువా
 te_c678b781550f8d2f	Stairs
 te_c68739b93ffad647	ఫ్యాన్లు వేయండి
@@ -222,9 +251,12 @@ te_caf748adc8a71111	పూజా స్థలం
 te_cb0aadcd1b8bdd8e	పైకప్పు
 te_cc2e6f82108e5902	స్నానం
 te_cd23122edce818bb	Master bedroom
+te_cd83cd76c900e5fb	తలుపు 2'7"
+te_cd8a9d76c906b319	తలుపు 2'5"
 te_ce62e2634769538b	పైకప్పు తీయండి
 te_cf9383fcbc2c08af	వంటగది, పూజ\n9'9" x 7'6"\n73 చ.అ.
 te_d09ff0f9d44ea009	All doors are open
+te_d0c827a2a30951b4	స్నానాల గదిలోనే వాష్ బేసిన్, పెద్ద పడకగదులు
 te_d21cf265282f49b5	Go straight to any room
 te_d3132d6501802043	Put roof back
 te_d33991b0c5a611bd	పెద్ద పడకగది\n10'0" x 10'6"\n105 చ.అ.
@@ -232,6 +264,7 @@ te_d3cabe148a1239ca	పరుగు
 te_d5e7d2ea4c6b3d85	Bathroom, clothes
 te_d642869ab6151c46	ముఖద్వారం 3'0"
 te_d71bddcc8bc1c77b	కిటికీ 1'10"
+te_d76a98b8a084142e	డిజైన్
 te_dae0ecbe0ad6b0e8	Door or TV
 te_daf43b84a37799d2	ఫ్యాన్లు
 te_db4e2f46762c8d55	హాలు\n9'9" x 17'5"\n169 చ.అ.
@@ -248,6 +281,7 @@ te_e5fcccab578e537b	ఉత్తరం
 te_e6fe3bd7399e7663	ముఖద్వారం మూయండి
 te_e71c9ef4883eca51	కొత్త ఇల్లు చూడండి
 te_e9a922d682b56820	స్నానం చేసే వైపు
+te_ea01be23a8160987	Wash basin in the bathroom,
 te_eab4ea270d183125	Close puja door
 te_eb89181f6e1cfe20	Floor plan
 te_eb9ab5ad5ccc86db	అమ్మ గది\n10'0" x 10'0"\n100 చ.అ.

@@ -264,7 +264,7 @@ namespace IndirammaHouse
             foreach (var s in plan)
             {
                 string name = s.kind == "item" ? s.b : s.kind == "wet" || s.kind == "puja" ? s.a : ""; if (name == "" || zoom < 1.5f) continue; float size = 12.5f * u, w = Te.Width(name, size); if (w > s.W * k + 14 * u || size * 1.4f > s.H * k + 6 * u) continue;
-                var mid = At(name == "Shower" ? new Vector2(s.Mid.x, s.y1 + 0.9f) : name == "Puja" ? new Vector2(s.x1 + 1.2f, s.y2 - 0.45f) : s.Mid); if (Room(mid, w + 12 * u, size * 1.55f)) Word(mid, name, size, Clear(HouseMenu.White, 0.75f), HouseMenu.Granite);
+                var mid = At(name == "Shower" ? new Vector2(s.Mid.x, s.y1 + 0.9f) : s.Mid); if (Room(mid, w + 12 * u, size * 1.55f)) Word(mid, name, size, Clear(HouseMenu.White, 0.75f), HouseMenu.Granite);
             }
         }
     }

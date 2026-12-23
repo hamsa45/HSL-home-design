@@ -37,18 +37,18 @@ Material:
         m_Offset: {x: 0, y: 0}
     m_Ints: []
     m_Floats:
-    - _Bump: 0.8
+    - _Bump: 0.9
     - _Mean: 0.1205216
     - _Metallic: 0
-    - _Paint: 0
+    - _Paint: 0.35
     - _Rot: 0
     - _RoughAmt: 1
     - _Size: 1.2192
-    - _Smooth: 0.5
+    - _Smooth: 0.35
     m_Colors:
-    - _Color: {r: 0.7882353, g: 0.8, b: 0.8156863, a: 1}
-    - _Grout: {r: 0.46666667, g: 0.4745098, b: 0.4862745, a: 1}
+    - _Color: {r: 0.78039217, g: 0.7137255, b: 0.6392157, a: 1}
+    - _Grout: {r: 0.6392157, g: 0.5764706, b: 0.50980395, a: 1}
     - _Origin: {r: 0.83820003, g: 0.6096, b: -6.2103, a: 0}
-    - _Tile: {r: 0.3048, g: 0.3048, b: 0.0024384002, a: 0}
+    - _Tile: {r: 0.6096, g: 0.3048, b: 0.0024384002, a: 0}
   m_BuildTextureStacks: []
   m_AllowLocking: 1

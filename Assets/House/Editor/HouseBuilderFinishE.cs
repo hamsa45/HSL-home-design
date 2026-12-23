@@ -1,4 +1,4 @@
-// Scene E finishes: materials, cupboards, furniture, false ceilings, lights and the front (east) elevation.
+// Design-1 (scene E) finishes, and what both designs share (hall, beds, front of the house): materials, cupboards, furniture, false ceilings, lights and the front (east) elevation.
 // Cupboards follow the three reference photos:
 //   Mother's room  - photo 2 layout (loft running over the door, mirror + drawers beside the door, tall wardrobes) in photo 1 colours (oak loft, white shutters, gold handles)
 //   Master bedroom - photo 3 (wardrobes either side of a window seat with drawers, loft above, greige gloss, black handles)
@@ -15,9 +15,8 @@ namespace IndirammaHouse
             W("fl_hall", "Marble014", 5.5f, 0.93f, "#FFFAF2", 0.3f, false, 0.25f, 2, 2, "#CFC6B4", 23.5f, 10);
             W("fl_bed", "Marble020", 5.5f, 0.9f, "#FFF1E2", 0.3f, false, 0.5f, 2, 2, "#BFB2A2", 2.75f, 10);
             W("fl_kitchen", "Travertine009", 4, 0.62f, "#EFE7DA", 0.6f, false, 0, 2, 2, "#B5AA98", 23.5f, 27.775f);
-            W("fl_toilet", "Concrete031", 4, 0.5f, "#C9CCD0", 0.8f, false, 0, 1, 1, "#77797C", 2.75f, 20.375f);
-            W("tile_wall", "Marble012", 5, 0.92f, "#EFEEEC", 0.3f, false, 1, 2, 1, "#D5D6D8", 2.75f, 20.375f);
-            W("tile_accent", "Marble016", 5, 0.92f, "#FFFFFF", 0.3f, false, 0, 2, 1, "#3A3A3C", 2.75f, 20.375f);
+            W("fl_toilet", "Concrete031", 4, 0.35f, "#C7B6A3", 0.9f, false, 0.35f, 2, 1, "#A39382", 2.75f, 20.375f);       // bathroom of Design-1: warm greige stone look, anti-skid
+            W("tile_wall", "Concrete031", 5, 0.5f, "#DDCDBB", 0.5f, false, 0.45f, 2, 2, "#B9A996", 2.75f, 20.375f);
             W("tile_dado", "Marble012", 4, 0.92f, "#F1EEE8", 0.3f, false, 1, 1, 0.5f, "#C9C7C2", 23.5f, 27.775f, 0.5f);
             W("marble_white", "Marble012", 7, 0.93f, "#F2F0EC", 0.3f, false, 1);
             W("granite_black", "Marble016", 4, 0.93f, "#B9B9BB", 0.2f);
@@ -49,6 +48,7 @@ namespace IndirammaHouse
             // metal, glass, light
             Plain("steel", "#C9CBCE", 0.82f, 1); Plain("steel_dark", "#2A2B2E", 0.6f, 0.7f); Plain("chrome", "#E6E7E8", 0.94f, 1); Plain("mirror_fin", "#F4F6F7", 0.985f, 1);
             Plain("ceramic", "#F7F7F5", 0.93f); Plain("hob_glass", "#0B0B0D", 0.95f); Plain("tv", "#08090B", 0.95f); Plain("frame", "#26272A", 0.5f, 0.3f); Plain("fitting", "#EDEDED", 0.5f);
+            Plain("bottle_green", "#3F7D5A", 0.8f); Plain("bottle_blue", "#2E6C9E", 0.8f); Plain("bottle_cream", "#EFE3C8", 0.7f); Plain("soap_pink", "#E6A9A4", 0.6f); Plain("bucket_blue", "#2B66A8", 0.55f);
             Plain("soil", "#4A3527", 0.1f); Plain("planter", "#D8D4CC", 0.4f);
             mats["pooja"] = Plain("brass", "#C59A3F", 0.8f, 1);
             Glow("led_warm", "#FFD9A0", 5); Glow("led_white", "#FFF1DC", 4); Glow("led_down", "#FFE9CC", 6);
@@ -87,85 +87,58 @@ namespace IndirammaHouse
             BakedLight(f, "Bedside light", P(x + 0.95f, y + 0.55f, F + 2.6f), LightType.Point, 0.35f, 3);
         }
 
-        // sizes come from HouseBuilderE: xM, yC, yM, xT, yK, xK wall centre-lines
-        static void FurnishE(Transform w, Transform f)
+        // two framed pictures on the wall above a bed (there is no window there)
+        static void Pictures(Transform f, float mid, string a, string b)
         {
-            float F = PLINTH;
-            // ---------------- joinery trims, skirting, toilet and kitchen tiles ----------------
-            const float o = 0.375f, t = 0.1875f;
-            Architrave(w, false, 23.875f, 11.2f, 14.2f, o, stop: 1); Architrave(w, true, 9.625f, 18.15f, 21, o, stop: -1); Architrave(w, true, 35.625f, 18.4f, 21.25f, o, stop: 1);
-            Architrave(w, true, 27.5875f, 13.45f, 15.95f, t, stop: -1); Architrave(w, true, 27.5875f, 18.35f, 21.25f, t); Architrave(w, true, 20.1875f, 9.75f, 12.25f, t, stop: 1); Architrave(w, true, 24.5625f, 9.75f, 12.25f, t, stop: -1);
-            Architrave(w, false, 8.9375f, 21.05f, 23.3f, t, stop: 1);
-            Skirt(w, 'E', 13.1f, 10, 20.375f); Skirt(w, 'E', 13.1f, 24.375f, 27.4f); Skirt(w, 'W', 23.5f, 10, 27.4f, 10.95f, 14.45f); Skirt(w, 'S', 10, 13.1f, 23.5f, 17.9f, 21.25f); Skirt(w, 'N', 27.4f, 13.1f, 23.5f, 13.2f, 16.2f, 18.1f, 21.5f);
-            Skirt(w, 'E', 2.75f, 10, 18.1f); Skirt(w, 'S', 10, 2.75f, 12.725f); Skirt(w, 'W', 12.725f, 10, 18.1f);
-            Skirt(w, 'E', 2.75f, 24.75f, 33.25f); Skirt(w, 'W', 12.725f, 24.75f, 33.25f); Skirt(w, 'S', 24.75f, 2.75f, 12.725f, 9.5f, 12.5f);
-            // toilet: marble tiles to 7 ft, dark accent band behind WC and basin
-            foreach (var y in new[] { 20.375f, 24.33f }) { Box(w, "Toilet tiles", 2.75f, y, 8.75f, y + 0.045f, F, F + 7, "tile_wall", false); }
-            Box(w, "Toilet tiles W", 2.75f, 20.42f, 2.795f, 24.33f, F, F + 4.3f, "tile_accent", false); Box(w, "Toilet tiles W", 2.75f, 20.42f, 2.795f, 24.33f, F + 4.3f, F + 5.5f, "tile_wall", false);
-            Box(w, "Toilet tiles E", 8.705f, 20.42f, 8.75f, 20.8f, F, F + 7, "tile_wall", false); Box(w, "Toilet tiles E", 8.705f, 23.55f, 8.75f, 24.33f, F, F + 7, "tile_wall", false);
+            foreach (var s in new[] { -1f, 1f })
+            {
+                Fb(f, "Picture frame", 'E', 2.75f, mid + s * 0.95f - 0.75f, mid + s * 0.95f + 0.75f, 0, 0.08f, PLINTH + 4.2f, PLINTH + 6.3f, "walnut"); Fb(f, "Picture mount", 'E', 2.75f, mid + s * 0.95f - 0.67f, mid + s * 0.95f + 0.67f, 0.08f, 0.09f, PLINTH + 4.28f, PLINTH + 6.22f, "white_gloss");
+                Fb(f, "Picture", 'E', 2.75f, mid + s * 0.95f - 0.42f, mid + s * 0.95f + 0.42f, 0.09f, 0.1f, PLINTH + 4.6f, PLINTH + 5.9f, s < 0 ? a : b);
+            }
+        }
 
-            // ---------------- living hall ----------------
-            // 3-seater sofa on the east wall
-            RB(f, "Sofa base", 20.75f, 17.5f, 23.15f, 23.2f, F + 0.3f, F + 0.95f, 0.08f, "fab_sofa", true);
-            foreach (var x in new[] { 20.95f, 22.85f }) foreach (var y in new[] { 17.7f, 22.9f }) Cyl(f, "Sofa leg", x, y, F + 0.15f, 0.05f, 0.3f, "handle_black");
-            RB(f, "Sofa back", 22.55f, 17.5f, 23.15f, 23.2f, F + 0.9f, F + 2.55f, 0.18f, "fab_sofa", true);
-            RB(f, "Sofa arm N", 20.75f, 17.5f, 23.15f, 18.05f, F + 0.4f, F + 2.0f, 0.16f, "fab_sofa", true); RB(f, "Sofa arm S", 20.75f, 22.65f, 23.15f, 23.2f, F + 0.4f, F + 2.0f, 0.16f, "fab_sofa", true);
+        // the hall, the same in both designs: sofa on the east wall, TV on the west wall, one window beside the north door.
+        // TV: Samsung 55" = 123.0 x 70.7 x 6.0 cm without its feet. Nothing bright is opposite it: CheckTv() proves it for every seat.
+        const string TV = "TV (55\")"; const float HALL_W = 13.7875f, TV_MID = 16.5f, TV_W = 4.037f, TV_H = 2.32f, TV_LOW = 2.86f, TV_FACE = HALL_W + 0.32f, SOFA_N = 14.95f, SOFA_S = SOFA_N + 5.7f;
+        static void HallSet(Transform f)
+        {
+            const float F = PLINTH, HW = HALL_W, tf = HW + 1.25f, S = SOFA_N, m = S + 2.85f;
+            RB(f, "Sofa base", 20.75f, S, 23.15f, SOFA_S, F + 0.3f, F + 0.95f, 0.08f, "fab_sofa", true);
+            foreach (var x in new[] { 20.95f, 22.85f }) foreach (var y in new[] { S + 0.2f, S + 5.4f }) Cyl(f, "Sofa leg", x, y, F + 0.15f, 0.05f, 0.3f, "handle_black");
+            RB(f, "Sofa back", 22.55f, S, 23.15f, SOFA_S, F + 0.9f, F + 2.55f, 0.18f, "fab_sofa", true);
+            RB(f, "Sofa arm N", 20.75f, S, 23.15f, S + 0.55f, F + 0.4f, F + 2.0f, 0.16f, "fab_sofa", true); RB(f, "Sofa arm S", 20.75f, S + 5.15f, 23.15f, SOFA_S, F + 0.4f, F + 2.0f, 0.16f, "fab_sofa", true);
             for (int i = 0; i < 3; i++)
             {
-                float a = 18.07f + i * 1.525f;
-                RB(f, "Sofa seat cushion", 20.72f, a, 22.6f, a + 1.5f, F + 0.93f, F + 1.5f, 0.15f, "fab_sofa", i == 1);
-                var c = RB(f, "Sofa back cushion", 22.15f, a + 0.03f, 22.65f, a + 1.47f, F + 1.45f, F + 2.75f, 0.2f, "fab_sofa"); c.transform.rotation = Quaternion.Euler(0, 0, -9);
+                float a = S + 0.57f + i * 1.525f; RB(f, "Sofa seat cushion", 20.72f, a, 22.6f, a + 1.5f, F + 0.93f, F + 1.5f, 0.15f, "fab_sofa", i == 1);
+                RB(f, "Sofa back cushion", 22.15f, a + 0.03f, 22.65f, a + 1.47f, F + 1.45f, F + 2.75f, 0.2f, "fab_sofa").transform.rotation = Quaternion.Euler(0, 0, -9);
             }
-            var c1 = RB(f, "Cushion", 21.8f, 18.2f, 22.15f, 19.4f, F + 1.5f, F + 2.65f, 0.16f, "fab_mustard"); c1.transform.rotation = Quaternion.Euler(0, 12, -18);
-            var c2 = RB(f, "Cushion", 21.8f, 21.3f, 22.15f, 22.5f, F + 1.5f, F + 2.65f, 0.16f, "fab_navy"); c2.transform.rotation = Quaternion.Euler(0, -12, -18);
-            RB(f, "Rug", 17.0f, 17.4f, 21.2f, 23.3f, F, F + 0.045f, 0.02f, "rug");
-            Model(f, "modern_coffee_table_01", 18.9f, 20.35f, F + 0.045f, 90, 1, null, false, true);
-            Model(f, "ceramic_vase_01", 18.9f, 19.6f, F + 1.32f, 0, 0.7f); Model(f, "potted_plant_04", 18.9f, 21.0f, F + 1.32f);
-            Curtains(f, false, 23.33f, 16.25f, 20.1f, F + 0.08f, F + 8.0f, "fab_curtain", 0.9f);
-            // TV wall: white marble centre, walnut flutes either side, floating unit with LED under it
-            Fb(f, "TV marble panel", 'E', 13.1f, 14.0f, 19.0f, 0, 0.07f, F + 0.35f, F + 9.4f, "marble_white");
+            RB(f, "Cushion", 21.8f, S + 0.7f, 22.15f, S + 1.9f, F + 1.5f, F + 2.65f, 0.16f, "fab_mustard").transform.rotation = Quaternion.Euler(0, 12, -18); RB(f, "Cushion", 21.8f, S + 3.8f, 22.15f, S + 5.0f, F + 1.5f, F + 2.65f, 0.16f, "fab_navy").transform.rotation = Quaternion.Euler(0, -12, -18);
+            RB(f, "Rug", 17.3f, S - 0.1f, 21.2f, SOFA_S + 0.1f, F, F + 0.045f, 0.02f, "rug"); Model(f, "modern_coffee_table_01", 19.1f, m, F + 0.045f, 90, 1, null, false, true);
+            Model(f, "ceramic_vase_01", 19.1f, m - 0.75f, F + 1.32f, 0, 0.7f); Model(f, "potted_plant_04", 19.1f, m + 0.65f, F + 1.32f);
+            Curtains(f, true, 10.17f, 14.4f, 17.4f, F + 0.08f, F + 8.0f, "fab_curtain", 0.8f);
+            // TV wall: white marble in the middle, walnut flutes on both sides, floating unit with light under it
+            Fb(f, "TV marble panel", 'E', HW, 14.0f, 19.0f, 0, 0.07f, F + 0.35f, F + 9.4f, "marble_white");
             foreach (var s in new[] { 12.6f, 19.0f })
             {
-                Fb(f, "Flute backing", 'E', 13.1f, s, s + (s < 15 ? 1.4f : 1.2f), 0, 0.04f, F + 0.35f, F + 9.4f, "steel_dark");
-                for (float y = s + 0.03f; y < s + (s < 15 ? 1.35f : 1.15f); y += 0.17f) Fb(f, "Walnut flute", 'E', 13.1f, y, y + 0.115f, 0.04f, 0.13f, F + 0.35f, F + 9.4f, "walnut");
+                float len = s < 15 ? 1.4f : 1.2f; Fb(f, "Flute backing", 'E', HW, s, s + len, 0, 0.04f, F + 0.35f, F + 9.4f, "steel_dark");
+                for (float y = s + 0.03f; y < s + len - 0.05f; y += 0.17f) Fb(f, "Walnut flute", 'E', HW, y, y + 0.115f, 0.04f, 0.13f, F + 0.35f, F + 9.4f, "walnut");
             }
-            Drawers(f, "TV unit", 'E', 14.4f, 1.2f, 13.0f, 19.8f, F + 0.75f, F + 1.65f, 4, 1, "white_gloss", "walnut", "handle_black");
-            Fb(f, "TV unit top", 'E', 14.4f, 12.97f, 19.83f, -1.25f, 0.09f, F + 1.65f, F + 1.72f, "walnut");
-            Fb(f, "LED under TV unit", 'E', 13.1f, 13.2f, 19.6f, 0.25f, 0.33f, F + 0.7f, F + 0.745f, "led_warm");
-            var tvGlow = BakedLight(f, "TV unit glow", P(13.6f, 16.4f, F + 0.66f), LightType.Rectangle, 2.0f, 3); tvGlow.areaSize = new Vector2(0.3f, 6f) * FT; tvGlow.transform.rotation = Quaternion.Euler(90, 0, 0);
-            Fb(f, "TV (50\")", 'E', 13.1f, 14.68f, 18.32f, 0.12f, 0.24f, F + 3.0f, F + 5.05f, "tv"); Fb(f, "TV LED halo", 'E', 13.1f, 14.8f, 18.2f, 0.075f, 0.11f, F + 3.1f, F + 4.95f, "led_warm");
-            Model(f, "brass_vase_01", 13.75f, 19.35f, F + 1.72f, 0, 0.75f); Model(f, "ceramic_vase_01", 13.75f, 13.45f, F + 1.72f, 30, 0.9f);
+            Drawers(f, "TV unit", 'E', tf, 1.2f, 13.0f, 19.8f, F + 0.75f, F + 1.65f, 4, 1, "white_gloss", "walnut", "handle_black"); Fb(f, "TV unit top", 'E', tf, 12.97f, 19.83f, -1.25f, 0.09f, F + 1.65f, F + 1.72f, "walnut");
+            Fb(f, "LED under TV unit", 'E', HW, 13.2f, 19.6f, 0.25f, 0.33f, F + 0.7f, F + 0.745f, "led_warm");
+            var glow = BakedLight(f, "TV unit glow", P(HW + 0.5f, 16.4f, F + 0.66f), LightType.Rectangle, 2.0f, 3); glow.areaSize = new Vector2(0.3f, 6f) * FT; glow.transform.rotation = Quaternion.Euler(90, 0, 0);
+            Fb(f, TV, 'E', HW, TV_MID - TV_W / 2, TV_MID + TV_W / 2, TV_FACE - HW - 0.197f, TV_FACE - HW, F + TV_LOW, F + TV_LOW + TV_H, "tv"); Fb(f, "TV LED halo", 'E', HW, TV_MID - TV_W / 2 + 0.12f, TV_MID + TV_W / 2 - 0.12f, 0.075f, 0.11f, F + TV_LOW + 0.1f, F + TV_LOW + TV_H - 0.1f, "led_warm");
+            Model(f, "brass_vase_01", HW + 0.65f, 19.35f, F + 1.72f, 0, 0.75f); Model(f, "ceramic_vase_01", HW + 0.65f, 13.45f, F + 1.72f, 30, 0.9f);
+            // three pictures above the sofa: cloth, not glass, so the TV has nothing shiny opposite it
+            for (int i = 0; i < 3; i++) { float y = m + (i - 1) * 1.75f; Fb(f, "Wall picture frame", 'W', 23.5f, y - 0.7f, y + 0.7f, 0, 0.08f, F + 4.4f, F + 6.4f, "walnut"); Fb(f, "Wall picture mount", 'W', 23.5f, y - 0.62f, y + 0.62f, 0.08f, 0.09f, F + 4.48f, F + 6.32f, "fab_white"); Fb(f, "Wall picture", 'W', 23.5f, y - 0.38f, y + 0.38f, 0.09f, 0.1f, F + 4.8f, F + 6.0f, new[] { "fab_mustard", "fab_navy", "fab_sage" }[i]); }
+            // fridge beside the way into the kitchen
+            Fb(f, "Fridge", 'W', 21.4f, 25.15f, 27.3f, -2.08f, 0, F + 0.08f, F + 5.9f, "steel", true); Fb(f, "Fridge gap", 'W', 21.4f, 25.17f, 27.28f, 0, 0.004f, F + 4.05f, F + 4.09f, "steel_dark");
+            Fb(f, "Fridge handle", 'W', 21.4f, 25.36f, 25.42f, 0.03f, 0.1f, F + 2.6f, F + 3.9f, "handle_black"); Fb(f, "Fridge handle", 'W', 21.4f, 25.36f, 25.42f, 0.03f, 0.1f, F + 4.25f, F + 5.0f, "handle_black");
+        }
 
-            // ---------------- mother's room: cupboard wall around the door (photo 2 layout, photo 1 colours) ----------------
-            const float cf = 18.1f, cd = 1.87f;
-            Fb(f, "Wardrobe plinth", 'N', cf, 2.8f, 9.4f, -cd, -0.08f, F, F + 0.32f, "oak", true);
-            Shutters(f, "Mother wardrobe", 'N', cf, cd, 2.8f, 7.4f, F + 0.32f, F + 7.3f, 4, "white_gloss", "carcass", "handle_gold", Grip.Tall);
-            Shutters(f, "Mother loft", 'N', cf, cd, 2.8f, 12.68f, F + 7.38f, F + 9.42f, 8, "oak", "oak", "handle_gold", Grip.Low);
-            Drawers(f, "Dresser drawers", 'N', cf, cd, 7.42f, 9.35f, F + 0.32f, F + 2.3f, 1, 2, "oak", "oak", "handle_gold");
-            Fb(f, "Dresser top", 'N', cf, 7.42f, 9.35f, -cd, 0.08f, F + 2.3f, F + 2.38f, "oak");
-            Fb(f, "Dresser back", 'N', cf, 7.42f, 9.35f, -cd, -cd + 0.06f, F + 2.38f, F + 7.38f, "oak"); Fb(f, "Dresser side", 'N', cf, 9.35f, 9.45f, -cd, 0, F + 0.32f, F + 7.38f, "oak", true);
-            LedMirror(f, 'N', cf + cd - 0.06f, 7.75f, 9.02f, F + 2.95f, F + 6.9f);
-            BakedLight(f, "Mirror light", P(8.4f, 19.3f, F + 5), LightType.Point, 0.5f, 4); Down(f, 8.4f, 18.8f, F + 7.38f, 0.5f); Down(f, 11, 18.8f, F + 7.38f, 0.5f);
-            BedF(f, "Mother bed", 10.9f, "fab_sage", "fab_mustard", "fab_sofa"); Nightstand(f, 2.8f, 16.15f);
-            Blind(f, 'E', 2.75f, 11.05f, 13.8f, F + 7.05f, F + 4.9f);
-            Fb(f, "Headboard wall", 'E', 2.75f, 10.02f, 18.08f, 0, 0.02f, F + 0.33f, F + 2.98f, "wall_green");
-
-            // ---------------- master bedroom: window seat between wardrobes (photo 3) ----------------
-            const float mf = 33.25f, md = 1.97f;
-            Fb(f, "Wardrobe plinth", 'N', mf, 2.8f, 12.68f, -md, -0.08f, F, F + 0.28f, "greige_gloss", true);
-            Shutters(f, "Master wardrobe L", 'N', mf, md, 2.8f, 5.75f, F + 0.28f, F + 7.3f, 2, "greige_gloss", "carcass", "handle_black", Grip.Tall);
-            Shutters(f, "Master wardrobe R", 'N', mf, md, 9.73f, 12.68f, F + 0.28f, F + 7.3f, 2, "greige_gloss", "carcass", "handle_black", Grip.Tall);
-            Shutters(f, "Master loft", 'N', mf, md, 2.8f, 12.68f, F + 7.35f, F + 9.42f, 8, "greige_gloss", "carcass", "handle_black", Grip.Low);
-            Drawers(f, "Window seat drawers", 'N', mf, md, 5.85f, 9.63f, F + 0.28f, F + 1.4f, 3, 1, "white_gloss", "white_gloss", "handle_black");
-            foreach (var x in new[] { 5.75f, 9.63f }) Fb(f, "Window seat side", 'N', mf, x, x + 0.1f, -md, 0.04f, F + 0.28f, F + 7.35f, "white_gloss");
-            RB(f, "Window seat cushion", 5.88f, 33.22f, 9.6f, 35.15f, F + 1.4f, F + 1.75f, 0.1f, "fab_grey", true);
-            foreach (var s in new[] { -1f, 1f }) { var c = RB(f, "Seat pillow", 7.74f + s * 1.5f - 0.18f, 33.8f, 7.74f + s * 1.5f + 0.18f, 35.0f, F + 1.75f, F + 2.9f, 0.16f, "fab_grey"); c.transform.rotation = Quaternion.Euler(0, 0, s * -16); }
-            Blind(f, 'N', 35.25f, 6.2f, 9.3f, F + 7.0f, F + 5.2f); Down(f, 6.8f, 34.2f, F + 7.35f, 0.5f); Down(f, 8.7f, 34.2f, F + 7.35f, 0.5f);
-            BedF(f, "Master bed", 26.4f, "fab_white", "fab_grey", "fab_navy"); Nightstand(f, 2.8f, 25.1f); Nightstand(f, 2.8f, 31.6f);
-            Blind(f, 'E', 2.75f, 25.95f, 29.45f, F + 7.05f, F + 4.9f);
-            Fb(f, "Headboard wall", 'E', 2.75f, 24.77f, 33.2f, 0, 0.02f, F + 0.33f, F + 2.98f, "wall_warm");
-
-            // ---------------- kitchen: base units, black granite, marble dado, lofts, chimney ----------------
+        // the kitchen, the same in both designs: one straight platform under the east window (the cook faces east), store cupboard opposite; end = where the store cupboard stops in the south
+        static void KitchenSet(Transform f, float end)
+        {
+            const float F = PLINTH; int n = Mathf.RoundToInt((end - 27.82f) / 1.48f);
             Fb(f, "Kitchen plinth", 'W', 21.6f, 27.8f, 35.22f, -1.87f, -0.1f, F, F + 0.3f, "steel_dark", true);
             Shutters(f, "Kitchen base", 'W', 21.6f, 1.87f, 30.2f, 35.22f, F + 0.3f, F + 2.6f, 3, "oak", "carcass", "handle_black", Grip.High);
             Drawers(f, "Kitchen drawers", 'W', 21.6f, 1.87f, 27.8f, 30.2f, F + 0.3f, F + 2.6f, 1, 3, "oak", "carcass", "handle_black");
@@ -177,36 +150,138 @@ namespace IndirammaHouse
             Box(f, "Gas hob (cook faces east)", 21.8f, 32.6f, 23.1f, 34.8f, F + 2.73f, F + 2.79f, "hob_glass", false);
             foreach (var y in new[] { 33.15f, 34.25f }) { Cyl(f, "Burner", 22.5f, y, F + 2.82f, 0.28f, 0.07f, "steel_dark"); Cyl(f, "Burner cap", 22.5f, y, F + 2.87f, 0.13f, 0.06f, "chrome"); }
             Box(f, "Chimney hood", 21.95f, 32.6f, 23.45f, 34.8f, F + 5.3f, F + 5.55f, "steel", false); Box(f, "Chimney duct", 22.75f, 33.3f, 23.45f, 34.1f, F + 5.55f, F + 7.3f, "steel", false);
-            Shutters(f, "Pantry", 'E', 18.2f, 1.17f, 27.82f, 35.2f, F + 0.3f, F + 7.25f, 5, "ivory_gloss", "carcass", "handle_black", Grip.Tall); Fb(f, "Pantry plinth", 'E', 18.2f, 27.82f, 35.2f, -1.17f, -0.08f, F, F + 0.3f, "steel_dark", true);
-            Shutters(f, "Pantry loft", 'E', 18.2f, 1.17f, 27.82f, 35.2f, F + 7.3f, F + 9.9f, 5, "oak", "oak", "handle_black", Grip.Low);
+            Shutters(f, "Pantry", 'E', 18.45f, 0.77f, 27.82f, end, F + 0.3f, F + 7.25f, n, "ivory_gloss", "carcass", "handle_black", Grip.Tall); Fb(f, "Pantry plinth", 'E', 18.45f, 27.82f, end, -0.77f, -0.08f, F, F + 0.3f, "steel_dark", true);
+            Shutters(f, "Pantry loft", 'E', 18.45f, 0.77f, 27.82f, end, F + 7.3f, F + 9.9f, n, "oak", "oak", "handle_black", Grip.Low);
+        }
+
+        // Does any window show up in the TV? For every seat of the sofa the picture of each window in the screen is worked out like in a mirror.
+        static void CheckTv()
+        {
+            int bad = 0, windows = 0; float y1 = TV_MID - TV_W / 2, y2 = TV_MID + TV_W / 2;
+            foreach (var r in GameObject.Find("IndirammaHouse/Walls").GetComponentsInChildren<Renderer>()) if (r.name.EndsWith(" glass"))
+                {
+                    var b = r.bounds; float wx = b.center.x / FT, wy = -b.center.z / FT; if (wx < HALL_W || wy > 25) continue; windows++; bool seen = false;
+                    foreach (var x in new[] { b.min.x / FT, b.max.x / FT }) foreach (var y in new[] { -b.max.z / FT, -b.min.z / FT }) for (float s = SOFA_N + 0.6f; s <= SOFA_S - 0.5f; s += 0.2f) { float eye = 22, k = (eye - TV_FACE) / (eye - (2 * TV_FACE - x)), at = Mathf.Lerp(s, y, k); seen |= at > y1 && at < y2; }
+                    if (seen) { bad++; Debug.LogWarning($"[REACH] BLOCKED window at {wx:0.0}, {wy:0.0} is reflected in the TV"); }
+                }
+            if (bad == 0) Debug.Log($"[REACH] ok TV: {windows} hall window, not reflected in the screen from any seat");
+        }
+
+        // sizes come from HouseBuilderE: xM, yC, yM, xT, yK, xK wall centre-lines
+        static void FurnishE(Transform w, Transform f)
+        {
+            float F = PLINTH;
+            // ---------------- joinery trims, skirting, toilet and kitchen tiles ----------------
+            const float o = 0.375f, t = 0.1875f, BW = 13.4125f;       // BW = bedroom face of the wall between bedrooms and hall
+            Architrave(w, false, 23.875f, 11.2f, 14.2f, o, stop: 1); Architrave(w, true, 9.625f, 18.15f, 21, o, stop: -1); Architrave(w, true, 35.625f, 18.66f, 21.25f, o, stop: 1);
+            Architrave(w, true, 27.5875f, 14.29f, 16.79f, t, stop: -1); Architrave(w, true, 27.5875f, 18.66f, 21.25f, t); Architrave(w, true, 20.1875f, 10.77f, 13.27f, t, w: 0.14f, stop: 1); Architrave(w, true, 25.0625f, 10.77f, 13.27f, t, w: 0.14f, stop: -1);
+            Architrave(w, false, 10.4375f, 20.55f, 22.9f, t, w: 0.17f, stop: 1);
+            Skirt(w, 'E', HALL_W, 10, 20.375f); Skirt(w, 'E', HALL_W, 24.875f, 27.4f); Skirt(w, 'W', 23.5f, 10, 27.4f, 10.95f, 14.45f); Skirt(w, 'S', 10, HALL_W, 23.5f, 17.9f, 21.25f); Skirt(w, 'N', 27.4f, HALL_W, 23.5f, 14.04f, 17.04f, 18.41f, 21.5f);
+            Skirt(w, 'E', 2.75f, 10, 18.1f); Skirt(w, 'S', 10, 2.75f, BW); Skirt(w, 'W', BW, 10, 18.1f);
+            Skirt(w, 'E', 2.75f, 25.25f, 33.25f); Skirt(w, 'W', BW, 25.25f, 33.25f); Skirt(w, 'S', 25.25f, 2.75f, BW, 10.62f, 13.42f);
+
+            HallSet(f);
+
+            // ---------------- mother's room: cupboard wall around the door (photo 2 layout, photo 1 colours) ----------------
+            const float cf = 18.1f, cd = 1.87f;
+            Fb(f, "Wardrobe plinth", 'N', cf, 2.8f, 10.4f, -cd, -0.08f, F, F + 0.32f, "oak", true);
+            Shutters(f, "Mother wardrobe", 'N', cf, cd, 2.8f, 8.4f, F + 0.32f, F + 7.3f, 4, "white_gloss", "carcass", "handle_gold", Grip.Tall);
+            Shutters(f, "Mother loft", 'N', cf, cd, 2.8f, 13.37f, F + 7.38f, F + 9.42f, 8, "oak", "oak", "handle_gold", Grip.Low);
+            Drawers(f, "Dresser drawers", 'N', cf, cd, 8.42f, 10.35f, F + 0.32f, F + 2.3f, 1, 2, "oak", "oak", "handle_gold");
+            Fb(f, "Dresser top", 'N', cf, 8.42f, 10.35f, -cd, 0.08f, F + 2.3f, F + 2.38f, "oak");
+            Fb(f, "Dresser back", 'N', cf, 8.42f, 10.35f, -cd, -cd + 0.06f, F + 2.38f, F + 7.38f, "oak"); Fb(f, "Dresser side", 'N', cf, 10.35f, 10.45f, -cd, 0, F + 0.32f, F + 7.38f, "oak", true);
+            LedMirror(f, 'N', cf + cd - 0.06f, 8.75f, 10.02f, F + 2.95f, F + 6.9f);
+            BakedLight(f, "Mirror light", P(9.4f, 19.3f, F + 5), LightType.Point, 0.5f, 4); Down(f, 9.4f, 18.8f, F + 7.38f, 0.5f); Down(f, 12, 18.8f, F + 7.38f, 0.5f);
+            // the bed stands at the north wall; the window is beside it, over the bedside table, not above the bed
+            BedF(f, "Mother bed", 10.2f, "fab_sage", "fab_mustard", "fab_sofa"); Nightstand(f, 2.8f, 15.5f); Pictures(f, 12.7f, "fab_mustard", "fab_sage");
+            Blind(f, 'E', 2.75f, 15.35f, 18.02f, F + 7.05f, F + 5.4f);
+            Fb(f, "Headboard wall", 'E', 2.75f, 10.02f, 18.08f, 0, 0.02f, F + 0.33f, F + 2.98f, "wall_green");
+
+            // ---------------- master bedroom: window seat between wardrobes (photo 3) ----------------
+            const float mf = 33.25f, md = 1.97f;
+            Fb(f, "Wardrobe plinth", 'N', mf, 2.8f, 13.37f, -md, -0.08f, F, F + 0.28f, "greige_gloss", true);
+            Shutters(f, "Master wardrobe L", 'N', mf, md, 2.8f, 5.75f, F + 0.28f, F + 7.3f, 2, "greige_gloss", "carcass", "handle_black", Grip.Tall);
+            Shutters(f, "Master wardrobe R", 'N', mf, md, 9.73f, 13.37f, F + 0.28f, F + 7.3f, 3, "greige_gloss", "carcass", "handle_black", Grip.Tall);
+            Shutters(f, "Master loft", 'N', mf, md, 2.8f, 13.37f, F + 7.35f, F + 9.42f, 8, "greige_gloss", "carcass", "handle_black", Grip.Low);
+            Drawers(f, "Window seat drawers", 'N', mf, md, 5.85f, 9.63f, F + 0.28f, F + 1.4f, 3, 1, "white_gloss", "white_gloss", "handle_black");
+            foreach (var x in new[] { 5.75f, 9.63f }) Fb(f, "Window seat side", 'N', mf, x, x + 0.1f, -md, 0.04f, F + 0.28f, F + 7.35f, "white_gloss");
+            RB(f, "Window seat cushion", 5.88f, 33.22f, 9.6f, 35.15f, F + 1.4f, F + 1.75f, 0.1f, "fab_grey", true);
+            foreach (var s in new[] { -1f, 1f }) { var c = RB(f, "Seat pillow", 7.74f + s * 1.5f - 0.18f, 33.8f, 7.74f + s * 1.5f + 0.18f, 35.0f, F + 1.75f, F + 2.9f, 0.16f, "fab_grey"); c.transform.rotation = Quaternion.Euler(0, 0, s * -16); }
+            Blind(f, 'N', 35.25f, 6.2f, 9.3f, F + 7.0f, F + 5.2f); Down(f, 6.8f, 34.2f, F + 7.35f, 0.5f); Down(f, 8.7f, 34.2f, F + 7.35f, 0.5f);
+            BedF(f, "Master bed", 26.38f, "fab_white", "fab_grey", "fab_navy"); Nightstand(f, 2.8f, 25.26f); Nightstand(f, 2.8f, 31.55f); Pictures(f, 28.88f, "fab_navy", "fab_grey");
+            Fb(f, "Headboard wall", 'E', 2.75f, 25.27f, 33.2f, 0, 0.02f, F + 0.33f, F + 2.98f, "wall_warm");
+
+            KitchenSet(f, 35.2f);
 
             // ---------------- puja ----------------
-            Shutters(f, "Puja cabinet", 'N', 33.9f, 1.3f, 13.15f, 16.58f, F + 0.15f, F + 2.4f, 2, "oak", "oak", "handle_gold", Grip.High);
-            Fb(f, "Puja marble top", 'N', 33.9f, 13.12f, 16.6f, -1.33f, 0.1f, F + 2.4f, F + 2.5f, "marble_white");
-            Fb(f, "Puja back panel", 'N', 35.25f, 13.12f, 16.6f, 0, 0.05f, F + 2.5f, F + 4.95f, "marble_white"); Fb(f, "Puja brass frame", 'N', 35.2f, 14.0f, 15.75f, 0, 0.05f, F + 2.6f, F + 4.75f, "brass"); Fb(f, "Puja glow", 'N', 35.15f, 14.1f, 15.65f, 0, 0.02f, F + 2.7f, F + 4.65f, "led_warm");
-            for (float x = 14.13f; x < 15.6f; x += 0.17f) Fb(f, "Puja jali", 'N', 35.13f, x, x + 0.06f, 0, 0.05f, F + 2.7f, F + 4.65f, "walnut");
-            Model(f, "brass_diya_lantern", 14.1f, 34.3f, F + 2.5f, 0, 1.4f); Model(f, "brass_diya_lantern", 15.6f, 34.3f, F + 2.5f, 0, 1.4f); Model(f, "brass_vase_01", 14.86f, 34.5f, F + 2.5f, 0, 0.45f);
-            BakedLight(f, "Puja light", P(14.86f, 34, F + 4), LightType.Point, 0.6f, 4);
+            const float px = 15.5375f;      // middle of the room
+            Shutters(f, "Puja cabinet", 'N', 33.9f, 1.3f, px - 1.71f, px + 1.71f, F + 0.15f, F + 2.4f, 2, "oak", "oak", "handle_gold", Grip.High);
+            Fb(f, "Puja marble top", 'N', 33.9f, px - 1.74f, px + 1.74f, -1.33f, 0.1f, F + 2.4f, F + 2.5f, "marble_white");
+            Fb(f, "Puja back panel", 'N', 35.25f, px - 1.74f, px + 1.74f, 0, 0.05f, F + 2.5f, F + 4.95f, "marble_white"); Fb(f, "Puja brass frame", 'N', 35.2f, px - 0.87f, px + 0.87f, 0, 0.05f, F + 2.6f, F + 4.75f, "brass"); Fb(f, "Puja glow", 'N', 35.15f, px - 0.77f, px + 0.77f, 0, 0.02f, F + 2.7f, F + 4.65f, "led_warm");
+            for (float x = px - 0.74f; x < px + 0.73f; x += 0.17f) Fb(f, "Puja jali", 'N', 35.13f, x, x + 0.06f, 0, 0.05f, F + 2.7f, F + 4.65f, "walnut");
+            Model(f, "brass_diya_lantern", px - 0.75f, 34.3f, F + 2.5f, 0, 1.4f); Model(f, "brass_diya_lantern", px + 0.75f, 34.3f, F + 2.5f, 0, 1.4f); Model(f, "brass_vase_01", px, 34.5f, F + 2.5f, 0, 0.45f);
+            BakedLight(f, "Puja light", P(px, 34, F + 4), LightType.Point, 0.6f, 4);
 
-            // ---------------- toilet ----------------
-            Prim(f, PrimitiveType.Cylinder, "WC bowl", 4.2f, 22.4f, F + 0.62f, 1.45f, 1.3f, 1.05f, "ceramic"); Prim(f, PrimitiveType.Cylinder, "WC rim", 4.25f, 22.4f, F + 1.22f, 1.65f, 0.16f, 1.2f, "ceramic", false);
-            Prim(f, PrimitiveType.Cylinder, "WC seat", 4.25f, 22.4f, F + 1.35f, 1.68f, 0.08f, 1.22f, "white_gloss", false); RB(f, "WC cistern", 2.82f, 21.75f, 3.45f, 23.05f, F + 1.25f, F + 2.7f, 0.1f, "ceramic", true); RB(f, "WC foot", 2.82f, 22.05f, 3.9f, 22.75f, F - 0.05f, F + 1.25f, 0.08f, "ceramic");
-            Shutters(f, "Vanity", 'N', 23.35f, 0.95f, 6.6f, 8.6f, F + 1.2f, F + 2.45f, 2, "oak", "oak", "handle_black", Grip.High); Box(f, "Vanity top", 6.55f, 23.25f, 8.65f, 24.33f, F + 2.45f, F + 2.55f, "granite_black", false);
-            Box(f, "Basin bowl", 7.0f, 23.38f, 8.2f, 24.15f, F + 2.55f, F + 2.62f, "ceramic", false);
-            RB(f, "Basin rim", 6.95f, 23.33f, 8.25f, 23.43f, F + 2.55f, F + 2.98f, 0.045f, "ceramic"); RB(f, "Basin rim", 6.95f, 24.1f, 8.25f, 24.2f, F + 2.55f, F + 2.98f, 0.045f, "ceramic"); RB(f, "Basin rim", 6.95f, 23.33f, 7.05f, 24.2f, F + 2.55f, F + 2.98f, 0.045f, "ceramic"); RB(f, "Basin rim", 8.15f, 23.33f, 8.25f, 24.2f, F + 2.55f, F + 2.98f, 0.045f, "ceramic");
-            Cyl(f, "Basin waste", 7.6f, 23.76f, F + 2.63f, 0.07f, 0.02f, "chrome"); Box(f, "Tap spout", 7.57f, 23.85f, 7.63f, 24.24f, F + 3.38f, F + 3.43f, "chrome", false); Cyl(f, "Basin tap", 7.6f, 24.22f, F + 3.0f, 0.04f, 0.9f, "chrome"); LedMirror(f, 'N', 24.33f, 6.9f, 8.3f, F + 3.7f, F + 6.3f);
-            foreach (var x in new[] { 3.3f, 5.25f }) Box(f, "Grab rail bracket", x, 24.2f, x + 0.08f, 24.34f, F + 2.6f, F + 2.68f, "chrome", false);
-            Box(f, "Grab rail", 3.2f, 24.18f, 5.4f, 24.25f, F + 2.6f, F + 2.68f, "chrome", false); Cyl(f, "Rain shower", 5.7f, 20.95f, F + 6.7f, 0.33f, 0.05f, "chrome"); Box(f, "Shower arm", 5.67f, 20.42f, 5.73f, 20.95f, F + 6.72f, F + 6.78f, "chrome", false);
-            Box(f, "Shower valve", 5.5f, 20.42f, 5.9f, 20.5f, F + 3.4f, F + 3.9f, "chrome", false);
+            BathE(w, f);
+        }
+
+        // Bathroom of Design-1, 7'6" x 4'6", after the reference pictures: shower 4'6" x 3'0" behind sliding glass under the window; WC and basin on one long wall; door at the other end.
+        // Basin rim 33" high. WC middle 15" from the glass and 15" from the basin, 2'2" free in front of it.
+        static void BathE(Transform w, Transform f)
+        {
+            const float F = PLINTH, n = 20.42f, s = 24.83f, W0 = 2.795f, e = 10.205f, G = 5.82f, c = 7.13f, L = s - 0.45f, bx = 9.3f;     // tile faces north, south, west, east; glass; middle of the WC; front of the ledge; middle of the basin
+            foreach (var y in new[] { 20.375f, s }) Box(w, "Bath tiles", 2.75f, y, 10.25f, y + 0.045f, F - 0.13f, F + 7, "tile_wall", false);
+            void TW(float a, float b, float h1, float h2) => Box(w, "Bath tiles W", 2.75f, a, W0, b, h1, h2, "tile_wall", false); TW(n, s, F - 0.13f, F + 5.5f); TW(n, 21.4f, F + 5.5f, F + 7); TW(23.85f, s, F + 5.5f, F + 7);
+            Box(w, "Bath tiles E", e, 23.07f, 10.25f, s, F - 0.13f, F + 7, "tile_wall", false);
+
+            // ---------------- shower: rain shower, hand shower, tap with bucket, shelf, grab rail ----------------
+            Box(f, "Shower arm", 4.27f, s - 1.35f, 4.33f, s, F + 6.72f, F + 6.78f, "chrome", false); Box(f, "Rain shower", 3.9f, s - 1.75f, 4.7f, s - 0.95f, F + 6.6f, F + 6.66f, "chrome", false); Cyl(f, "Shower joint", 4.3f, s - 1.35f, F + 6.69f, 0.05f, 0.1f, "chrome");
+            Box(f, "Shower valve", 3.72f, s - 0.05f, 4.06f, s, F + 3.35f, F + 4.05f, "chrome", false); foreach (var h in new[] { F + 3.53f, F + 3.87f }) Rod(f, "Shower knob", new Vector3(3.89f, s - 0.2f, h), new Vector3(3.89f, s, h), 0.09f, "chrome");
+            Rod(f, "Hand shower rail", new Vector3(4.95f, s - 0.12f, F + 3.6f), new Vector3(4.95f, s - 0.12f, F + 5.9f), 0.03f, "chrome"); foreach (var h in new[] { F + 3.7f, F + 5.8f }) Rod(f, "Rail holder", new Vector3(4.95f, s - 0.12f, h), new Vector3(4.95f, s, h), 0.035f, "chrome");
+            Rod(f, "Hand shower", new Vector3(4.95f, s - 0.16f, F + 4.95f), new Vector3(4.95f, s - 0.5f, F + 5.55f), 0.05f, "chrome"); Rod(f, "Hand shower head", new Vector3(4.95f, s - 0.5f, F + 5.56f), new Vector3(4.95f, s - 0.58f, F + 5.49f), 0.15f, "chrome");
+            var hose = new Vector3(4.95f, s - 0.17f, F + 4.93f); for (int i = 1; i <= 12; i++) { float u = i / 12f; var q = new Vector3(Mathf.Lerp(4.95f, 4.12f, u), s - 0.1f - 0.07f * (1 - u), F + Mathf.Lerp(4.93f, 3.45f, u) - 1.9f * Mathf.Sin(u * Mathf.PI) * (1 - 0.25f * u)); Rod(f, "Shower hose", hose, q, 0.022f, "chrome"); hose = q; }
+            Rod(f, "Bucket tap", new Vector3(3.89f, s, F + 1.95f), new Vector3(3.89f, s - 0.55f, F + 1.95f), 0.05f, "chrome"); Cyl(f, "Bucket", 3.89f, s - 0.55f, F + 0.38f, 0.42f, 1.0f, "bucket_blue"); Cyl(f, "Bucket water", 3.89f, s - 0.55f, F + 0.885f, 0.37f, 0.01f, "glass_clear");
+            Box(f, "Shampoo shelf", W0, 23.2f, W0 + 0.42f, 24.6f, F + 3.72f, F + 3.78f, "chrome", false); float k = 23.4f;
+            foreach (var (mat, r, h) in new[] { ("white_gloss", 0.11f, 0.5f), ("white_gloss", 0.11f, 0.5f), ("bottle_green", 0.09f, 0.42f) }) { Cyl(f, "Shampoo", W0 + 0.21f, k, F + 3.78f + h / 2, r, h, mat); Cyl(f, "Shampoo pump", W0 + 0.21f, k, F + 3.85f + h, 0.03f, 0.14f, "handle_black"); Box(f, "Shampoo pump", W0 + 0.18f, k - 0.03f, W0 + 0.36f, k + 0.03f, F + 3.9f + h, F + 3.94f + h, "handle_black", false); k += 0.3f; }
+            RB(f, "Soap", W0 + 0.08f, 24.2f, W0 + 0.34f, 24.5f, F + 3.78f, F + 3.88f, 0.04f, "soap_pink");
+            Box(f, "Grab rail", W0 + 0.13f, 20.8f, W0 + 0.19f, 22.6f, F + 2.7f, F + 2.77f, "chrome", false); foreach (var y in new[] { 20.85f, 22.48f }) Box(f, "Grab rail bracket", W0, y, W0 + 0.18f, y + 0.07f, F + 2.7f, F + 2.77f, "chrome", false);
+            Box(f, "Floor drain", 3.1f, 23.95f, 3.5f, 24.35f, F - 0.12f, F - 0.11f, "steel", false);
+            // sliding glass: one half fixed beside the WC, the other pushed behind it, so the way in stays open (2'0")
+            Box(f, "Shower kerb", G - 0.08f, n, G + 0.08f, s, F - 0.12f, F - 0.02f, "marble_white", false);
+            Box(f, "Shower glass", G - 0.05f, 22.6f, G - 0.02f, s, F - 0.02f, F + 6.5f, "glass_clear"); Box(f, "Shower glass door", G + 0.02f, 22.45f, G + 0.05f, 24.55f, F, F + 6.45f, "glass_clear");
+            Box(f, "Glass rail", G - 0.07f, n, G + 0.07f, s, F + 6.5f, F + 6.62f, "chrome", false); Box(f, "Glass channel", G - 0.06f, 22.45f, G + 0.06f, s, F - 0.02f, F + 0.02f, "chrome", false);
+            foreach (var y in new[] { 22.44f, 24.53f }) Box(f, "Glass edge", G + 0.01f, y, G + 0.06f, y + 0.04f, F, F + 6.5f, "chrome", false); Box(f, "Glass post", G - 0.05f, n, G + 0.05f, n + 0.06f, F - 0.02f, F + 6.5f, "chrome", false);
+            foreach (var h in new[] { F + 3.05f, F + 3.85f }) Box(f, "Glass handle", G + 0.05f, 22.62f, G + 0.17f, 22.67f, h, h + 0.05f, "chrome", false); Box(f, "Glass handle", G + 0.14f, 22.62f, G + 0.18f, 22.67f, F + 3.05f, F + 3.9f, "chrome", false);
+
+            // ---------------- WC on the wall, water tank hidden in a half-high ledge ----------------
+            Box(f, "WC ledge", G + 0.09f, L, 8.42f, s, F - 0.06f, F + 3.5f, "tile_wall"); Box(f, "WC ledge top", G + 0.07f, L - 0.04f, 8.45f, s, F + 3.5f, F + 3.57f, "marble_white", false);
+            var wc = P(c, L, F); Loft(f, "WC bowl", wc, 0, "ceramic", true, new Ring(0.42f, 0.3f, 0, 0.95f, 0.05f, 0.28f), new Ring(0.55f, 0.42f, 0, 1.3f, 0.05f, 0.4f), new Ring(0.85f, 0.53f, 0, 1.6f, 0.05f, 0.5f), new Ring(1.15f, 0.58f, 0, 1.73f, 0.05f, 0.55f), new Ring(1.28f, 0.58f, 0, 1.74f, 0.05f, 0.55f));
+            Loft(f, "WC seat", wc, 0, "white_gloss", false, new Ring(1.29f, 0.59f, 0.1f, 1.76f, 0.1f, 0.56f), new Ring(1.38f, 0.59f, 0.1f, 1.76f, 0.1f, 0.56f), new Ring(1.42f, 0.55f, 0.14f, 1.72f, 0.1f, 0.53f));
+            Box(f, "Flush plate", c - 0.4f, L - 0.03f, c + 0.4f, L, F + 2.75f, F + 3.25f, "chrome", false); Box(f, "Flush button", c - 0.35f, L - 0.045f, c - 0.02f, L - 0.03f, F + 2.8f, F + 3.2f, "steel", false); Box(f, "Flush button", c + 0.02f, L - 0.045f, c + 0.35f, L - 0.03f, F + 2.8f, F + 3.2f, "steel", false);
+            Rod(f, "Health faucet", new Vector3(c + 0.95f, L - 0.12f, F + 1.75f), new Vector3(c + 0.95f, L - 0.12f, F + 2.15f), 0.05f, "chrome"); Box(f, "Health faucet holder", c + 0.88f, L - 0.13f, c + 1.02f, L, F + 1.85f, F + 1.93f, "chrome", false);
+            Model(f, "potted_plant_04", 6.45f, s - 0.22f, F + 3.57f); Model(f, "potted_plant_04", 7.95f, s - 0.22f, F + 3.57f, 120, 0.8f);
+
+            // ---------------- wall basin, rim 33" above the floor, rounded mirror with light ----------------
+            var wb = P(bx, s, F); Loft(f, "Basin", wb, 0, "ceramic", true, new Ring(2.3f, 0.55f, 0, 0.9f, 0.04f, 0.14f), new Ring(2.42f, 0.8f, 0, 1.3f, 0.04f, 0.14f), new Ring(2.75f, 0.84f, 0, 1.4f, 0.04f, 0.14f), new Ring(2.75f, 0.74f, 0.36f, 1.3f, 0.1f, 0.12f), new Ring(2.5f, 0.68f, 0.42f, 1.24f, 0.12f, 0.14f), new Ring(2.43f, 0.55f, 0.52f, 1.12f, 0.12f, 0.14f));
+            Cyl(f, "Basin waste", bx, s - 0.82f, F + 2.44f, 0.07f, 0.02f, "chrome"); Cyl(f, "Bottle trap", bx, s - 0.4f, F + 1.95f, 0.1f, 0.4f, "chrome"); Rod(f, "Trap pipe", new Vector3(bx, s - 0.4f, F + 1.9f), new Vector3(bx, s, F + 1.9f), 0.05f, "chrome"); Cyl(f, "Trap pipe", bx, s - 0.4f, F + 2.22f, 0.05f, 0.2f, "chrome");
+            Cyl(f, "Basin tap", bx, s - 0.2f, F + 3.0f, 0.055f, 0.5f, "chrome"); Box(f, "Tap spout", bx - 0.05f, s - 0.72f, bx + 0.05f, s - 0.18f, F + 3.17f, F + 3.23f, "chrome", false); Box(f, "Tap lever", bx - 0.03f, s - 0.32f, bx + 0.03f, s - 0.12f, F + 3.27f, F + 3.3f, "chrome", false);
+            Cyl(f, "Hand soap", bx - 0.62f, s - 0.18f, F + 2.94f, 0.09f, 0.38f, "bottle_cream"); Cyl(f, "Brush cup", bx + 0.62f, s - 0.18f, F + 2.9f, 0.09f, 0.3f, "ceramic");
+            Plate(f, "Mirror LED frame", P(bx, s, F + 6.35f), 0, 1.5f, 2.6f, 0.05f, 0.3f, "led_white"); Plate(f, "Mirror", P(bx, s, F + 6.27f), 0, 1.34f, 2.44f, 0.07f, 0.24f, "mirror_fin"); BakedLight(f, "Mirror light", P(bx, s - 0.8f, F + 5.2f), LightType.Point, 0.45f, 4);
+
+            // ---------------- clothes: hooks and a shelf on the north wall, between the shower and the open door ----------------
+            Fb(f, "Hook board", 'S', n, 6.05f, 7.75f, 0, 0.06f, F + 5.2f, F + 5.5f, "walnut"); for (int i = 0; i < 5; i++) Fb(f, "Clothes hook", 'S', n, 6.17f + i * 0.35f, 6.22f + i * 0.35f, 0.06f, 0.22f, F + 5.3f, F + 5.35f, "handle_gold");
+            RB(f, "Hanging towel", 6.05f, n + 0.1f, 6.65f, n + 0.22f, F + 3.2f, F + 5.35f, 0.05f, "fab_white"); RB(f, "Hanging clothes", 7.0f, n + 0.1f, 7.55f, n + 0.22f, F + 3.6f, F + 5.35f, 0.05f, "fab_navy");
+            Fb(f, "Towel shelf", 'S', n, 6.0f, 7.8f, 0, 0.75f, F + 6.4f, F + 6.47f, "walnut"); RB(f, "Towels", 6.1f, n + 0.06f, 6.85f, n + 0.68f, F + 6.47f, F + 6.85f, 0.07f, "fab_white"); RB(f, "Fresh clothes", 6.98f, n + 0.06f, 7.7f, n + 0.68f, F + 6.47f, F + 6.75f, 0.06f, "fab_mustard");
+            Cyl(f, "Water heater", 9.2f, n + 0.6f, F + 8.6f, 0.55f, 1.9f, "white_gloss"); Cyl(f, "Water heater ring", 9.2f, n + 0.6f, F + 7.72f, 0.56f, 0.12f, "steel");
         }
 
         static void LightsE(Transform roof, Transform lt)
         {
-            FalseCeiling(roof, 13.1f, 10, 23.5f, 27.4f, 1.8f); FalseCeiling(roof, 2.75f, 10, 12.725f, 18.05f, 1.5f); FalseCeiling(roof, 2.75f, 24.75f, 12.725f, 33.2f, 1.5f);
-            foreach (var r in new[] { new Vector4(2.75f, 18.05f, 12.725f, 20), new Vector4(2.75f, 33.2f, 12.725f, 35.25f) }) Box(roof, "Loft bulkhead", r.x, r.y, r.z, r.w, TOP - 0.58f, TOP - 0.04f, "gypsum", false);
-            Panel(roof, "Kitchen lamp", 20, 29.6f, 1); Panel(roof, "Kitchen lamp", 20, 33.2f, 1); Panel(roof, "Puja lamp", 14.86f, 30.5f, 0.6f); Panel(roof, "Toilet lamp", 5.7f, 22.4f, 0.9f); Panel(roof, "Passage lamp", 11, 22.4f, 0.7f);
+            FalseCeiling(roof, HALL_W, 10, 23.5f, 27.4f, 1.8f); FalseCeiling(roof, 2.75f, 10, 13.4125f, 18.05f, 1.5f); FalseCeiling(roof, 2.75f, 25.25f, 13.4125f, 33.2f, 1.5f);
+            foreach (var r in new[] { new Vector4(2.75f, 18.05f, 13.4125f, 20), new Vector4(2.75f, 33.2f, 13.4125f, 35.25f) }) Box(roof, "Loft bulkhead", r.x, r.y, r.z, r.w, TOP - 0.58f, TOP - 0.04f, "gypsum", false);
+            Panel(roof, "Kitchen lamp", 20, 29.6f, 1); Panel(roof, "Kitchen lamp", 20, 33.2f, 1); Panel(roof, "Puja lamp", 15.54f, 30.5f, 0.6f); Panel(roof, "Bath lamp", 4.3f, 22.4f, 0.75f); Panel(roof, "Bath lamp", 7.9f, 22.2f, 0.8f); Panel(roof, "Passage lamp", 12, 22.6f, 0.7f);
             Down(roof, 19.6f, 6.3f, TOP - 0.04f); Down(roof, 23, 6.3f, TOP - 0.04f);
-            foreach (var q in new[] { new Vector2(18.3f, 18.7f), new Vector2(7.7f, 14), new Vector2(7.7f, 29) })
+            foreach (var q in new[] { new Vector2(18.65f, 18.7f), new Vector2(8.0f, 14), new Vector2(8.0f, 29.2f) })
             {
                 var fan = Model(lt, "ceiling_fan", q.x, q.y, TOP - 0.04f, 20, 0.85f, null, true); fan.AddComponent<Spin>().degreesPerSecond = 300;
             }
@@ -230,7 +305,7 @@ namespace IndirammaHouse
         // front elevation (east, seen from path F) + roof parapet, stair railing, gate and garden. Nothing here is RCC slab.
         static void ElevationE(Transform roof, float X1, float Y1, float X2, float Y2, float SX, Vector4? win2 = null)
         {
-            var k = win2 ?? new Vector4(28.4f, 32.35f, 3.5f, 7);        // second front window: from, to, sill, head
+            var k = win2 ?? new Vector4(28.4f, 32.35f, 3.5f, 7);        // front window: from, to, sill, head
             var e = Group("Elevation"); float F = PLINTH, R = TOP + SLAB, xs = X2 + 0.5f, yn = Y1 - 6;
             // parapet, 3 ft, with granite coping; steel rails on the east side
             void Para(float x1, float y1, float x2, float y2, float h) { Box(roof, "Parapet", x1, y1, x2, y2, R, R + h, "ext_paint"); Box(roof, "Parapet coping", x1 - 0.06f, y1 - 0.06f, x2 + 0.06f, y2 + 0.06f, R + h, R + h + 0.12f, "granite_grey", false); }
@@ -242,8 +317,8 @@ namespace IndirammaHouse
             // stone tower beside the main door, teak cladding on the other side
             Box(e, "Stone clad tower", X2, 14.75f, xs + 0.35f, 16.0f, 0, R + 4.0f, "clad_stone"); Box(e, "Tower cap", X2 - 0.05f, 14.68f, xs + 0.42f, 16.07f, R + 4.0f, R + 4.15f, "granite_grey", false);
             Fb(e, "Teak cladding", 'E', X2, Y1 + 0.02f, 10.93f, 0, 0.09f, F, TOP, "clad_wood"); Fb(e, "Teak cladding", 'E', X2, 10.93f, 14.75f, 0, 0.09f, F + 7.26f, TOP, "clad_wood");
-            WindowBox(e, X2, 16.45f, 20.1f, F + 3, F + 7, "accent"); WindowBox(e, X2, k.x, k.y, F + k.z, F + k.w, "accent");
-            Fb(e, "Teak panel between windows", 'E', X2, 20.38f, k.x - 0.28f, 0, 0.07f, F + 3.4f, F + 6.6f, "clad_wood");
+            WindowBox(e, X2, k.x, k.y, F + k.z, F + k.w, "accent");
+            Fb(e, "Teak panel", 'E', X2, 16.0f, k.x - 0.28f, 0, 0.07f, F + 3.4f, F + 6.6f, "clad_wood");
             if (win2 != null) { Fb(e, "Teak panel below window", 'E', X2, k.x - 0.28f, k.y + 0.28f, 0, 0.07f, F + 3.4f, F + k.z - 0.28f, "clad_wood"); Fb(e, "Teak panel to the corner", 'E', X2, k.y + 0.28f, 35.4f, 0, 0.07f, F + 3.4f, F + 6.6f, "clad_wood"); }
             foreach (var h in new[] { F + 1.2f, F + 8.6f }) Fb(e, "Groove band", 'E', X2, 16.0f, Y2, 0, 0.05f, h, h + 0.22f, "accent");
             // light steel + glass canopy over the main door
@@ -252,7 +327,7 @@ namespace IndirammaHouse
             Box(roof, "Canopy steel", 27.82f, 10.9f, 27.9f, 14.7f, F + 7.6f, F + 7.75f, "steel_dark", false);
             foreach (var y in new[] { 10.94f, 14.66f }) Rod(roof, "Canopy tie", new Vector3(X2, y, TOP - 0.3f), new Vector3(27.4f, y, F + 7.75f), 0.03f, "steel_dark");
             // up-down wall lights
-            foreach (var y in new[] { 21.2f, 27.3f, 34.2f }) { Cyl(e, "Wall light", X2 + 0.25f, y, F + 5.6f, 0.13f, 0.7f, "steel_dark"); Cyl(e, "Wall light glow", X2 + 0.25f, y, F + 5.6f, 0.11f, 0.72f, "led_warm"); }
+            foreach (var y in new[] { 21.2f, k.x - 1.1f, k.y + 1.85f }) { Cyl(e, "Wall light", X2 + 0.25f, y, F + 5.6f, 0.13f, 0.7f, "steel_dark"); Cyl(e, "Wall light glow", X2 + 0.25f, y, F + 5.6f, 0.11f, 0.72f, "led_warm"); }
             // stair railing
             void Rail(Vector3 a, Vector3 b, int posts)
             {

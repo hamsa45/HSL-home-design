@@ -43,5 +43,5 @@ make("హంస సాంబలక్ష్మి నిలయం", bold, dir + 
 make("హంస\nసాంబ\nలక్ష్మి\nనిలయం", bold, dir + "te_name_gate.obj", depth: 5, spacing: 1.0)
 make("ఓం", bold, dir + "te_om.obj", depth: 9, spacing: 1.0)
 make("స్వాగతం", bold, dir + "te_welcome.obj", depth: 4, spacing: 1.0)
-make("మొదటి ఇల్లు\nచూడండి", bold, dir + "te_sign_first.obj", depth: 5, spacing: 1.0)
-make("కొత్త ఇల్లు\nచూడండి", bold, dir + "te_sign_new.obj", depth: 5, spacing: 1.0)
+make("డిజైన్-1\nచూడండి", bold, dir + "te_sign_first.obj", depth: 5, spacing: 1.0)
+make("డిజైన్-2\nచూడండి", bold, dir + "te_sign_new.obj", depth: 5, spacing: 1.0)

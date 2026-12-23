@@ -14,8 +14,8 @@ namespace IndirammaHouse
         public static readonly Dictionary<string, string> words = new Dictionary<string, string>
         {
             // places
-            { "Gate", "గేటు" }, { "Hall", "హాలు" }, { "Kitchen", "వంటగది" }, { "Puja", "పూజా స్థలం" }, { "Puja room", "పూజ గది" }, { "Mother's room", "అమ్మ గది" },
-            { "Master bedroom", "పెద్ద పడకగది" }, { "Bathroom", "స్నానాల గది" }, { "Toilet", "స్నానాల గది" }, { "Roof", "డాబా పైన" },
+            { "Gate", "గేటు" }, { "Hall", "హాలు" }, { "Kitchen", "వంటగది" }, { "Puja room", "పూజ గది" }, { "Mother's room", "అమ్మ గది" },
+            { "Master bedroom", "పెద్ద పడకగది" }, { "Bathroom", "స్నానాల గది" }, { "Roof", "డాబా పైన" },
             // menu
             { "Menu", "మెనూ" }, { "Close", "మూసివేయి" },
             { "Around the house", "ఇంటి చుట్టూ" }, { "Floor plan", "ఇంటి ప్లాన్" }, { "Front view", "ముందు వైపు" }, { "Walk inside", "లోపల నడవండి" },
@@ -25,22 +25,23 @@ namespace IndirammaHouse
             // doors, TV
             { "Open main door", "ముఖద్వారం తెరవండి" }, { "Close main door", "ముఖద్వారం మూయండి" }, { "Open north door", "ఉత్తరం తలుపు తెరవండి" }, { "Close north door", "ఉత్తరం తలుపు మూయండి" },
             { "Open kitchen door", "వంటగది తలుపు తెరవండి" }, { "Close kitchen door", "వంటగది తలుపు మూయండి" }, { "Open puja door", "పూజ గది తలుపు తెరవండి" }, { "Close puja door", "పూజ గది తలుపు మూయండి" },
-            { "Open mother's room door", "అమ్మ గది తలుపు తెరవండి" }, { "Close mother's room door", "అమ్మ గది తలుపు మూయండి" }, { "Open c bedroom door", "అమ్మ గది తలుపు తెరవండి" }, { "Close c bedroom door", "అమ్మ గది తలుపు మూయండి" },
+            { "Open mother's room door", "అమ్మ గది తలుపు తెరవండి" }, { "Close mother's room door", "అమ్మ గది తలుపు మూయండి" },
             { "Open master bedroom door", "పెద్ద పడకగది తలుపు తెరవండి" }, { "Close master bedroom door", "పెద్ద పడకగది తలుపు మూయండి" },
-            { "Open bathroom door", "స్నానాల గది తలుపు తెరవండి" }, { "Close bathroom door", "స్నానాల గది తలుపు మూయండి" }, { "Open toilet door", "స్నానాల గది తలుపు తెరవండి" }, { "Close toilet door", "స్నానాల గది తలుపు మూయండి" },
+            { "Open bathroom door", "స్నానాల గది తలుపు తెరవండి" }, { "Close bathroom door", "స్నానాల గది తలుపు మూయండి" },
             { "Switch TV on", "టీవీ పెట్టండి" }, { "Switch TV off", "టీవీ ఆపండి" },
             // list of views on a computer
             { "Title", "హంస సాంబలక్ష్మి నిలయం" }, { "Walk (first person)", "ఇంట్లో నడక" }, { "Orbit (drag / scroll)", "ఇంటి చుట్టూ" }, { "Gate (arriving from path F)", "గేటు దగ్గర" }, { "Plan view (roof off, true top-down)", "ఇంటి ప్లాన్" },
             { "Hall (from main door)", "హాలు, తలుపు నుండి" }, { "Hall (towards sofa and main door)", "హాలు, సోఫా వైపు" }, { "Bathroom (bathing side)", "స్నానం చేసే వైపు" }, { "Bathroom (clothes side)", "బట్టలు పెట్టే వైపు" },
             { "Front elevation", "ఇంటి ముందు వైపు" }, { "Stairs and north door", "మెట్లు, ఉత్తరం తలుపు" },
-            // two houses
-            { "House 1", "మొదటి ఇల్లు" }, { "House 2", "కొత్త ఇల్లు" }, { "All houses", "అన్ని ఇళ్లు" }, { "Choose", "ఇల్లు" }, { "a house", "ఎంచుకోండి" }, { "Come in", "లోపలికి రండి" }, { "Two bedrooms", "2 పడకగదులు, 595 చ.అ." }, { "House 1 line", "పూజకు వేరే గది" }, { "House 2 line", "వంటగదిలోనే పూజ స్థలం, పెద్ద స్నానాల గది" }, { "House 2 a", "వంటగదిలోనే పూజ స్థలం," }, { "House 2 b", "పెద్ద స్నానాల గది" },
-            { "Go to house 1", "మొదటి ఇల్లు చూడండి" }, { "Go to house 2", "కొత్త ఇల్లు చూడండి" }, { "Opening the house", "ఇల్లు తెరుచుకుంటోంది" },
+            // the house designs
+            { "House 1", "డిజైన్-1" }, { "House 2", "డిజైన్-2" }, { "All houses", "అన్ని డిజైన్లు" }, { "Choose", "డిజైన్" }, { "a house", "ఎంచుకోండి" }, { "Come in", "లోపలికి రండి" }, { "Two bedrooms", "2 పడకగదులు, 595 చ.అ." },
+            { "House 1 line", "స్నానాల గదిలోనే వాష్ బేసిన్, పెద్ద పడకగదులు" }, { "House 1 a", "స్నానాల గదిలోనే వాష్ బేసిన్," }, { "House 1 b", "పెద్ద పడకగదులు" }, { "House 2 line", "పెద్ద స్నానాల గది, హాలులో వాష్ బేసిన్" }, { "House 2 a", "పెద్ద స్నానాల గది," }, { "House 2 b", "హాలులో వాష్ బేసిన్" },
+            { "Go to house 1", "డిజైన్-1 చూడండి" }, { "Go to house 2", "డిజైన్-2 చూడండి" }, { "Opening the house", "ఇల్లు తెరుచుకుంటోంది" },
             { "Click to look around", "చుట్టూ చూడటానికి క్లిక్ చేయండి" },
             // short hints
             { "Walk", "నడక" }, { "Door or TV", "తలుపు, టీవీ" }, { "Fans", "ఫ్యాన్లు" }, { "Roof cover", "పైకప్పు" }, { "Next view", "తరువాతి దృశ్యం" }, { "Hide", "దాచు" }, { "Other language", "English" }, { "A letter", "A" }, { "Te letter", "అ" },
             // the floor plan
-            { "2D plan", "2D ప్లాన్" }, { "Top view", "పై నుండి" }, { "3D view", "3D లో" }, { "Sizes", "కొలతలు" }, { "Furniture", "సామాన్లు" }, { "Walk in here", "ఇక్కడికి వెళ్ళండి" }, { "Kitchen and puja", "వంటగది, పూజ" }, { "Passage", "నడవా" }, { "Stairs", "మెట్లు" }, { "North", "ఉత్తరం" }, { "Main door", "ముఖద్వారం" }, { "sq ft", "చ.అ." },
+            { "2D plan", "2D ప్లాన్" }, { "Top view", "పై నుండి" }, { "3D view", "3D లో" }, { "Sizes", "కొలతలు" }, { "Furniture", "సామాన్లు" }, { "Walk in here", "ఇక్కడికి వెళ్ళండి" }, { "Passage", "నడవా" }, { "Stairs", "మెట్లు" }, { "North", "ఉత్తరం" }, { "Main door", "ముఖద్వారం" }, { "sq ft", "చ.అ." },
             { "Bed", "మంచం" }, { "Cupboard", "బీరువా" }, { "Mirror", "అద్దం" }, { "Window seat", "కూర్చునే చోటు" }, { "Sofa", "సోఫా" }, { "Table", "టేబుల్" }, { "TV", "టీవీ" }, { "Hand wash", "వాష్ బేసిన్" }, { "Stove", "పొయ్యి" }, { "Sink", "సింక్" }, { "Fridge", "ఫ్రిజ్" }, { "WC", "టాయిలెట్" }, { "Shower", "స్నానం" }, { "Clothes", "బట్టలు" },
             { "Plan hint", "రెండు వేళ్లతో పెద్దది చేయండి.\nగదిని తాకితే కొలతలు కనిపిస్తాయి." }, { "Plan hint mouse", "మౌస్ చక్రంతో పెద్దది చేయండి.\nగదిపై క్లిక్ చేస్తే కొలతలు కనిపిస్తాయి." },
             // how to move, for people who never played a game
@@ -53,12 +54,12 @@ namespace IndirammaHouse
         // English where it is not simply the key above
         static readonly Dictionary<string, string> english = new Dictionary<string, string>
         {
-            { "Title", "Hamsa Sambalakshmi Nilayam" }, { "Other language", "తెలుగు" }, { "A letter", "A" }, { "Te letter", "అ" }, { "Two bedrooms", "2 bedrooms, 595 sq ft" }, { "House 1 line", "Separate puja room" }, { "House 2 line", "Puja corner in the kitchen, bigger bathroom" }, { "House 2 a", "Puja corner in the kitchen," }, { "House 2 b", "bigger bathroom" },
-            { "Hand wash", "Wash basin" }, { "WC", "Toilet" }, { "Plan hint", "Spread two fingers to zoom in.\nTap a room to see its size." }, { "Plan hint mouse", "Turn the mouse wheel to zoom in.\nClick a room to see its size." }, { "Puja", "Puja corner" }, { "Toilet", "Bathroom" }, { "Open toilet door", "Open bathroom door" }, { "Close toilet door", "Close bathroom door" },
-            { "Open c bedroom door", "Open mother's room door" }, { "Close c bedroom door", "Close mother's room door" }, { "Fans on", "Turn fans on" }, { "Fans off", "Turn fans off" },
+            { "Title", "Hamsa Sambalakshmi Nilayam" }, { "Other language", "తెలుగు" }, { "A letter", "A" }, { "Te letter", "అ" }, { "Two bedrooms", "2 bedrooms, 595 sq ft" }, { "House 1 line", "Wash basin in the bathroom, bigger bedrooms" }, { "House 1 a", "Basin in the bathroom," }, { "House 1 b", "bigger bedrooms" }, { "House 2 line", "Bigger bathroom, wash basin in the hall" }, { "House 2 a", "Bigger bathroom," }, { "House 2 b", "wash basin in the hall" },
+            { "Hand wash", "Wash basin" }, { "WC", "Toilet" }, { "Plan hint", "Spread two fingers to zoom in.\nTap a room to see its size." }, { "Plan hint mouse", "Turn the mouse wheel to zoom in.\nClick a room to see its size." },
+            { "Fans on", "Turn fans on" }, { "Fans off", "Turn fans off" },
             { "Walk (first person)", "Walk inside" }, { "Orbit (drag / scroll)", "Around the house" }, { "Gate (arriving from path F)", "At the gate" }, { "Plan view (roof off, true top-down)", "Floor plan" },
             { "Hall (from main door)", "Hall from the door" }, { "Hall (towards sofa and main door)", "Hall to the sofa" }, { "Bathroom (bathing side)", "Bathroom, shower" }, { "Bathroom (clothes side)", "Bathroom, clothes" },
-            { "Front elevation", "Front view" }, { "House 1", "First house" }, { "House 2", "New house" }, { "Go to house 1", "See the first house" }, { "Go to house 2", "See the new house" },
+            { "Front elevation", "Front view" }, { "House 1", "Design-1" }, { "House 2", "Design-2" }, { "All houses", "All designs" }, { "a house", "a design" }, { "Go to house 1", "See Design-1" }, { "Go to house 2", "See Design-2" },
             { "Guide walk", "Put your thumb here and push up.\nYou walk forward." }, { "Guide look", "Put a finger here and slide it sideways.\nYou look around." }, { "Guide door", "Tap a door to open it" }, { "Guide menu", "Press Menu to go\nstraight to any room" },
             { "Guide turn", "Slide a finger to turn the house.\nUse two fingers to zoom in." }, { "Guide keys", "Hold the up arrow key.\nYou walk forward." }, { "Guide mouse", "Move the mouse.\nYou look around." },
             { "Guide drag", "Hold the mouse button\nand move to look around." }, { "Guide door key", "Open a door" }, { "Guide menu key", "Go straight to any room" },

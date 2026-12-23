@@ -84,6 +84,13 @@
   @media (orientation: portrait) and (pointer: coarse) { body.inside #turn { display: flex; } }
   @media (prefers-reduced-motion: reduce) { #cover, #cover.gone, #fill, #dots i { transition: none; } #turn i { animation: none; transform: rotate(-90deg); } }
 </style>
+<script>
+  // a photo that does not arrive (weak mobile network) is asked for again, up to 5 times
+  addEventListener("error", e => {
+    const i = e.target; if (i.tagName !== "IMG") return; const s = i.src; if (i.asked !== s) { i.asked = s; i.tries = 0; }
+    if (++i.tries <= 5) setTimeout(() => { if (i.src === s) i.src = s; }, 600 * i.tries);
+  }, true);
+</script>
 </head>
 <body>
 <canvas id="unity-canvas" tabindex="-1"></canvas>
@@ -105,22 +112,23 @@
 </div>
 <div id="turn"><i></i><p data-t="turn"></p></div>
 <script>
-  // the house designs, newest first. A new one: add a line here and one in Assets/House/Scripts/HouseHome.cs, and its pictures in img/
+  // the house designs. A new one: add a line here and one in Assets/House/Scripts/HouseHome.cs, and its pictures in img/
   const houses = [
-    { scene: "IndirammaHouse_F", id: "F", card: "kitchen_F", places: { hall: "Hall", kitchen: "Kitchen", bath: "Bathroom", plan: "Floor plan" },
-      en: { name: "New house", line: "Puja corner in the kitchen, bigger bathroom" }, te: { name: "కొత్త ఇల్లు", line: "వంటగదిలోనే పూజ స్థలం, పెద్ద స్నానాల గది" } },
-    { scene: "IndirammaHouse_E", id: "E", card: "puja_E", places: { hall: "Hall", kitchen: "Kitchen", bath: "Toilet", plan: "Floor plan" },
-      en: { name: "First house", line: "Separate puja room" }, te: { name: "మొదటి ఇల్లు", line: "పూజకు వేరే గది" } }
+    { scene: "IndirammaHouse_E", id: "E", card: "bath_E", places: { hall: "Hall", kitchen: "Kitchen", bath: "Bathroom", plan: "Floor plan" },
+      en: { name: "Design-1", line: "Wash basin in the bathroom, bigger bedrooms" }, te: { name: "డిజైన్-1", line: "స్నానాల గదిలోనే వాష్ బేసిన్, పెద్ద పడకగదులు" } },
+    { scene: "IndirammaHouse_F", id: "F", card: "puja_F", places: { hall: "Hall", kitchen: "Kitchen", bath: "Bathroom", plan: "Floor plan" },
+      en: { name: "Design-2", line: "Bigger bathroom, wash basin in the hall" }, te: { name: "డిజైన్-2", line: "పెద్ద స్నానాల గది, హాలులో వాష్ బేసిన్" } }
   ];
+  const newest = houses[houses.length - 1];      // chosen when the page opens: its house is the one that loads first
   const words = {
-    en: { title: "Hamsa Sambalakshmi Nilayam", size: "2 bedrooms, 595 sq ft", hall: "Hall", kitchen: "Kitchen", bath: "Bathroom", plan: "Floor plan", choose: "Choose a house", more: "More houses", loading: "Opening the house…", enter: "Come in", turn: "Turn your phone sideways",
+    en: { title: "Hamsa Sambalakshmi Nilayam", size: "2 bedrooms, 595 sq ft", hall: "Hall", kitchen: "Kitchen", bath: "Bathroom", plan: "Floor plan", choose: "Choose a design", more: "More designs", loading: "Opening the house…", enter: "Come in", turn: "Turn your phone sideways",
       browser: "The house can't open in this browser. Open this page in Chrome.", net: "The house didn't open. Check your internet and reload the page." },
-    te: { title: "హంస సాంబలక్ష్మి నిలయం", size: "2 పడకగదులు, 595 చ.అ.", hall: "హాలు", kitchen: "వంటగది", bath: "స్నానాల గది", plan: "ఇంటి ప్లాన్", choose: "ఇల్లు ఎంచుకోండి", more: "మరిన్ని ఇళ్లు", loading: "ఇల్లు తెరుచుకుంటోంది…", enter: "లోపలికి రండి", turn: "ఫోన్‌ను అడ్డంగా తిప్పండి",
+    te: { title: "హంస సాంబలక్ష్మి నిలయం", size: "2 పడకగదులు, 595 చ.అ.", hall: "హాలు", kitchen: "వంటగది", bath: "స్నానాల గది", plan: "ఇంటి ప్లాన్", choose: "డిజైన్ ఎంచుకోండి", more: "మరిన్ని డిజైన్లు", loading: "ఇల్లు తెరుచుకుంటోంది…", enter: "లోపలికి రండి", turn: "ఫోన్‌ను అడ్డంగా తిప్పండి",
       browser: "ఈ బ్రౌజర్‌లో ఇల్లు తెరవడం కుదరలేదు. Chrome లో తెరవండి.", net: "ఇల్లు తెరవడం కుదరలేదు. ఇంటర్నెట్ చూసి, పేజీని మళ్లీ తెరవండి." }
   };
   const $ = id => document.getElementById(id), canvas = $("unity-canvas"), all = q => [...document.querySelectorAll(q)], strip = $("strip");
   const touch = matchMedia("(pointer: coarse)").matches || /[?&]touch/.test(location.search);
-  let lang = "en", state = "loading", percent = 0, chosen = houses[0], place = "Gate";
+  let lang = "en", state = "loading", percent = 0, chosen = newest, place = "Gate";
   try { if (localStorage.getItem("house-language") === "te") lang = "te"; } catch (e) { /* private window: starts in English */ }
 
   strip.append(...houses.map(h => {
@@ -193,7 +201,7 @@
   // sharp enough, but never more pixels than a phone can draw smoothly
   config.devicePixelRatio = Math.min(devicePixelRatio || 1, Math.max(1, 1080 / Math.min(screen.width, screen.height)));
 
-  choose(houses[0]); progress(0);
+  choose(newest); progress(0);
   if (!document.createElement("canvas").getContext("webgl2")) fail("browser");
   else {
     const s = document.createElement("script");
