@@ -34,8 +34,9 @@ namespace IndirammaHouse
             { "Hall (from main door)", "హాలు, తలుపు నుండి" }, { "Hall (towards sofa and main door)", "హాలు, సోఫా వైపు" }, { "Bathroom (bathing side)", "స్నానం చేసే వైపు" }, { "Bathroom (clothes side)", "బట్టలు పెట్టే వైపు" },
             { "Front elevation", "ఇంటి ముందు వైపు" }, { "Stairs and north door", "మెట్లు, ఉత్తరం తలుపు" },
             // the house designs
-            { "House 1", "డిజైన్-1" }, { "House 2", "డిజైన్-2" }, { "All houses", "అన్ని డిజైన్లు" }, { "Choose", "డిజైన్" }, { "a house", "ఎంచుకోండి" }, { "Come in", "లోపలికి రండి" }, { "Two bedrooms", "2 పడకగదులు, 595 చ.అ." },
+            { "House 1", "డిజైన్-1" }, { "House 2", "డిజైన్-2" }, { "All houses", "అన్ని డిజైన్లు" }, { "Choose", "డిజైన్" }, { "a house", "ఎంచుకోండి" }, { "Come in", "లోపలికి రండి" }, { "Two bedrooms", "2 పడకగదులు, 595 చ.అ." }, { "Two bedrooms 600", "2 పడకగదులు, 600 చ.అ." }, { "House 3", "డిజైన్-3" },
             { "House 1 line", "స్నానాల గదిలోనే వాష్ బేసిన్, పెద్ద పడకగదులు" }, { "House 1 a", "స్నానాల గదిలోనే వాష్ బేసిన్," }, { "House 1 b", "పెద్ద పడకగదులు" }, { "House 2 line", "పెద్ద స్నానాల గది, హాలులో వాష్ బేసిన్" }, { "House 2 a", "పెద్ద స్నానాల గది," }, { "House 2 b", "హాలులో వాష్ బేసిన్" },
+            { "House 3 line", "భోజనం చేసే చోటు, పెద్ద వంటగది" }, { "House 3 a", "భోజనం చేసే చోటు," }, { "House 3 b", "పెద్ద వంటగది" }, { "Go to house 3", "డిజైన్-3 చూడండి" },
             { "Go to house 1", "డిజైన్-1 చూడండి" }, { "Go to house 2", "డిజైన్-2 చూడండి" }, { "Opening the house", "ఇల్లు తెరుచుకుంటోంది" },
             { "Click to look around", "చుట్టూ చూడటానికి క్లిక్ చేయండి" },
             // short hints
@@ -54,7 +55,7 @@ namespace IndirammaHouse
         // English where it is not simply the key above
         static readonly Dictionary<string, string> english = new Dictionary<string, string>
         {
-            { "Title", "Hamsa Sambalakshmi Nilayam" }, { "Other language", "తెలుగు" }, { "A letter", "A" }, { "Te letter", "అ" }, { "Two bedrooms", "2 bedrooms, 595 sq ft" }, { "House 1 line", "Wash basin in the bathroom, bigger bedrooms" }, { "House 1 a", "Basin in the bathroom," }, { "House 1 b", "bigger bedrooms" }, { "House 2 line", "Bigger bathroom, wash basin in the hall" }, { "House 2 a", "Bigger bathroom," }, { "House 2 b", "wash basin in the hall" },
+            { "Title", "Hamsa Sambalakshmi Nilayam" }, { "Other language", "తెలుగు" }, { "A letter", "A" }, { "Te letter", "అ" }, { "Two bedrooms", "2 bedrooms, 595 sq ft" }, { "Two bedrooms 600", "2 bedrooms, 600 sq ft" }, { "House 3", "Design-3" }, { "House 3 line", "Dining place, big open kitchen" }, { "House 3 a", "Dining place," }, { "House 3 b", "big open kitchen" }, { "Go to house 3", "See Design-3" }, { "House 1 line", "Wash basin in the bathroom, bigger bedrooms" }, { "House 1 a", "Basin in the bathroom," }, { "House 1 b", "bigger bedrooms" }, { "House 2 line", "Bigger bathroom, wash basin in the hall" }, { "House 2 a", "Bigger bathroom," }, { "House 2 b", "wash basin in the hall" },
             { "Hand wash", "Wash basin" }, { "WC", "Toilet" }, { "Plan hint", "Spread two fingers to zoom in.\nTap a room to see its size." }, { "Plan hint mouse", "Turn the mouse wheel to zoom in.\nClick a room to see its size." },
             { "Fans on", "Turn fans on" }, { "Fans off", "Turn fans off" },
             { "Walk (first person)", "Walk inside" }, { "Orbit (drag / scroll)", "Around the house" }, { "Gate (arriving from path F)", "At the gate" }, { "Plan view (roof off, true top-down)", "Floor plan" },

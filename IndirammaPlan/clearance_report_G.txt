@@ -1,0 +1,5 @@
+Clearance report – 2026-12-24 04:06
+Plinth measured from the model: 600.0 sq ft (limit 600)
+RCC slab measured from the model: 734.7 sq ft (limit 750)
+
+OK: nothing inside walls, every door swings free, every doorway has room to walk through.

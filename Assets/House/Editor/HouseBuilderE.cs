@@ -41,7 +41,7 @@ namespace IndirammaHouse
                 CheckClearances("IndirammaPlan/clearance_report_E.txt"); CheckReach(reachBoth, reachE); CheckTv();
                 EditorSceneManager.SaveScene(scene, SCENE_E);           // the light bake needs a saved scene
                 BakePrepare(); NameBoards(true); NoFlicker();           // after the preparing: letters are not baked, they take their light from the probes
-                EditorSceneManager.SaveScene(scene, SCENE_E); UseBothScenes(); TeluguList(); AssetDatabase.SaveAssets();
+                EditorSceneManager.SaveScene(scene, SCENE_E); UseAllScenes(); TeluguList(); AssetDatabase.SaveAssets();
                 if (samples == 0) return;
                 BakeLight(texels, samples); EditorSceneManager.SaveScene(scene, SCENE_E);
                 RenderAllViews("IndirammaPlan/renders_E");

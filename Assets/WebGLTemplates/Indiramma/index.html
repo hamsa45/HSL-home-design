@@ -62,15 +62,17 @@
   #lang button[aria-pressed="true"] { background: var(--granite); color: var(--white); } #lang button[aria-pressed="true"] b { background: var(--turmeric); color: var(--granite); }
 
   /* the row of house designs, pushed sideways when there are more than fit */
-  #houses { grid-area: row; display: flex; align-items: stretch; gap: var(--gap); min-width: 0; }
+  #houses { grid-area: row; position: relative; display: flex; align-items: stretch; gap: var(--gap); min-width: 0; }
   #houses > p { margin: 0; flex: none; width: 5.4em; align-self: center; font-size: 1.12em; line-height: 1.35; font-weight: 700; }
   #strip { flex: 1; min-width: 0; display: flex; gap: var(--gap); margin: -5px; padding: 5px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x proximity; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
   #strip::-webkit-scrollbar { display: none; }
-  .house { flex: none; width: 20em; display: flex; align-items: center; gap: .8em; padding: .4em; border-radius: calc(var(--u) * 1.1); background: var(--white); text-align: left; scroll-snap-align: start; }
-  .house img { height: 100%; aspect-ratio: 1; object-fit: cover; border-radius: calc(var(--u) * .75); }
+  .house { flex: 1 0 14.5em; max-width: 20em; display: flex; align-items: center; gap: .8em; padding: .4em; border-radius: calc(var(--u) * 1.1); background: var(--white); text-align: left; scroll-snap-align: start; }
+  .house img { height: 100%; width: 30%; flex: none; object-fit: cover; border-radius: calc(var(--u) * .75); }
   .house strong { display: block; font-size: 1.22em; line-height: 1.4; } .house small { display: block; font-size: .95em; line-height: 1.35; }
   .house[aria-checked="true"] { box-shadow: 0 0 0 4px var(--kumkum); }
-  .more { flex: none; width: 3em; border-radius: calc(var(--u) * 1.1); background: var(--granite); color: var(--white); } .more[hidden] { display: none; } .more svg { width: 1.3em; display: block; margin: auto; }
+  .more { flex: none; width: 3em; border-radius: calc(var(--u) * 1.1); background: var(--granite); color: var(--white); } .more[hidden] { display: none; }
+  #less { position: absolute; z-index: 1; left: calc(6.05em + var(--gap)); top: 0; bottom: 0; box-shadow: 0 0 0 calc(var(--gap) * .6) var(--lime); }      /* lies on the row: nothing moves under the finger when it appears */
+  .more svg { width: 1.3em; display: block; margin: auto; }
 
   /* a tall window on a computer */
   @container (max-aspect-ratio: 1/1) {
@@ -97,7 +99,7 @@
 <div id="cover">
   <main id="home">
     <section id="front" aria-labelledby="name">
-      <img src="img/front.jpg" alt="">
+      <img id="face" src="img/front_G.jpg" alt="">
       <h1 data-t="title"></h1>
       <div id="about"><h2 id="name"></h2><p id="line"></p><p data-t="size"></p></div>
       <button id="start" type="button" disabled><span id="fill"></span><span id="note" role="status"></span><span id="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></button>
@@ -107,23 +109,25 @@
     <button class="photo" id="kitchen" type="button"><img alt=""><span data-t="kitchen"></span></button>
     <button class="photo" id="bath" type="button"><img alt=""><span data-t="bath"></span></button>
     <button class="photo" id="plan" type="button"><img alt=""><span data-t="plan"></span></button>
-    <section id="houses"><p id="choose" data-t="choose"></p><div id="strip" role="radiogroup" aria-labelledby="choose"></div><button class="more" id="more" type="button" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4l8 8-8 8"/></svg></button></section>
+    <section id="houses"><p id="choose" data-t="choose"></p><button class="more" id="less" type="button" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4l-8 8 8 8"/></svg></button><div id="strip" role="radiogroup" aria-labelledby="choose"></div><button class="more" id="more" type="button" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4l8 8-8 8"/></svg></button></section>
   </main>
 </div>
 <div id="turn"><i></i><p data-t="turn"></p></div>
 <script>
   // the house designs. A new one: add a line here and one in Assets/House/Scripts/HouseHome.cs, and its pictures in img/
   const houses = [
-    { scene: "IndirammaHouse_E", id: "E", card: "bath_E", places: { hall: "Hall", kitchen: "Kitchen", bath: "Bathroom", plan: "Floor plan" },
+    { scene: "IndirammaHouse_E", id: "E", card: "bath_E", area: 595, places: { hall: "Hall", kitchen: "Kitchen", bath: "Bathroom", plan: "Floor plan" },
       en: { name: "Design-1", line: "Wash basin in the bathroom, bigger bedrooms" }, te: { name: "డిజైన్-1", line: "స్నానాల గదిలోనే వాష్ బేసిన్, పెద్ద పడకగదులు" } },
-    { scene: "IndirammaHouse_F", id: "F", card: "puja_F", places: { hall: "Hall", kitchen: "Kitchen", bath: "Bathroom", plan: "Floor plan" },
-      en: { name: "Design-2", line: "Bigger bathroom, wash basin in the hall" }, te: { name: "డిజైన్-2", line: "పెద్ద స్నానాల గది, హాలులో వాష్ బేసిన్" } }
+    { scene: "IndirammaHouse_F", id: "F", card: "puja_F", area: 595, places: { hall: "Hall", kitchen: "Kitchen", bath: "Bathroom", plan: "Floor plan" },
+      en: { name: "Design-2", line: "Bigger bathroom, wash basin in the hall" }, te: { name: "డిజైన్-2", line: "పెద్ద స్నానాల గది, హాలులో వాష్ బేసిన్" } },
+    { scene: "IndirammaHouse_G", id: "G", card: "dining_G", front: "front_G", area: 600, places: { hall: "Hall", kitchen: "Kitchen", bath: "Bathroom", plan: "Floor plan" },
+      en: { name: "Design-3", line: "Dining place, big open kitchen" }, te: { name: "డిజైన్-3", line: "భోజనం చేసే చోటు, పెద్ద వంటగది" } }
   ];
   const newest = houses[houses.length - 1];      // chosen when the page opens: its house is the one that loads first
   const words = {
-    en: { title: "Hamsa Sambalakshmi Nilayam", size: "2 bedrooms, 595 sq ft", hall: "Hall", kitchen: "Kitchen", bath: "Bathroom", plan: "Floor plan", choose: "Choose a design", more: "More designs", loading: "Opening the house…", enter: "Come in", turn: "Turn your phone sideways",
+    en: { title: "Hamsa Sambalakshmi Nilayam", size: "2 bedrooms, # sq ft", hall: "Hall", kitchen: "Kitchen", bath: "Bathroom", plan: "Floor plan", choose: "Choose a design", more: "More designs", loading: "Opening the house…", enter: "Come in", turn: "Turn your phone sideways",
       browser: "The house can't open in this browser. Open this page in Chrome.", net: "The house didn't open. Check your internet and reload the page." },
-    te: { title: "హంస సాంబలక్ష్మి నిలయం", size: "2 పడకగదులు, 595 చ.అ.", hall: "హాలు", kitchen: "వంటగది", bath: "స్నానాల గది", plan: "ఇంటి ప్లాన్", choose: "డిజైన్ ఎంచుకోండి", more: "మరిన్ని డిజైన్లు", loading: "ఇల్లు తెరుచుకుంటోంది…", enter: "లోపలికి రండి", turn: "ఫోన్‌ను అడ్డంగా తిప్పండి",
+    te: { title: "హంస సాంబలక్ష్మి నిలయం", size: "2 పడకగదులు, # చ.అ.", hall: "హాలు", kitchen: "వంటగది", bath: "స్నానాల గది", plan: "ఇంటి ప్లాన్", choose: "డిజైన్ ఎంచుకోండి", more: "మరిన్ని డిజైన్లు", loading: "ఇల్లు తెరుచుకుంటోంది…", enter: "లోపలికి రండి", turn: "ఫోన్‌ను అడ్డంగా తిప్పండి",
       browser: "ఈ బ్రౌజర్‌లో ఇల్లు తెరవడం కుదరలేదు. Chrome లో తెరవండి.", net: "ఇల్లు తెరవడం కుదరలేదు. ఇంటర్నెట్ చూసి, పేజీని మళ్లీ తెరవండి." }
   };
   const $ = id => document.getElementById(id), canvas = $("unity-canvas"), all = q => [...document.querySelectorAll(q)], strip = $("strip");
@@ -138,7 +142,7 @@
 
   function show() {
     const w = words[lang]; document.documentElement.lang = lang; document.title = w.title;
-    all("[data-t]").forEach(e => { e.textContent = w[e.dataset.t]; }); $("more").setAttribute("aria-label", w.more);
+    all("[data-t]").forEach(e => { e.textContent = w[e.dataset.t].replace("#", chosen.area); }); $("more").setAttribute("aria-label", w.more); $("less").setAttribute("aria-label", w.more);
     all("[data-lang]").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === lang));
     houses.forEach(h => { h.button.querySelector("strong").textContent = h[lang].name; h.button.querySelector("small").textContent = h[lang].line; h.button.setAttribute("aria-checked", h === chosen); });
     $("name").textContent = chosen[lang].name; $("line").textContent = chosen[lang].line; percentShown();
@@ -147,7 +151,7 @@
   function mark() { all(".photo").forEach(b => b.setAttribute("aria-pressed", chosen.places[b.id] === place)); }
   // another design: its rooms and its plan
   function choose(h) {
-    chosen = h; place = "Gate"; for (const id of ["hall", "kitchen", "bath"]) $(id).firstElementChild.src = `img/${id}_${h.id}.jpg`; $("plan").firstElementChild.src = `img/plan_${h.id}.svg`;
+    chosen = h; place = "Gate"; for (const id of ["hall", "kitchen", "bath"]) $(id).firstElementChild.src = `img/${id}_${h.id}.jpg`; $("plan").firstElementChild.src = `img/plan_${h.id}.svg`; $("face").src = `img/${h.front || "front"}.jpg`;
     show(); mark(); h.button.scrollIntoView({ inline: "nearest", block: "nearest" });
   }
   // from a button here, or from the language switch inside the house
@@ -157,10 +161,10 @@
   };
   all("[data-lang]").forEach(b => { b.onclick = () => window.houseLanguage(b.dataset.lang); });
 
-  // computer: the wheel and the arrow move the row
-  const ends = () => { $("more").hidden = strip.scrollWidth - strip.clientWidth - strip.scrollLeft < 12; }; strip.onscroll = ends; new ResizeObserver(() => requestAnimationFrame(ends)).observe(strip);
+  // computer: the wheel and the arrows move the row
+  const ends = () => { $("more").hidden = strip.scrollWidth - strip.clientWidth - strip.scrollLeft < 12; $("less").hidden = strip.scrollLeft < 12; }; strip.onscroll = ends; new ResizeObserver(() => requestAnimationFrame(ends)).observe(strip);
   strip.addEventListener("wheel", e => { if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) strip.scrollLeft += e.deltaY; }, { passive: true });
-  $("more").onclick = () => strip.scrollBy({ left: strip.clientWidth * .7, behavior: "smooth" });
+  $("more").onclick = () => strip.scrollBy({ left: strip.clientWidth * .7, behavior: "smooth" }); $("less").onclick = () => strip.scrollBy({ left: strip.clientWidth * -.7, behavior: "smooth" });
 
   const progress = p => { percent = Math.round(p * 100); $("fill").style.transform = `scaleX(${p})`; all("#dots i").forEach((d, i) => d.classList.toggle("on", percent >= (i + 1) * 10)); percentShown(); };
   const fail = why => { state = why; $("start").disabled = true; $("start").classList.add("fail"); show(); };

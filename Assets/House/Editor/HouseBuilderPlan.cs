@@ -1,5 +1,5 @@
 // The 2D floor plan, taken from the finished houses, so it always has the same sizes as the rooms you walk in: menu Indiramma > Write the 2D plans.
-// Writes Resources/Plan/plan_E.txt and plan_F.txt (plain numbers in feet, drawn by HousePlan.cs) and a small drawing of each for the web start page.
+// Writes Resources/Plan/plan_E.txt, plan_F.txt and plan_G.txt (plain numbers in feet, drawn by HousePlan.cs) and a small drawing of each for the web start page.
 // Run it again after a wall, door or piece of furniture was moved.
 using System.Collections.Generic;
 using System.Globalization;
@@ -23,7 +23,7 @@ namespace IndirammaHouse
             ("box", "", "Bedside table"), ("round", "", "Lamp shade"),
             ("box", "Cupboard", "Mother wardrobe"), ("box", "Cupboard", "Master wardrobe N"), ("box", "Cupboard", "Master wardrobe S"), ("box", "Cupboard", "Master wardrobe L"), ("box", "Cupboard", "Master wardrobe R"), ("box", "Cupboard", "Pantry"),
             ("box", "Mirror", "Dresser drawers"), ("box", "Mirror", "Master dresser"), ("box", "Window seat", "Window seat drawers"),
-            ("box", "Sofa", "Sofa +"), ("pale", "", "Sofa seat cushion"), ("box", "Table", "modern_coffee_table_01"), ("box", "TV", "TV unit top"),
+            ("box", "Sofa", "Sofa +"), ("pale", "", "Sofa seat cushion"), ("box", "Table", "modern_coffee_table_01"), ("box", "Table", "Coffee table"), ("box", "", "Dining chair"), ("box", "Table", "Dining table top"), ("box", "", "Welcome console top"), ("box", "TV", "TV unit top"),
             ("box", "Hand wash", "Hand wash top"), ("pale", "", "Hand wash bowl"), ("box", "Hand wash", "Basin"),
             ("box", "", "Kitchen granite top"), ("dark", "Stove", "Gas hob (cook faces east)"), ("ring", "", "Burner"), ("pale", "Sink", "Sink"), ("box", "Fridge", "Fridge"),
             ("gold", "", "Puja marble top"),
@@ -37,7 +37,7 @@ namespace IndirammaHouse
             foreach (var path in AppScenes())
             {
                 var open = UnityEngine.SceneManagement.SceneManager.GetSceneByPath(path); bool mine = !open.isLoaded; if (mine) open = EditorSceneManager.OpenScene(path, OpenSceneMode.Additive);
-                var house = open.GetRootGameObjects().First(o => o.name == "IndirammaHouse").transform; string name = path == SCENE_E ? "plan_E" : "plan_F"; var plan = ReadPlan(house);
+                var house = open.GetRootGameObjects().First(o => o.name == "IndirammaHouse").transform; string name = "plan_" + Path.GetFileNameWithoutExtension(path).Split('_').Last(); var plan = ReadPlan(house, path == SCENE_G);
                 File.WriteAllLines($"{PLAN_DIR}/{name}.txt", plan.Select(l => string.Join("\t", l.kind, l.a, l.b, N(l.r.x), N(l.r.y), N(l.r.z), N(l.r.w)))); File.WriteAllText($"{WEB_IMG}/{name}.svg", PlanSvg(plan));
                 foreach (var l in plan.Where(l => l.kind == "room")) Debug.Log($"[Indiramma] {name} {l.a}: {FtIn(l.r.z - l.r.x)} x {FtIn(l.r.w - l.r.y)}, {Mathf.RoundToInt((l.r.z - l.r.x) * (l.r.w - l.r.y))} sq ft");
                 if (mine) EditorSceneManager.CloseScene(open, true);
@@ -49,7 +49,7 @@ namespace IndirammaHouse
 
         struct PlanLine { public string kind, a, b; public Vector4 r; }      // r = x1, y1, x2, y2 in plan feet; for a door: hinge and tip of the closed leaf
 
-        static List<PlanLine> ReadPlan(Transform house)
+        static List<PlanLine> ReadPlan(Transform house, bool third)
         {
             var lines = new List<PlanLine>(); void Add(string kind, string a, string b, Vector4 r) => lines.Add(new PlanLine { kind = kind, a = a, b = b, r = r });
             (Vector4 r, float low, float high) Size(IEnumerable<Renderer> rs) { var b = rs.First().bounds; foreach (var r in rs) b.Encapsulate(r.bounds); return (new Vector4(b.min.x, -b.max.z, b.max.x, -b.min.z) / FT, b.min.y / FT, b.max.y / FT); }
@@ -59,7 +59,7 @@ namespace IndirammaHouse
             Vector4 Through(string wall, Vector4 r) { switch (wall.Split(' ')[0]) { case "N": r.y = plinth.y; r.w = plinth.y + outer; break; case "S": r.y = plinth.w - outer; r.w = plinth.w; break; case "W": r.x = plinth.x; r.z = plinth.x + outer; break; case "E": r.x = plinth.z - outer; r.z = plinth.z; break; } return r; }
 
             // ---------------- outside, floors ----------------
-            foreach (var t in In("Floors").Where(t => t.name.Contains("platform") || t.name.Contains("step")).Concat(In("Staircase").Where(t => !t.name.Contains("support")))) Add("out", "", "", Size(t.GetComponentsInChildren<Renderer>()).r);
+            foreach (var t in In("Floors").Where(t => t.name.Contains("platform") || t.name.Contains("step"))) Add("out", "", "", Size(t.GetComponentsInChildren<Renderer>()).r); foreach (var t in In("Staircase").Where(t => !t.name.Contains("support"))) Add("out", "stair", "", Size(t.GetComponentsInChildren<Renderer>()).r);
             Add("house", "", "", plinth);
             foreach (var t in In("Floors")) { var r = Size(t.GetComponentsInChildren<Renderer>()).r; if (t.name.Contains("Bath")) Add("wet", t.name.Contains("wet") ? "Shower" : "", "", r); else if (t.name.Contains("Puja")) Add("puja", "", "", r); }
 
@@ -101,6 +101,7 @@ namespace IndirammaHouse
                 }
                 Add("room", name, place, r);
             }
+            if (third) { Room("Hall", "Hall", 17, 12); Room("Mother's room", "Mother's room", 8, 10); Room("Master bedroom", "Master bedroom", 8, 28); Room("Passage", "", 10, 19); Room("Kitchen", "Kitchen", 16.4f, 29); Room("Puja room", "Puja room", 17, 6.5f); Room("Bathroom", "Bathroom", 5, 19); return lines; }
             Room("Hall", "Hall", 18, 15); Room("Mother's room", "Mother's room", 8, 13); Room("Master bedroom", "Master bedroom", 8, 30); Room("Passage", "", 11.7f, 22.3f);
             Room("Kitchen", "Kitchen", 20, 29); Room("Puja room", "Puja room", 15.5f, 31); Room("Bathroom", "Bathroom", 7, 22.2f);
             return lines;

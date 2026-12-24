@@ -67,7 +67,16 @@ namespace IndirammaHouse
         const float MANDIR_X = 17.1f;       // front of the mandir
         static void PujaF(Transform f)
         {
-            const float F = PLINTH, pf = MANDIR_X, a = 32.76f, b = 35.14f, m = (a + b) / 2, back = 18.25f;
+            const float F = PLINTH, pf = MANDIR_X, a = 32.76f, b = 35.14f, back = 18.25f;
+            Mandir(f, pf, back, a, b);
+            foreach (var y in new[] { a - 0.09f, b }) Fb(f, "Puja niche side", 'W', pf + 0.19f, y, y + 0.09f, pf + 0.19f - back, 0, F, F + 9.9f, "marble_white");      // marble on both sides of the niche
+            RB(f, "Prayer mat", 14.5f, 33.05f, 16.55f, 34.85f, F, F + 0.05f, 0.02f, "fab_rose");
+        }
+
+        // cupboard, marble top, lit jali and carved top, looking west: pf = front, back = wall behind it, from a (north) to b (south)
+        static void Mandir(Transform f, float pf, float back, float a, float b)
+        {
+            const float F = PLINTH; float m = (a + b) / 2;
             Shutters(f, "Puja cabinet", 'W', pf, back - pf - 0.02f, a, b, F + 0.15f, F + 2.2f, 2, "oak", "oak", "handle_gold", Grip.High); Fb(f, "Puja marble top", 'W', pf, a - 0.04f, b + 0.03f, pf - back, 0.1f, F + 2.2f, F + 2.31f, "marble_white");
             Fb(f, "Puja back", 'W', back, a, b, 0, 0.05f, F + 2.31f, F + 4.85f, "marble_white"); Fb(f, "Puja brass frame", 'W', back - 0.05f, m - 0.8f, m + 0.8f, 0, 0.05f, F + 2.45f, F + 4.75f, "brass"); Fb(f, "Puja glow", 'W', back - 0.1f, m - 0.7f, m + 0.7f, 0, 0.02f, F + 2.55f, F + 4.65f, "led_warm");
             for (float y = m - 0.67f; y < m + 0.63f; y += 0.17f) Fb(f, "Puja jali", 'W', back - 0.12f, y, y + 0.06f, 0, 0.05f, F + 2.55f, F + 4.65f, "walnut");
@@ -79,8 +88,6 @@ namespace IndirammaHouse
             foreach (var y in new[] { a + 0.35f, b - 0.35f }) { Cyl(f, "Puja bell chain", pf + 0.05f, y, F + 6.25f, 0.012f, 0.4f, "brass"); Prim(f, PrimitiveType.Sphere, "Puja bell", pf + 0.05f, y, F + 5.98f, 0.2f, 0.24f, 0.2f, "brass", false); }
             Model(f, "brass_diya_lantern", pf + 0.5f, a + 0.4f, F + 2.31f, 90, 1.2f); Model(f, "brass_diya_lantern", pf + 0.5f, b - 0.4f, F + 2.31f, 90, 1.2f); Model(f, "brass_vase_01", pf + 0.7f, m, F + 2.31f, 0, 0.45f);
             BakedLight(f, "Puja light", P(pf + 0.4f, m, F + 5.6f), LightType.Point, 0.6f, 4); Down(f, pf + 0.55f, m, F + 7.02f, 0.4f);
-            foreach (var y in new[] { a - 0.09f, b }) Fb(f, "Puja niche side", 'W', pf + 0.19f, y, y + 0.09f, pf + 0.19f - back, 0, F, F + 9.9f, "marble_white");      // marble on both sides of the niche
-            RB(f, "Prayer mat", 14.5f, 33.05f, 16.55f, 34.85f, F, F + 0.05f, 0.02f, "fab_rose");
         }
 
         // bathing side west of the glass (x 6.0), dry side with WC, mirror and clothes unit at the door

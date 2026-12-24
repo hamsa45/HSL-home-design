@@ -18,7 +18,7 @@ namespace IndirammaHouse
 
         static HousePlan me; static int mode; static bool sizes = true, furniture = true;
         CameraDirector director; Camera cam; PostProcessLayer look; int view, mask; readonly List<Renderer> fans = new List<Renderer>();
-        readonly List<Shape> plan = new List<Shape>(), rooms = new List<Shape>(); Shape house; Rect whole;
+        readonly List<Shape> plan = new List<Shape>(), rooms = new List<Shape>(); Shape house; Rect whole, stair;
         readonly HouseButtons buttons = new HouseButtons(); readonly Dictionary<int, Vector2> held = new Dictionary<int, Vector2>();
         Vector2 centre, centreTo, start, last; float zoom = 1, zoomTo = 1, yaw = 25, pitch = 58, pinch, startTime, opened, u; bool moved, shown, used; int picked = -1; Rect safe, free; GUIStyle digits; readonly List<Rect> taken = new List<Rect>();      // where labels already are
 
@@ -37,13 +37,14 @@ namespace IndirammaHouse
 
         void Read(string letter)
         {
-            var file = Resources.Load<TextAsset>("Plan/plan_" + letter); if (!file) return; float N(string s) => float.Parse(s, CultureInfo.InvariantCulture); float top = 99;
+            var file = Resources.Load<TextAsset>("Plan/plan_" + letter); if (!file) return; float N(string s) => float.Parse(s, CultureInfo.InvariantCulture); float top = 99, right = -99; bool first = true;
             foreach (var line in file.text.Split('\n'))
             {
                 var c = line.TrimEnd('\r').Split('\t'); if (c.Length < 7) continue; var s = new Shape { kind = c[0], a = c[1], b = c[2], x1 = N(c[3]), y1 = N(c[4]), x2 = N(c[5]), y2 = N(c[6]) };
                 if (s.kind == "room") rooms.Add(s); else plan.Add(s); if (s.kind == "house") house = s; if (s.kind == "house" || s.kind == "out") top = Mathf.Min(top, s.y1);      // with the stairs
+                if (s.kind != "out" || s.a != "stair") continue; right = Mathf.Max(right, s.x2); stair = first ? Rect.MinMaxRect(s.x1, s.y1, s.x2, s.y2) : Rect.MinMaxRect(Mathf.Min(stair.xMin, s.x1), Mathf.Min(stair.yMin, s.y1), Mathf.Max(stair.xMax, s.x2), Mathf.Max(stair.yMax, s.y2)); first = false;
             }
-            whole = Rect.MinMaxRect(house.x1, top, house.x2, house.y2); centre = centreTo = whole.center;
+            whole = Rect.MinMaxRect(house.x1, top, Mathf.Max(house.x2, right), house.y2); centre = centreTo = whole.center;
         }
 
         // ----------------------------------------------------------------- from feet on the plan to pixels from the top left, and back
@@ -192,8 +193,8 @@ namespace IndirammaHouse
             if (mode != Model && picked >= 0) { var r = rooms[picked]; var a = At(new Vector2(r.x1, r.y1)); HouseMenu.Ring(new Rect(a.x, a.y, r.W * k, r.H * k), HouseMenu.Turmeric, 4 * u, 3 * u); }
             if (mode != Model && sizes) Lines();
             if (mode != Model) { var door = plan.FindIndex(s => s.a == "Main door"); if (door >= 0) { var p = At(new Vector2(house.x2, plan[door].Mid.y)) + new Vector2(54 * u, 0); float w = Te.Width("Main door", 14 * u); Word(p + new Vector2(20 * u + w / 2, 0), "Main door", 14 * u, HouseMenu.Turmeric, HouseMenu.Granite); HouseMenu.Icon(new Rect(p.x - 8 * u, p.y - 9 * u, 18 * u, 18 * u), "left", mode == Drawing ? HouseMenu.Granite : HouseMenu.White); }
-                if (!hint) {
-                var n = At(new Vector2(house.x2 - 0.6f, whole.y + 1)); HouseMenu.Icon(new Rect(n.x - 9 * u, n.y - 16 * u, 18 * u, 18 * u), "up", mode == Drawing ? HouseMenu.Granite : HouseMenu.White); Word(n + new Vector2(0, 12 * u), "North", 13 * u, Clear(HouseMenu.White, 0.85f), HouseMenu.Granite); Word(At(new Vector2(9.7f, 6.25f)), "Stairs", 14 * u, Clear(HouseMenu.White, 0.85f), HouseMenu.Granite); } }
+                if (!hint) {      // a stair beside the dimension lines (Design-3): labels go to the right of them
+                bool east = stair.xMin > house.x2 - 0.1f; var n = At(new Vector2(whole.xMax - 0.6f, whole.y + 1)) + new Vector2(east ? 14 * u : 0, 0); HouseMenu.Icon(new Rect(n.x - 9 * u, n.y - 16 * u, 18 * u, 18 * u), "up", mode == Drawing ? HouseMenu.Granite : HouseMenu.White); Word(n + new Vector2(0, 12 * u), "North", 13 * u, Clear(HouseMenu.White, 0.85f), HouseMenu.Granite); Word(east ? At(new Vector2(house.x2, stair.yMin + 1.6f)) + new Vector2(32 * u + Te.Width("Stairs", 14 * u) / 2, 0) : At(stair.center), "Stairs", 14 * u, Clear(HouseMenu.White, 0.85f), HouseMenu.Granite); } }
             for (int i = 0; i < rooms.Count; i++) Name(rooms[i], k, i == picked);
             if (mode != Model && sizes && zoom > 1.7f) Openings(k); if (mode == Drawing && furniture) Things(k);
             if (picked >= 0) Card(rooms[picked]);

@@ -1,5 +1,5 @@
 // Makes the small photos and icons of the bento menu and of the web start page.   Run in the project folder:   swift Tools/menu_pictures.swift
-// Photos are cut out of IndirammaPlan/renders_E and renders_F, so run it again after the house pictures were made new.
+// Photos are cut out of IndirammaPlan/renders_E, renders_F and renders_G, so run it again after the house pictures were made new.
 import AppKit
 let app = "Assets/House/Resources/Menu/", web = "Assets/WebGLTemplates/Indiramma/img/", plan = "IndirammaPlan/renders_"
 for d in [app, web] { try! FileManager.default.createDirectory(atPath: d, withIntermediateDirectories: true) }
@@ -18,9 +18,14 @@ cut("F/06_Kitchen", app + "F_Kitchen", 80, 100, 1400, 700, 512); cut("E/06_Kitch
 cut("F/08_Bathroom", app + "F_Bathroom", 330, 0, 900, 900, 256); cut("E/11_Bathroom", app + "E_Bathroom", 300, 0, 900, 900, 256)
 cut("F/11_Master_bedroom", app + "F_Master", 760, 0, 450, 900, 256); cut("E/07_Master_bedroom", app + "E_Master", 800, 0, 450, 900, 256); cut("F/10_Mothers_room", app + "F_Mother", 620, 0, 450, 900, 256); cut("E/08_Mothers_room", app + "E_Mother", 800, 0, 450, 900, 256)
 cut("F/03_Gate", app + "Gate", 560, 0, 900, 900, 256); cut("F/14_Stairs_and_north_door", app + "Roof", 600, 40, 700, 700, 256); cut("F/02_Orbit", app + "Around", 430, 130, 760, 760, 256); cut("F/13_Front_elevation", app + "Front", 760, 30, 780, 780, 256)
+// Design-3
+cut("G/05_Hall", app + "G_Hall", 350, 0, 900, 900, 512); cut("G/04_Plan_view", app + "G_Plan", 330, 40, 820, 820, 512); cut("G/06_Kitchen", app + "G_Kitchen", 100, 100, 1400, 700, 512); cut("G/07_Puja_room", app + "G_Puja", 500, 0, 700, 700, 256); cut("G/08_Bathroom", app + "G_Bathroom", 300, 0, 900, 900, 256)
+cut("G/11_Master_bedroom", app + "G_Master", 760, 0, 450, 900, 256); cut("G/10_Mothers_room", app + "G_Mother", 760, 0, 450, 900, 256); cut("G/12_Hall", app + "G_Dining", 350, 0, 900, 900, 256)
+cut("G/03_Gate", app + "G_Gate", 450, 0, 900, 900, 256); cut("G/14_Stairs", app + "G_Roof", 380, 60, 700, 700, 256); cut("G/02_Orbit", app + "G_Around", 330, 160, 760, 760, 256); cut("G/13_Front_elevation", app + "G_Front", 640, 30, 780, 780, 256)      // another front than the first two
 // web start page: the house from outside, then the rooms of each design
 cut("F/13_Front_elevation", web + "front", 0, 0, 1600, 900, 1400)
 cut("F/05_Hall", web + "hall_F", 280, 0, 1200, 900, 480); cut("F/06_Kitchen", web + "kitchen_F", 130, 0, 1200, 900, 480); cut("F/08_Bathroom", web + "bath_F", 200, 0, 1200, 900, 480); cut("F/07_Puja_room", web + "puja_F", 500, 0, 700, 700, 320)
+cut("G/13_Front_elevation", web + "front_G", 0, 0, 1600, 900, 1400); cut("G/05_Hall", web + "hall_G", 200, 0, 1200, 900, 480); cut("G/06_Kitchen", web + "kitchen_G", 200, 0, 1200, 900, 480); cut("G/08_Bathroom", web + "bath_G", 200, 0, 1200, 900, 480); cut("G/12_Hall", web + "dining_G", 350, 0, 900, 900, 320)
 cut("E/05_Hall", web + "hall_E", 280, 0, 1200, 900, 480); cut("E/06_Kitchen", web + "kitchen_E", 130, 0, 1200, 900, 480); cut("E/11_Bathroom", web + "bath_E", 200, 0, 1200, 900, 480); cut("E/10_Puja_room", web + "puja_E", 400, 40, 800, 800, 320)
 
 // icons: white on clear, coloured by the app

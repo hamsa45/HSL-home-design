@@ -144,13 +144,13 @@ namespace IndirammaHouse
                 Cap(rings[0], false); Cap(rings[rings.Length - 1], true);
                 m = new Mesh(); m.SetVertices(v); m.SetUVs(0, uv); m.SetTriangles(t, 0); m.RecalculateNormals(); m.RecalculateTangents(); m.RecalculateBounds(); SaveMesh(key, m);
             }
-            var go = MeshObj(p, name, m, at, mat); go.transform.rotation = Quaternion.Euler(0, yaw, 0); if (collider) go.AddComponent<BoxCollider>(); return go;
+            var go = MeshObj(p, name, m, at, mat); go.transform.rotation = Turned * Quaternion.Euler(0, yaw, 0); if (collider) go.AddComponent<BoxCollider>(); return go;
         }
 
         // flat rounded plate on a wall that faces north (yaw 0) or another side; at = middle of its top edge
         static GameObject Plate(Transform p, string name, Vector3 at, float yaw, float w, float high, float thick, float r, string mat)
         {
-            var go = Loft(p, name, at, 0, mat, false, new Ring(0, w / 2, 0, high, r, r), new Ring(thick, w / 2, 0, high, r, r)); go.transform.rotation = Quaternion.Euler(0, yaw, 0) * Quaternion.Euler(90, 0, 0); return go;
+            var go = Loft(p, name, at, 0, mat, false, new Ring(0, w / 2, 0, high, r, r), new Ring(thick, w / 2, 0, high, r, r)); go.transform.rotation = Turned * Quaternion.Euler(0, yaw, 0) * Quaternion.Euler(90, 0, 0); return go;
         }
 
         static GameObject MeshObj(Transform p, string name, Mesh m, Vector3 pos, string mat)
@@ -162,7 +162,7 @@ namespace IndirammaHouse
         // soft box (cushion, mattress, sofa): r = edge radius in feet
         static GameObject RB(Transform p, string name, float x1, float y1, float x2, float y2, float h1, float h2, float r, string mat, bool collider = false)
         {
-            var go = MeshObj(p, name, RoundMesh(new Vector3(x2 - x1, h2 - h1, y2 - y1) * FT, r * FT), P((x1 + x2) / 2, (y1 + y2) / 2, (h1 + h2) / 2), mat);
+            var go = MeshObj(p, name, RoundMesh((planTurn ? new Vector3(y2 - y1, h2 - h1, x2 - x1) : new Vector3(x2 - x1, h2 - h1, y2 - y1)) * FT, r * FT), P((x1 + x2) / 2, (y1 + y2) / 2, (h1 + h2) / 2), mat);
             if (collider) go.AddComponent<BoxCollider>(); return go;
         }
 
@@ -349,7 +349,7 @@ namespace IndirammaHouse
             go.transform.position -= new Vector3(b.center.x, hang ? b.max.y : b.min.y, b.center.z);
             go.transform.SetParent(pivot.transform, true);
             if (collider) { var bc = pivot.AddComponent<BoxCollider>(); bc.size = b.size * 0.94f; bc.center = new Vector3(0, b.size.y / 2, 0); }
-            pivot.transform.localScale = Vector3.one * scale; pivot.transform.rotation = Quaternion.Euler(0, yaw, 0); pivot.transform.position = P(x, y, h);
+            pivot.transform.localScale = Vector3.one * scale; pivot.transform.rotation = Turned * Quaternion.Euler(0, yaw, 0); pivot.transform.position = P(x, y, h);
             return pivot;
         }
 

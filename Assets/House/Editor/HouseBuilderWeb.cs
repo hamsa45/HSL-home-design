@@ -1,4 +1,4 @@
-// Web app with both houses: menu Indiramma > Build web app. Writes WebApp/public, ready for Firebase Hosting (WebApp/firebase.json).
+// Web app with all designs: menu Indiramma > Build web app. Writes WebApp/public, ready for Firebase Hosting (WebApp/firebase.json).
 // Needs Web Build Support in Unity Hub. The start page is Assets/WebGLTemplates/Indiramma/index.html.
 using System.IO;
 using System.Linq;

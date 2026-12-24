@@ -11,7 +11,15 @@ namespace IndirammaHouse
         static string arriveAt; string to; float dark;
 
         // for the signboard: the next house in the list, null when there is only one in the app
-        public static string Other { get { foreach (var h in HouseHome.houses) if (h.scene != HouseHome.Here.scene && Application.CanStreamedLevelBeLoaded(h.scene)) return h.scene; return null; } }
+        public static string Other
+        {
+            get
+            {
+                var all = HouseHome.houses; int at = System.Array.FindIndex(all, h => h.scene == HouseHome.Here.scene);
+                for (int i = 1; i < all.Length; i++) { string s = all[(at + i) % all.Length].scene; if (Application.CanStreamedLevelBeLoaded(s)) return s; }
+                return null;
+            }
+        }
         public static string Here => HouseHome.Here.name;
         public static string GoText { get { foreach (var h in HouseHome.houses) if (h.scene == Other) return "Go to " + h.name.ToLowerInvariant(); return null; } }
         public static bool ToPlan { get; private set; }      // arrives at the floor plan

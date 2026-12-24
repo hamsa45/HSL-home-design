@@ -1,5 +1,5 @@
 // Shared building blocks for the Indiramma Illu 2 BHK: site, walls, doors, furniture, player, cameras, materials, checks and pictures.
-// The house itself is in HouseBuilderE.cs (menu Indiramma > Design-1) and HouseBuilderF.cs (Design-2), the finishes in HouseBuilderFinishE.cs and HouseBuilderFinishF.cs.
+// The houses are in HouseBuilderE.cs (menu Indiramma > Design-1), HouseBuilderF.cs (Design-2) and HouseBuilderG.cs (Design-3), the finishes in HouseBuilderFinishE.cs, -F.cs and -G.cs.
 //
 // SCALE: 1 Unity unit = 1 metre. Every plan number below is in FEET and converted with FT = 0.3048,
 // so a door 7 ft high is 2.13 m and the player (1.75 m tall, eyes at 1.6 m) sees it exactly as a person would.
@@ -31,7 +31,11 @@ namespace IndirammaHouse
         static Transform root;
         static Texture2D tileTex;
 
-        static Vector3 P(float x, float y, float h) => new Vector3(x * FT, h * FT, -y * FT);
+        static Vector2 planMove; static bool planTurn;      // set only inside Placed(): furniture written for one design, used again in another place
+        static Vector3 P(float x, float y, float h) { if (planTurn) (x, y) = (-y, x); return new Vector3((x + planMove.x) * FT, h * FT, -(y + planMove.y) * FT); }
+        static Quaternion Turned => Quaternion.Euler(0, planTurn ? 90 : 0, 0);
+        // everything built by 'make' moves by (dx, dy) feet; turn: first a quarter to the right seen from above, east becomes south and south becomes west
+        static void Placed(float dx, float dy, bool turn, System.Action make) { planMove = new Vector2(dx, dy); planTurn = turn; try { make(); } finally { planMove = Vector2.zero; planTurn = false; } }
 
         struct Opening
         {

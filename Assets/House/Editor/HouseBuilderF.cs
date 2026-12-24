@@ -34,7 +34,7 @@ namespace IndirammaHouse
                 CheckClearances("IndirammaPlan/clearance_report_F.txt"); CheckReach(reachBoth, reachF); CheckTv();
                 EditorSceneManager.SaveScene(scene, SCENE_F);           // the light bake needs a saved scene
                 BakePrepare(); NameBoards(true); SignsF(); NoFlicker();              // after the preparing: letters are not baked, they take their light from the probes
-                EditorSceneManager.SaveScene(scene, SCENE_F); UseBothScenes(); AssetDatabase.SaveAssets();
+                EditorSceneManager.SaveScene(scene, SCENE_F); UseAllScenes(); AssetDatabase.SaveAssets();
                 if (samples == 0) return;
                 BakeLight(texels, samples); EditorSceneManager.SaveScene(scene, SCENE_F);
                 RenderAllViews("IndirammaPlan/renders_F");
@@ -177,27 +177,29 @@ namespace IndirammaHouse
         // Can a person really get there? Fills the floor from the main door with a 1.7 m tall, 45 cm wide person, all doors open, and checks every place that matters.
         static readonly (string, float, float)[] reachF = { ("mandir", 15.6f, 33.9f), ("hand wash", 15.9f, 26.3f), ("passage", 11.9f, 21.3f), ("mother door", 11.9f, 18.2f), ("mother wardrobe", 10.5f, 13.0f), ("mother window side", 5.2f, 17.8f), ("mother dresser", 7.9f, 17.0f), ("master door", 11.9f, 26.8f), ("master wardrobe", 10.4f, 31.0f), ("master window seat", 7.7f, 32.9f),
             ("bath door", 9.0f, 21.2f), ("WC front", 7.4f, 21.9f), ("mirror", 8.0f, 20.9f), ("clothes unit", 8.6f, 22.4f), ("shower", 4.4f, 22.3f) };
-        static void CheckReach(params (string, float, float)[][] lists)
+        static void CheckReach(params (string, float, float)[][] lists) => CheckReach(new Vector2(22.4f, 12.7f), 9, 27, lists);
+        // from: just inside the main door; north, length: the part of the plot that is searched
+        static void CheckReach(Vector2 from, float north, float length, params (string, float, float)[][] lists)
         {
             var house = GameObject.Find("IndirammaHouse").transform; var ds = house.GetComponentsInChildren<Door>(); foreach (var d in ds) d.transform.localRotation = Quaternion.Euler(0, d.openAngle, 0);
             Physics.SyncTransforms();
-            const float step = 0.2f; const float r = 0.225f; int nx = Mathf.CeilToInt(22.5f / step), ny = Mathf.CeilToInt(27f / step); var seen = new bool[nx, ny]; var q = new System.Collections.Generic.Queue<Vector2Int>();
-            bool Free(int i, int j) { var a = P(2 + i * step, 9 + j * step, PLINTH + 0.35f); return !Physics.CheckCapsule(a + Vector3.up * r, a + Vector3.up * (1.6f - r), r); }
-            var s0 = new Vector2Int(Mathf.RoundToInt((22.4f - 2) / step), Mathf.RoundToInt((12.7f - 9) / step)); q.Enqueue(s0); seen[s0.x, s0.y] = true;
+            const float step = 0.2f; const float r = 0.225f; int nx = Mathf.CeilToInt(22.5f / step), ny = Mathf.CeilToInt(length / step); var seen = new bool[nx, ny]; var q = new System.Collections.Generic.Queue<Vector2Int>();
+            bool Free(int i, int j) { var a = P(2 + i * step, north + j * step, PLINTH + 0.35f); return !Physics.CheckCapsule(a + Vector3.up * r, a + Vector3.up * (1.6f - r), r); }
+            var s0 = new Vector2Int(Mathf.RoundToInt((from.x - 2) / step), Mathf.RoundToInt((from.y - north) / step)); q.Enqueue(s0); seen[s0.x, s0.y] = true;
             while (q.Count > 0) { var c = q.Dequeue(); foreach (var o in new[] { Vector2Int.up, Vector2Int.down, Vector2Int.left, Vector2Int.right }) { var n = c + o; if (n.x < 0 || n.y < 0 || n.x >= nx || n.y >= ny || seen[n.x, n.y] || !Free(n.x, n.y)) continue; seen[n.x, n.y] = true; q.Enqueue(n); } }
             foreach (var list in lists) foreach (var (name, x, y) in list)
             {
-                int i = Mathf.RoundToInt((x - 2) / step), j = Mathf.RoundToInt((y - 9) / step); bool ok = false; for (int a = -1; a <= 1; a++) for (int b = -1; b <= 1; b++) ok |= seen[i + a, j + b];
+                int i = Mathf.RoundToInt((x - 2) / step), j = Mathf.RoundToInt((y - north) / step); bool ok = false; for (int a = -1; a <= 1; a++) for (int b = -1; b <= 1; b++) ok |= seen[i + a, j + b];
                 if (ok) Debug.Log("[REACH] ok " + name); else Debug.LogWarning("[REACH] BLOCKED " + name);
             }
             foreach (var d in ds) d.transform.localRotation = Quaternion.identity; Physics.SyncTransforms();
         }
 
-        // both designs go into the app; the signboard at the gate and the home screen lead from one to the other
-        static void UseBothScenes()
+        // all designs go into the app, the newest first (it is the one that loads at the start); the signboard at the gate and the home screen lead from one to the other
+        static void UseAllScenes()
         {
             var list = new System.Collections.Generic.List<EditorBuildSettingsScene>(); foreach (var s in AppScenes()) list.Add(new EditorBuildSettingsScene(s, true)); EditorBuildSettings.scenes = list.ToArray();
         }
-        static string[] AppScenes() => System.Array.FindAll(new[] { SCENE_F, SCENE_E }, System.IO.File.Exists);
+        static string[] AppScenes() => System.Array.FindAll(new[] { SCENE_G, SCENE_F, SCENE_E }, System.IO.File.Exists);
     }
 }

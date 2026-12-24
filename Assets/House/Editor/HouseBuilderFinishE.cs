@@ -97,22 +97,13 @@ namespace IndirammaHouse
             }
         }
 
-        // the hall, the same in both designs: sofa on the east wall, TV on the west wall, one window beside the north door.
+        // the hall of Design-1 and Design-2: sofa on the east wall, TV on the west wall, one window beside the north door.
         // TV: Samsung 55" = 123.0 x 70.7 x 6.0 cm without its feet. Nothing bright is opposite it: CheckTv() proves it for every seat.
         const string TV = "TV (55\")"; const float HALL_W = 13.7875f, TV_MID = 16.5f, TV_W = 4.037f, TV_H = 2.32f, TV_LOW = 2.86f, TV_FACE = HALL_W + 0.32f, SOFA_N = 14.95f, SOFA_S = SOFA_N + 5.7f;
         static void HallSet(Transform f)
         {
             const float F = PLINTH, HW = HALL_W, tf = HW + 1.25f, S = SOFA_N, m = S + 2.85f;
-            RB(f, "Sofa base", 20.75f, S, 23.15f, SOFA_S, F + 0.3f, F + 0.95f, 0.08f, "fab_sofa", true);
-            foreach (var x in new[] { 20.95f, 22.85f }) foreach (var y in new[] { S + 0.2f, S + 5.4f }) Cyl(f, "Sofa leg", x, y, F + 0.15f, 0.05f, 0.3f, "handle_black");
-            RB(f, "Sofa back", 22.55f, S, 23.15f, SOFA_S, F + 0.9f, F + 2.55f, 0.18f, "fab_sofa", true);
-            RB(f, "Sofa arm N", 20.75f, S, 23.15f, S + 0.55f, F + 0.4f, F + 2.0f, 0.16f, "fab_sofa", true); RB(f, "Sofa arm S", 20.75f, S + 5.15f, 23.15f, SOFA_S, F + 0.4f, F + 2.0f, 0.16f, "fab_sofa", true);
-            for (int i = 0; i < 3; i++)
-            {
-                float a = S + 0.57f + i * 1.525f; RB(f, "Sofa seat cushion", 20.72f, a, 22.6f, a + 1.5f, F + 0.93f, F + 1.5f, 0.15f, "fab_sofa", i == 1);
-                RB(f, "Sofa back cushion", 22.15f, a + 0.03f, 22.65f, a + 1.47f, F + 1.45f, F + 2.75f, 0.2f, "fab_sofa").transform.rotation = Quaternion.Euler(0, 0, -9);
-            }
-            RB(f, "Cushion", 21.8f, S + 0.7f, 22.15f, S + 1.9f, F + 1.5f, F + 2.65f, 0.16f, "fab_mustard").transform.rotation = Quaternion.Euler(0, 12, -18); RB(f, "Cushion", 21.8f, S + 3.8f, 22.15f, S + 5.0f, F + 1.5f, F + 2.65f, 0.16f, "fab_navy").transform.rotation = Quaternion.Euler(0, -12, -18);
+            SofaSet(f);
             RB(f, "Rug", 17.3f, S - 0.1f, 21.2f, SOFA_S + 0.1f, F, F + 0.045f, 0.02f, "rug"); Model(f, "modern_coffee_table_01", 19.1f, m, F + 0.045f, 90, 1, null, false, true);
             Model(f, "ceramic_vase_01", 19.1f, m - 0.75f, F + 1.32f, 0, 0.7f); Model(f, "potted_plant_04", 19.1f, m + 0.65f, F + 1.32f);
             Curtains(f, true, 10.17f, 14.4f, 17.4f, F + 0.08f, F + 8.0f, "fab_curtain", 0.8f);
@@ -128,14 +119,30 @@ namespace IndirammaHouse
             var glow = BakedLight(f, "TV unit glow", P(HW + 0.5f, 16.4f, F + 0.66f), LightType.Rectangle, 2.0f, 3); glow.areaSize = new Vector2(0.3f, 6f) * FT; glow.transform.rotation = Quaternion.Euler(90, 0, 0);
             Fb(f, TV, 'E', HW, TV_MID - TV_W / 2, TV_MID + TV_W / 2, TV_FACE - HW - 0.197f, TV_FACE - HW, F + TV_LOW, F + TV_LOW + TV_H, "tv"); Fb(f, "TV LED halo", 'E', HW, TV_MID - TV_W / 2 + 0.12f, TV_MID + TV_W / 2 - 0.12f, 0.075f, 0.11f, F + TV_LOW + 0.1f, F + TV_LOW + TV_H - 0.1f, "led_warm");
             Model(f, "brass_vase_01", HW + 0.65f, 19.35f, F + 1.72f, 0, 0.75f); Model(f, "ceramic_vase_01", HW + 0.65f, 13.45f, F + 1.72f, 30, 0.9f);
-            // three pictures above the sofa: cloth, not glass, so the TV has nothing shiny opposite it
-            for (int i = 0; i < 3; i++) { float y = m + (i - 1) * 1.75f; Fb(f, "Wall picture frame", 'W', 23.5f, y - 0.7f, y + 0.7f, 0, 0.08f, F + 4.4f, F + 6.4f, "walnut"); Fb(f, "Wall picture mount", 'W', 23.5f, y - 0.62f, y + 0.62f, 0.08f, 0.09f, F + 4.48f, F + 6.32f, "fab_white"); Fb(f, "Wall picture", 'W', 23.5f, y - 0.38f, y + 0.38f, 0.09f, 0.1f, F + 4.8f, F + 6.0f, new[] { "fab_mustard", "fab_navy", "fab_sage" }[i]); }
             // fridge beside the way into the kitchen
             Fb(f, "Fridge", 'W', 21.4f, 25.15f, 27.3f, -2.08f, 0, F + 0.08f, F + 5.9f, "steel", true); Fb(f, "Fridge gap", 'W', 21.4f, 25.17f, 27.28f, 0, 0.004f, F + 4.05f, F + 4.09f, "steel_dark");
             Fb(f, "Fridge handle", 'W', 21.4f, 25.36f, 25.42f, 0.03f, 0.1f, F + 2.6f, F + 3.9f, "handle_black"); Fb(f, "Fridge handle", 'W', 21.4f, 25.36f, 25.42f, 0.03f, 0.1f, F + 4.25f, F + 5.0f, "handle_black");
         }
 
-        // the kitchen, the same in both designs: one straight platform under the east window (the cook faces east), store cupboard opposite; end = where the store cupboard stops in the south
+        // the sofa at the east wall with three pictures above it
+        static void SofaSet(Transform f)
+        {
+            const float F = PLINTH, S = SOFA_N, m = S + 2.85f;
+            RB(f, "Sofa base", 20.75f, S, 23.15f, SOFA_S, F + 0.3f, F + 0.95f, 0.08f, "fab_sofa", true);
+            foreach (var x in new[] { 20.95f, 22.85f }) foreach (var y in new[] { S + 0.2f, S + 5.4f }) Cyl(f, "Sofa leg", x, y, F + 0.15f, 0.05f, 0.3f, "handle_black");
+            RB(f, "Sofa back", 22.55f, S, 23.15f, SOFA_S, F + 0.9f, F + 2.55f, 0.18f, "fab_sofa", true);
+            RB(f, "Sofa arm N", 20.75f, S, 23.15f, S + 0.55f, F + 0.4f, F + 2.0f, 0.16f, "fab_sofa", true); RB(f, "Sofa arm S", 20.75f, S + 5.15f, 23.15f, SOFA_S, F + 0.4f, F + 2.0f, 0.16f, "fab_sofa", true);
+            for (int i = 0; i < 3; i++)
+            {
+                float a = S + 0.57f + i * 1.525f; RB(f, "Sofa seat cushion", 20.72f, a, 22.6f, a + 1.5f, F + 0.93f, F + 1.5f, 0.15f, "fab_sofa", i == 1);
+                RB(f, "Sofa back cushion", 22.15f, a + 0.03f, 22.65f, a + 1.47f, F + 1.45f, F + 2.75f, 0.2f, "fab_sofa").transform.rotation = Quaternion.Euler(0, 0, -9);
+            }
+            RB(f, "Cushion", 21.8f, S + 0.7f, 22.15f, S + 1.9f, F + 1.5f, F + 2.65f, 0.16f, "fab_mustard").transform.rotation = Quaternion.Euler(0, 12, -18); RB(f, "Cushion", 21.8f, S + 3.8f, 22.15f, S + 5.0f, F + 1.5f, F + 2.65f, 0.16f, "fab_navy").transform.rotation = Quaternion.Euler(0, -12, -18);
+            // three pictures above the sofa: cloth, not glass, so the TV has nothing shiny opposite it
+            for (int i = 0; i < 3; i++) { float y = m + (i - 1) * 1.75f; Fb(f, "Wall picture frame", 'W', 23.5f, y - 0.7f, y + 0.7f, 0, 0.08f, F + 4.4f, F + 6.4f, "walnut"); Fb(f, "Wall picture mount", 'W', 23.5f, y - 0.62f, y + 0.62f, 0.08f, 0.09f, F + 4.48f, F + 6.32f, "fab_white"); Fb(f, "Wall picture", 'W', 23.5f, y - 0.38f, y + 0.38f, 0.09f, 0.1f, F + 4.8f, F + 6.0f, new[] { "fab_mustard", "fab_navy", "fab_sage" }[i]); }
+        }
+
+        // the kitchen of Design-1 and Design-2: one straight platform under the east window (the cook faces east), store cupboard opposite; end = where the store cupboard stops in the south
         static void KitchenSet(Transform f, float end)
         {
             const float F = PLINTH; int n = Mathf.RoundToInt((end - 27.82f) / 1.48f);
@@ -155,13 +162,14 @@ namespace IndirammaHouse
         }
 
         // Does any window show up in the TV? For every seat of the sofa the picture of each window in the screen is worked out like in a mirror.
-        static void CheckTv()
+        // wall, mid: where the TV hangs; sofa: north end of the sofa; eye: where the eyes are when sitting; south: end of the hall
+        static void CheckTv(float wall = HALL_W, float mid = TV_MID, float sofa = SOFA_N, float eye = 22, float south = 25)
         {
-            int bad = 0, windows = 0; float y1 = TV_MID - TV_W / 2, y2 = TV_MID + TV_W / 2;
+            int bad = 0, windows = 0; float y1 = mid - TV_W / 2, y2 = mid + TV_W / 2, face = wall + 0.32f;
             foreach (var r in GameObject.Find("IndirammaHouse/Walls").GetComponentsInChildren<Renderer>()) if (r.name.EndsWith(" glass"))
                 {
-                    var b = r.bounds; float wx = b.center.x / FT, wy = -b.center.z / FT; if (wx < HALL_W || wy > 25) continue; windows++; bool seen = false;
-                    foreach (var x in new[] { b.min.x / FT, b.max.x / FT }) foreach (var y in new[] { -b.max.z / FT, -b.min.z / FT }) for (float s = SOFA_N + 0.6f; s <= SOFA_S - 0.5f; s += 0.2f) { float eye = 22, k = (eye - TV_FACE) / (eye - (2 * TV_FACE - x)), at = Mathf.Lerp(s, y, k); seen |= at > y1 && at < y2; }
+                    var b = r.bounds; float wx = b.center.x / FT, wy = -b.center.z / FT; if (wx < wall || wy > south) continue; windows++; bool seen = false;
+                    foreach (var x in new[] { b.min.x / FT, b.max.x / FT }) foreach (var y in new[] { -b.max.z / FT, -b.min.z / FT }) for (float s = sofa + 0.6f; s <= sofa + 5.2f; s += 0.2f) { float k = (eye - face) / (eye - (2 * face - x)), at = Mathf.Lerp(s, y, k); seen |= at > y1 && at < y2; }
                     if (seen) { bad++; Debug.LogWarning($"[REACH] BLOCKED window at {wx:0.0}, {wy:0.0} is reflected in the TV"); }
                 }
             if (bad == 0) Debug.Log($"[REACH] ok TV: {windows} hall window, not reflected in the screen from any seat");
@@ -182,34 +190,7 @@ namespace IndirammaHouse
 
             HallSet(f);
 
-            // ---------------- mother's room: cupboard wall around the door (photo 2 layout, photo 1 colours) ----------------
-            const float cf = 18.1f, cd = 1.87f;
-            Fb(f, "Wardrobe plinth", 'N', cf, 2.8f, 10.4f, -cd, -0.08f, F, F + 0.32f, "oak", true);
-            Shutters(f, "Mother wardrobe", 'N', cf, cd, 2.8f, 8.4f, F + 0.32f, F + 7.3f, 4, "white_gloss", "carcass", "handle_gold", Grip.Tall);
-            Shutters(f, "Mother loft", 'N', cf, cd, 2.8f, 13.37f, F + 7.38f, F + 9.42f, 8, "oak", "oak", "handle_gold", Grip.Low);
-            Drawers(f, "Dresser drawers", 'N', cf, cd, 8.42f, 10.35f, F + 0.32f, F + 2.3f, 1, 2, "oak", "oak", "handle_gold");
-            Fb(f, "Dresser top", 'N', cf, 8.42f, 10.35f, -cd, 0.08f, F + 2.3f, F + 2.38f, "oak");
-            Fb(f, "Dresser back", 'N', cf, 8.42f, 10.35f, -cd, -cd + 0.06f, F + 2.38f, F + 7.38f, "oak"); Fb(f, "Dresser side", 'N', cf, 10.35f, 10.45f, -cd, 0, F + 0.32f, F + 7.38f, "oak", true);
-            LedMirror(f, 'N', cf + cd - 0.06f, 8.75f, 10.02f, F + 2.95f, F + 6.9f);
-            BakedLight(f, "Mirror light", P(9.4f, 19.3f, F + 5), LightType.Point, 0.5f, 4); Down(f, 9.4f, 18.8f, F + 7.38f, 0.5f); Down(f, 12, 18.8f, F + 7.38f, 0.5f);
-            // the bed stands at the north wall; the window is beside it, over the bedside table, not above the bed
-            BedF(f, "Mother bed", 10.2f, "fab_sage", "fab_mustard", "fab_sofa"); Nightstand(f, 2.8f, 15.5f); Pictures(f, 12.7f, "fab_mustard", "fab_sage");
-            Blind(f, 'E', 2.75f, 15.35f, 18.02f, F + 7.05f, F + 5.4f);
-            Fb(f, "Headboard wall", 'E', 2.75f, 10.02f, 18.08f, 0, 0.02f, F + 0.33f, F + 2.98f, "wall_green");
-
-            // ---------------- master bedroom: window seat between wardrobes (photo 3) ----------------
-            const float mf = 33.25f, md = 1.97f;
-            Fb(f, "Wardrobe plinth", 'N', mf, 2.8f, 13.37f, -md, -0.08f, F, F + 0.28f, "greige_gloss", true);
-            Shutters(f, "Master wardrobe L", 'N', mf, md, 2.8f, 5.75f, F + 0.28f, F + 7.3f, 2, "greige_gloss", "carcass", "handle_black", Grip.Tall);
-            Shutters(f, "Master wardrobe R", 'N', mf, md, 9.73f, 13.37f, F + 0.28f, F + 7.3f, 3, "greige_gloss", "carcass", "handle_black", Grip.Tall);
-            Shutters(f, "Master loft", 'N', mf, md, 2.8f, 13.37f, F + 7.35f, F + 9.42f, 8, "greige_gloss", "carcass", "handle_black", Grip.Low);
-            Drawers(f, "Window seat drawers", 'N', mf, md, 5.85f, 9.63f, F + 0.28f, F + 1.4f, 3, 1, "white_gloss", "white_gloss", "handle_black");
-            foreach (var x in new[] { 5.75f, 9.63f }) Fb(f, "Window seat side", 'N', mf, x, x + 0.1f, -md, 0.04f, F + 0.28f, F + 7.35f, "white_gloss");
-            RB(f, "Window seat cushion", 5.88f, 33.22f, 9.6f, 35.15f, F + 1.4f, F + 1.75f, 0.1f, "fab_grey", true);
-            foreach (var s in new[] { -1f, 1f }) { var c = RB(f, "Seat pillow", 7.74f + s * 1.5f - 0.18f, 33.8f, 7.74f + s * 1.5f + 0.18f, 35.0f, F + 1.75f, F + 2.9f, 0.16f, "fab_grey"); c.transform.rotation = Quaternion.Euler(0, 0, s * -16); }
-            Blind(f, 'N', 35.25f, 6.2f, 9.3f, F + 7.0f, F + 5.2f); Down(f, 6.8f, 34.2f, F + 7.35f, 0.5f); Down(f, 8.7f, 34.2f, F + 7.35f, 0.5f);
-            BedF(f, "Master bed", 26.38f, "fab_white", "fab_grey", "fab_navy"); Nightstand(f, 2.8f, 25.26f); Nightstand(f, 2.8f, 31.55f); Pictures(f, 28.88f, "fab_navy", "fab_grey");
-            Fb(f, "Headboard wall", 'E', 2.75f, 25.27f, 33.2f, 0, 0.02f, F + 0.33f, F + 2.98f, "wall_warm");
+            MotherSet(f, 0); MasterSet(f, 0);
 
             KitchenSet(f, 35.2f);
 
@@ -225,15 +206,59 @@ namespace IndirammaHouse
             BathE(w, f);
         }
 
+        // both bedrooms of Design-1; cut = how much narrower the room is (Design-3)
+        static void MotherSet(Transform f, float cut)
+        {
+            const float F = PLINTH;
+            // ---------------- mother's room: cupboard wall around the door (photo 2 layout, photo 1 colours) ----------------
+            const float cf = 18.1f, cd = 1.87f;
+            Fb(f, "Wardrobe plinth", 'N', cf, 2.8f, 10.4f - cut, -cd, -0.08f, F, F + 0.32f, "oak", true);
+            Shutters(f, "Mother wardrobe", 'N', cf, cd, 2.8f, 8.4f - cut, F + 0.32f, F + 7.3f, 4, "white_gloss", "carcass", "handle_gold", Grip.Tall);
+            Shutters(f, "Mother loft", 'N', cf, cd, 2.8f, 13.37f - cut, F + 7.38f, F + 9.42f, 8, "oak", "oak", "handle_gold", Grip.Low);
+            Drawers(f, "Dresser drawers", 'N', cf, cd, 8.42f - cut, 10.35f - cut, F + 0.32f, F + 2.3f, 1, 2, "oak", "oak", "handle_gold");
+            Fb(f, "Dresser top", 'N', cf, 8.42f - cut, 10.35f - cut, -cd, 0.08f, F + 2.3f, F + 2.38f, "oak");
+            Fb(f, "Dresser back", 'N', cf, 8.42f - cut, 10.35f - cut, -cd, -cd + 0.06f, F + 2.38f, F + 7.38f, "oak"); Fb(f, "Dresser side", 'N', cf, 10.35f - cut, 10.45f - cut, -cd, 0, F + 0.32f, F + 7.38f, "oak", true);
+            LedMirror(f, 'N', cf + cd - 0.06f, 8.75f - cut, 10.02f - cut, F + 2.95f, F + 6.9f);
+            BakedLight(f, "Mirror light", P(9.4f - cut, 19.3f, F + 5), LightType.Point, 0.5f, 4); Down(f, 9.4f - cut, 18.8f, F + 7.38f, 0.5f); Down(f, 12 - cut, 18.8f, F + 7.38f, 0.5f);
+            // the bed stands at the north wall; the window is beside it, over the bedside table, not above the bed
+            BedF(f, "Mother bed", 10.2f, "fab_sage", "fab_mustard", "fab_sofa"); Nightstand(f, 2.8f, 15.5f); Pictures(f, 12.7f, "fab_mustard", "fab_sage");
+            Blind(f, 'E', 2.75f, 15.35f, 18.02f, F + 7.05f, F + 5.4f);
+            Fb(f, "Headboard wall", 'E', 2.75f, 10.02f, 18.08f, 0, 0.02f, F + 0.33f, F + 2.98f, "wall_green");
+        }
+        static void MasterSet(Transform f, float cut)
+        {
+            const float F = PLINTH;
+            // ---------------- master bedroom: window seat between wardrobes (photo 3) ----------------
+            const float mf = 33.25f, md = 1.97f;
+            Fb(f, "Wardrobe plinth", 'N', mf, 2.8f, 13.37f - cut, -md, -0.08f, F, F + 0.28f, "greige_gloss", true);
+            Shutters(f, "Master wardrobe L", 'N', mf, md, 2.8f, 5.75f, F + 0.28f, F + 7.3f, 2, "greige_gloss", "carcass", "handle_black", Grip.Tall);
+            Shutters(f, "Master wardrobe R", 'N', mf, md, 9.73f, 13.37f - cut, F + 0.28f, F + 7.3f, 3, "greige_gloss", "carcass", "handle_black", Grip.Tall);
+            Shutters(f, "Master loft", 'N', mf, md, 2.8f, 13.37f - cut, F + 7.35f, F + 9.42f, 8, "greige_gloss", "carcass", "handle_black", Grip.Low);
+            Drawers(f, "Window seat drawers", 'N', mf, md, 5.85f, 9.63f, F + 0.28f, F + 1.4f, 3, 1, "white_gloss", "white_gloss", "handle_black");
+            foreach (var x in new[] { 5.75f, 9.63f }) Fb(f, "Window seat side", 'N', mf, x, x + 0.1f, -md, 0.04f, F + 0.28f, F + 7.35f, "white_gloss");
+            RB(f, "Window seat cushion", 5.88f, 33.22f, 9.6f, 35.15f, F + 1.4f, F + 1.75f, 0.1f, "fab_grey", true);
+            foreach (var s in new[] { -1f, 1f }) { var c = RB(f, "Seat pillow", 7.74f + s * 1.5f - 0.18f, 33.8f, 7.74f + s * 1.5f + 0.18f, 35.0f, F + 1.75f, F + 2.9f, 0.16f, "fab_grey"); c.transform.rotation = Quaternion.Euler(0, 0, s * -16); }
+            Blind(f, 'N', 35.25f, 6.2f, 9.3f, F + 7.0f, F + 5.2f); Down(f, 6.8f, 34.2f, F + 7.35f, 0.5f); Down(f, 8.7f, 34.2f, F + 7.35f, 0.5f);
+            BedF(f, "Master bed", 26.38f, "fab_white", "fab_grey", "fab_navy"); Nightstand(f, 2.8f, 25.26f); Nightstand(f, 2.8f, 31.55f); Pictures(f, 28.88f, "fab_navy", "fab_grey");
+            Fb(f, "Headboard wall", 'E', 2.75f, 25.27f, 33.2f, 0, 0.02f, F + 0.33f, F + 2.98f, "wall_warm");
+        }
+
         // Bathroom of Design-1, 7'6" x 4'6", after the reference pictures: shower 4'6" x 3'0" behind sliding glass under the window; WC and basin on one long wall; door at the other end.
         // Basin rim 33" high. WC middle 15" from the glass and 15" from the basin, 2'2" free in front of it.
         static void BathE(Transform w, Transform f)
         {
-            const float F = PLINTH, n = 20.42f, s = 24.83f, W0 = 2.795f, e = 10.205f, G = 5.82f, c = 7.13f, L = s - 0.45f, bx = 9.3f;     // tile faces north, south, west, east; glass; middle of the WC; front of the ledge; middle of the basin
+            const float F = PLINTH, n = 20.42f, s = 24.83f, W0 = 2.795f, e = 10.205f;     // tile faces north, south, west, east
             foreach (var y in new[] { 20.375f, s }) Box(w, "Bath tiles", 2.75f, y, 10.25f, y + 0.045f, F - 0.13f, F + 7, "tile_wall", false);
             void TW(float a, float b, float h1, float h2) => Box(w, "Bath tiles W", 2.75f, a, W0, b, h1, h2, "tile_wall", false); TW(n, s, F - 0.13f, F + 5.5f); TW(n, 21.4f, F + 5.5f, F + 7); TW(23.85f, s, F + 5.5f, F + 7);
             Box(w, "Bath tiles E", e, 23.07f, 10.25f, s, F - 0.13f, F + 7, "tile_wall", false);
 
+            BathSet(f, 7.8f);
+        }
+
+        // shower, WC, basin and clothes hooks. Written for Design-1; Design-3 turns the same set a quarter. hooks = where the hook board and the towel shelf end
+        static void BathSet(Transform f, float hooks)
+        {
+            const float F = PLINTH, n = 20.42f, s = 24.83f, W0 = 2.795f, G = 5.82f, c = 7.13f, L = s - 0.45f, bx = 9.3f;     // tile faces north, south, west; glass; middle of the WC; front of the ledge; middle of the basin
             // ---------------- shower: rain shower, hand shower, tap with bucket, shelf, grab rail ----------------
             Box(f, "Shower arm", 4.27f, s - 1.35f, 4.33f, s, F + 6.72f, F + 6.78f, "chrome", false); Box(f, "Rain shower", 3.9f, s - 1.75f, 4.7f, s - 0.95f, F + 6.6f, F + 6.66f, "chrome", false); Cyl(f, "Shower joint", 4.3f, s - 1.35f, F + 6.69f, 0.05f, 0.1f, "chrome");
             Box(f, "Shower valve", 3.72f, s - 0.05f, 4.06f, s, F + 3.35f, F + 4.05f, "chrome", false); foreach (var h in new[] { F + 3.53f, F + 3.87f }) Rod(f, "Shower knob", new Vector3(3.89f, s - 0.2f, h), new Vector3(3.89f, s, h), 0.09f, "chrome");
@@ -269,9 +294,9 @@ namespace IndirammaHouse
             Plate(f, "Mirror LED frame", P(bx, s, F + 6.35f), 0, 1.5f, 2.6f, 0.05f, 0.3f, "led_white"); Plate(f, "Mirror", P(bx, s, F + 6.27f), 0, 1.34f, 2.44f, 0.07f, 0.24f, "mirror_fin"); BakedLight(f, "Mirror light", P(bx, s - 0.8f, F + 5.2f), LightType.Point, 0.45f, 4);
 
             // ---------------- clothes: hooks and a shelf on the north wall, between the shower and the open door ----------------
-            Fb(f, "Hook board", 'S', n, 6.05f, 7.75f, 0, 0.06f, F + 5.2f, F + 5.5f, "walnut"); for (int i = 0; i < 5; i++) Fb(f, "Clothes hook", 'S', n, 6.17f + i * 0.35f, 6.22f + i * 0.35f, 0.06f, 0.22f, F + 5.3f, F + 5.35f, "handle_gold");
+            Fb(f, "Hook board", 'S', n, 6.05f, hooks - 0.05f, 0, 0.06f, F + 5.2f, F + 5.5f, "walnut"); for (int i = 0; i < 5; i++) Fb(f, "Clothes hook", 'S', n, 6.17f + i * (hooks - 6.4f) / 4, 6.22f + i * (hooks - 6.4f) / 4, 0.06f, 0.22f, F + 5.3f, F + 5.35f, "handle_gold");
             RB(f, "Hanging towel", 6.05f, n + 0.1f, 6.65f, n + 0.22f, F + 3.2f, F + 5.35f, 0.05f, "fab_white"); RB(f, "Hanging clothes", 7.0f, n + 0.1f, 7.55f, n + 0.22f, F + 3.6f, F + 5.35f, 0.05f, "fab_navy");
-            Fb(f, "Towel shelf", 'S', n, 6.0f, 7.8f, 0, 0.75f, F + 6.4f, F + 6.47f, "walnut"); RB(f, "Towels", 6.1f, n + 0.06f, 6.85f, n + 0.68f, F + 6.47f, F + 6.85f, 0.07f, "fab_white"); RB(f, "Fresh clothes", 6.98f, n + 0.06f, 7.7f, n + 0.68f, F + 6.47f, F + 6.75f, 0.06f, "fab_mustard");
+            Fb(f, "Towel shelf", 'S', n, 6.0f, hooks, 0, 0.75f, F + 6.4f, F + 6.47f, "walnut"); RB(f, "Towels", 6.1f, n + 0.06f, 6.85f, n + 0.68f, F + 6.47f, F + 6.85f, 0.07f, "fab_white"); RB(f, "Fresh clothes", 6.98f, n + 0.06f, hooks - 0.1f, n + 0.68f, F + 6.47f, F + 6.75f, 0.06f, "fab_mustard");
             Cyl(f, "Water heater", 9.2f, n + 0.6f, F + 8.6f, 0.55f, 1.9f, "white_gloss"); Cyl(f, "Water heater ring", 9.2f, n + 0.6f, F + 7.72f, 0.56f, 0.12f, "steel");
         }
 
@@ -293,6 +318,17 @@ namespace IndirammaHouse
             Vector3 A = P(a.x, a.y, a.z), B = P(b.x, b.y, b.z);
             var go = GameObject.CreatePrimitive(PrimitiveType.Cylinder); Object.DestroyImmediate(go.GetComponent<Collider>()); go.name = name; go.transform.SetParent(p, false);
             go.transform.position = (A + B) / 2; go.transform.up = (B - A).normalized; go.transform.localScale = new Vector3(r * 2 * FT, (B - A).magnitude / 2, r * 2 * FT); go.GetComponent<Renderer>().sharedMaterial = mats[mat];
+        }
+
+        static void Gate(Transform e)
+        {
+            // gate, standing open
+            foreach (var y in new[] { 1.32f, 5.48f })
+            {
+                for (float x = 29.75f; x <= 31.5f; x += 0.29f) Rod(e, "Gate bar", new Vector3(x, y, 0.25f), new Vector3(x, y, 4.4f), 0.035f, "steel_dark");
+                foreach (var h in new[] { 0.3f, 1.7f, 4.35f }) Box(e, "Gate frame", 29.7f, y - 0.05f, 31.5f, y + 0.05f, h - 0.06f, h + 0.06f, "steel_dark", false);
+            }
+            foreach (var y in new[] { 0.7f, 6.1f }) { Box(e, "Pillar cap", 31.4f, y - 0.6f, 32.6f, y + 0.6f, 5, 5.15f, "granite_grey", false); Prim(e, PrimitiveType.Sphere, "Pillar lamp", 32, y, 5.42f, 0.6f, 0.6f, 0.6f, "ceramic", false); Box(e, "Pillar cladding", 32.5f, y - 0.5f, 32.55f, y + 0.5f, 0, 5, "clad_stone", false); }
         }
 
         static void WindowBox(Transform p, float face, float a, float b, float h1, float h2, string mat)
@@ -336,13 +372,7 @@ namespace IndirammaHouse
             }
             float half = R / 2; Rail(new Vector3(SX - 0.4f, yn + 0.1f, 0.5f), new Vector3(5.05f, yn + 0.1f, half), 5); Rail(new Vector3(5.05f, yn + 0.1f, half), new Vector3(X1 + 0.1f, yn + 0.1f, half), 2); Rail(new Vector3(X1 + 0.1f, yn + 0.1f, half), new Vector3(X1 + 0.1f, Y1 - 0.1f, half), 3);
             Rail(new Vector3(5.05f, Y1 - 2.95f, half), new Vector3(SX, Y1 - 2.95f, R), 5);
-            // gate, standing open
-            foreach (var y in new[] { 1.32f, 5.48f })
-            {
-                for (float x = 29.75f; x <= 31.5f; x += 0.29f) Rod(e, "Gate bar", new Vector3(x, y, 0.25f), new Vector3(x, y, 4.4f), 0.035f, "steel_dark");
-                foreach (var h in new[] { 0.3f, 1.7f, 4.35f }) Box(e, "Gate frame", 29.7f, y - 0.05f, 31.5f, y + 0.05f, h - 0.06f, h + 0.06f, "steel_dark", false);
-            }
-            foreach (var y in new[] { 0.7f, 6.1f }) { Box(e, "Pillar cap", 31.4f, y - 0.6f, 32.6f, y + 0.6f, 5, 5.15f, "granite_grey", false); Prim(e, PrimitiveType.Sphere, "Pillar lamp", 32, y, 5.42f, 0.6f, 0.6f, 0.6f, "ceramic", false); Box(e, "Pillar cladding", 32.5f, y - 0.5f, 32.55f, y + 0.5f, 0, 5, "clad_stone", false); }
+            Gate(e);
             // garden
             Model(e, "pachira_aquatica_01", 29, 19.5f, 2.6f, 30, 0.9f, "_b");      // stands in for the tulsi
             Model(e, "pachira_aquatica_01", 28.6f, 33.4f, 0, 0, 2.1f, "_d"); Model(e, "pachira_aquatica_01", 29.6f, 17.6f, 0, 80, 1.1f, "_c"); Model(e, "pachira_aquatica_01", 29.7f, 27.8f, 0, 200, 1.3f, "_c"); Model(e, "pachira_aquatica_01", 1.0f, 1.6f, 0, 140, 1.2f, "_d");

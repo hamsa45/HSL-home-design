@@ -179,7 +179,7 @@ namespace IndirammaHouse
                     if (icon) Icon(new Rect(r.x + pad, r.y + pad, q, q), t.icon, t.ink);
                     if (t.dots) { const int n = 10; float d = 8 * s; for (int i = 0; i < n; i++) Box(new Rect(r.x + (i + 0.5f) * r.width / n - d / 2, r.yMax - 14 * s - d / 2, d, d), Kumkum, d / 2); }
                     var text = icon ? new Rect(r.x + pad, r.y + pad + q, r.width - 2 * pad, r.height - q - 1.4f * pad) : t.dots ? new Rect(r.x + pad, r.y, r.width - 2 * pad, r.height - 18 * s) : new Rect(r.x + pad, r.y, r.width - 2 * pad, r.height);
-                    if (t.dots) { Te.Draw(new Rect(text.x, r.y + 5 * s, text.width, 30 * s), t.text, 19 * s, t.ink, TextAnchor.MiddleLeft); Te.Draw(new Rect(text.x, r.y + 34 * s, text.width, 24 * s), "Two bedrooms", 13 * s, t.ink, TextAnchor.MiddleLeft); }
+                    if (t.dots) { Te.Draw(new Rect(text.x, r.y + 5 * s, text.width, 30 * s), t.text, 19 * s, t.ink, TextAnchor.MiddleLeft); Te.Draw(new Rect(text.x, r.y + 34 * s, text.width, 24 * s), HouseHome.Here.size, 13 * s, t.ink, TextAnchor.MiddleLeft); }
                     else Te.Draw(text, t.text, 15 * s, t.ink, icon ? TextAnchor.MiddleLeft : TextAnchor.MiddleCenter);
                 }
                 if (!phone && t.act != null && r.Contains(mouse)) Ring(r, Granite, 3, t.photo || t.plan || t.letters ? 14 * s : t.dots ? 6 * s : 10 * s);

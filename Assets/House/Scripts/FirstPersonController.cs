@@ -78,7 +78,9 @@ namespace IndirammaHouse
         void Find(Ray ray, float reach)
         {
             door = null; tv = null; sign = null;
-            if (!Physics.Raycast(ray, out var hit, 5f)) return;
+            bool any = Physics.Raycast(ray, out var hit, 5f);
+            // looking exactly through the thin gap between two door leaves: a slightly thicker line still finds the door
+            if (Physics.SphereCast(ray, 0.02f, out var wide, 5f) && wide.distance < (any ? hit.distance : 5f) - 0.1f && wide.collider.GetComponentInParent<Door>()) hit = wide; else if (!any) return;
             if (hit.distance <= reach) door = hit.collider.GetComponentInParent<Door>();
             tv = hit.collider.GetComponent<TvSwitch>(); sign = hit.collider.GetComponentInParent<HouseSign>();
         }

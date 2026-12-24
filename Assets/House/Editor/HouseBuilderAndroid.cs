@@ -1,4 +1,4 @@
-// Android app with both designs. Two ways to build:
+// Android app with all designs. Two ways to build:
 //   File > Build Profiles > Android > Build And Run      (everything needed is added to the scene during the build)
 //   menu Indiramma > Build Android app                   (writes Builds/IndirammaHouse.apk)
 using System.IO;
@@ -36,7 +36,7 @@ namespace IndirammaHouse
             EditorApplication.delayCall += () =>
             {
                 if (EditorApplication.isPlayingOrWillChangePlaymode) return;
-                if (File.Exists(SCENE_F) && !EditorBuildSettings.scenes.Any(s => s.path == SCENE_F)) { UseBothScenes(); Debug.Log("[Indiramma] build list: both designs"); }
+                if (AppScenes().Any(p => !EditorBuildSettings.scenes.Any(s => s.path == p))) { UseAllScenes(); Debug.Log("[Indiramma] build list: all designs"); }
                 if (PlayerSettings.GetApplicationIdentifier(NamedBuildTarget.Android) != APP_ID) { PhoneSettings(); AssetDatabase.SaveAssets(); Debug.Log("[Indiramma] Android settings are ready: File > Build Profiles > Android"); }
                 NameSetup();
             };
@@ -124,6 +124,6 @@ namespace IndirammaHouse
     class PhoneScene : IProcessSceneWithReport
     {
         public int callbackOrder => -100;
-        public void OnProcessScene(UnityEngine.SceneManagement.Scene scene, BuildReport report) { if (report != null && (scene.path == HouseBuilder.SCENE_F || scene.path == HouseBuilder.SCENE_E)) HouseBuilder.PhoneReady(); }
+        public void OnProcessScene(UnityEngine.SceneManagement.Scene scene, BuildReport report) { if (report != null && (scene.path == HouseBuilder.SCENE_G || scene.path == HouseBuilder.SCENE_F || scene.path == HouseBuilder.SCENE_E)) HouseBuilder.PhoneReady(); }
     }
 }
